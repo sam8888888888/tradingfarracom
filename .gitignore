@@ -40,3 +40,6 @@ data/reset_tokens.json
 # === Backup file & data runtime (audit 25 Agu 2026) ===
 *.bak_*
 /data/
+
+# auth helper (local only, never commit)
+github-askpass.sh
