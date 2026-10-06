@@ -845,8 +845,7 @@ export default function InvestorClient({ role }) {
 
   return (
     <div className="min-h-screen bg-[#05080F]">
-      <GlobalHeader role={role} />
-      <div className="px-6 py-4">
+            <div className="px-6 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
             <h1 className="text-xl md:text-2xl font-bold font-mono text-white">🏦 Investor Center</h1>
@@ -908,7 +907,7 @@ export default function InvestorClient({ role }) {
           </>
         )}
       </div>
-      <GlobalFooter />
+      </AppShell>
     </div>
   );
 }

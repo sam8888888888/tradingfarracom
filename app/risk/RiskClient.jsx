@@ -624,8 +624,7 @@ export default function RiskClient({ role }) {
 
   return (
     <div className="min-h-screen bg-[#05080F]">
-      <GlobalHeader role={role} />
-      <div className="px-6 py-3 flex items-center justify-between">
+            <div className="px-6 py-3 flex items-center justify-between">
         <h2 className="text-white font-semibold text-sm uppercase tracking-wide font-mono">🛡 Risk Center</h2>
         <div className="flex items-center gap-2">
           {/* Manual Post-Mortem (5 Agu 2026) — admin only */}
@@ -1312,7 +1311,7 @@ export default function RiskClient({ role }) {
           </div>
         </div>
       </div>
-      <GlobalFooter />
+      </AppShell>
     </div>
   );
 }

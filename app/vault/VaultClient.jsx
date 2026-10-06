@@ -544,9 +544,8 @@ const fetchData = useCallback(async () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#05080F] flex flex-col">
-      <GlobalHeader role={role} />
-      <div className="flex-1 p-4 md:p-6 max-w-6xl mx-auto w-full">
+    <AppShell role={role}>
+            <div className="flex-1 p-4 md:p-6 max-w-6xl mx-auto w-full">
         <h1 className="text-white text-lg md:text-xl font-bold font-mono mb-1">💰 Withdrawal Ledger — Profit Vault</h1>
         <p className="text-white/50 text-xs font-mono mb-4">
           Profit withdrawal checklist: items NOT yet withdrawn on top, ALREADY withdrawn below. Choose a withdrawal method (crypto/QRIS/bank/e-wallet) & record the destination address.
@@ -1875,7 +1874,7 @@ const fetchData = useCallback(async () => {
         </div>
       )}
 
-      <GlobalFooter />
+      </AppShell>
     </div>
   );
 }

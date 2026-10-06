@@ -121,7 +121,7 @@ export default function MonitoringClient({ role, embedded = false }) {
         <main className={`max-w-4xl px-4 py-8 ${embedded ? "" : "mx-auto"}`}>
           <p className="text-white/50 font-mono text-sm">Memuat pengaturan...</p>
         </main>
-        {!embedded && <GlobalFooter />}
+        {/* footer included in AppShell wrapper */}
       </div>
     );
   }
@@ -433,7 +433,7 @@ export default function MonitoringClient({ role, embedded = false }) {
           )}
         </div>
       </main>
-      {!embedded && <GlobalFooter />}
+      {!embedded && </AppShell>}
     </div>
   );
 }

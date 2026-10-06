@@ -161,8 +161,7 @@ export default function AuditTradingClient({ role }) {
 
   return (
     <>
-      <GlobalHeader role={role} />
-      <div className="mx-auto max-w-7xl p-4 md:p-6">
+            <div className="mx-auto max-w-7xl p-4 md:p-6">
       {/* Header */}
       <div className="mb-5 rounded-2xl border border-white/5 bg-white/[0.03] p-5">
         <h1 className="text-xl font-extrabold text-white">📜 Audit Trading</h1>
@@ -458,7 +457,7 @@ export default function AuditTradingClient({ role }) {
         )}
       </div>
       </div>
-      <GlobalFooter />
+      </AppShell>
     </>
   );
 }
