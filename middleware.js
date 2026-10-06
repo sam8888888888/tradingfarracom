@@ -1,0 +1,103 @@
+import { NextResponse } from 'next/server';
+import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth';
+
+// ============================================================
+// MIDDLEWARE COMMAND CENTER — route aktif per 2 Sep 2026 malam
+// (pembersihan halaman lama: /admin*, /cockpit, /exposure,
+//  /calendar, /kinerja, /summary, /reports, /ringkasan, /laporan,
+//  /kontrol, /pengaturan, /kontak DIHAPUS — versi terbaiknya sudah
+//  ada: Reporting tab, Vault tab, /performance, /control, /settings,
+//  /contact, widget Home. Lihat references/menu-roadmap-2026-09-02.md)
+// ============================================================
+const PROTECTED_PATHS = [
+  '/home',
+  '/performance',
+  '/control',
+  '/risk',
+  '/settings',
+  '/contact',
+  '/connections',
+  '/vault',
+  '/audit-trading',
+  '/monitoring',
+  '/analytics',
+  '/investor',
+  '/roadmap',
+  '/reporting',
+  '/wealth',
+  '/presentasi',
+];
+
+function firstValue(v) {
+  return v ? v.split(',')[0].trim() : null;
+}
+
+function buildAbsoluteUrl(req, pathname) {
+  if (process.env.APP_ORIGIN) {
+    return new URL(pathname, process.env.APP_ORIGIN);
+  }
+  const host =
+    firstValue(req.headers.get('x-forwarded-host')) ||
+    firstValue(req.headers.get('host')) ||
+    req.nextUrl.host;
+  const proto = firstValue(req.headers.get('x-forwarded-proto')) || req.nextUrl.protocol.replace(':', '');
+  return new URL(pathname, `${proto}://${host}`);
+}
+
+// Tentukan role yang diizinkan untuk sebuah path. Return null berarti
+// "siapa saja yang login boleh masuk" (tidak ada pembatasan role lebih lanjut).
+function getAllowedRoles(pathname) {
+  if (pathname.startsWith('/monitoring')) return ['admin'];
+  if (pathname.startsWith('/reporting')) return null; // semua role login (Summary), Reports di-tab utk staff
+  if (pathname.startsWith('/roadmap')) return ['admin', 'sekretaris', 'investor'];
+  if (pathname.startsWith('/investor')) return ['admin', 'sekretaris', 'investor'];
+  if (pathname.startsWith('/settings')) return ['admin'];
+  if (pathname.startsWith('/control')) return ['admin', 'sekretaris'];
+  if (pathname.startsWith('/risk') || pathname.startsWith('/analytics') || pathname.startsWith('/connections') || pathname.startsWith('/vault') || pathname.startsWith('/audit-trading') || pathname.startsWith('/wealth') || pathname.startsWith('/presentasi')) return ['admin', 'sekretaris'];
+  return null;
+}
+
+export async function middleware(req) {
+  const { pathname } = req.nextUrl;
+
+  const isProtected = PROTECTED_PATHS.some((p) => pathname.startsWith(p));
+  if (!isProtected) return NextResponse.next();
+
+  const token = req.cookies.get(SESSION_COOKIE_NAME)?.value;
+  const session = await verifySessionToken(token);
+
+  if (!session) {
+    return NextResponse.redirect(buildAbsoluteUrl(req, '/login'));
+  }
+
+  const allowedRoles = getAllowedRoles(pathname);
+  if (allowedRoles && !allowedRoles.includes(session.role)) {
+    return NextResponse.redirect(buildAbsoluteUrl(req, '/home'));
+  }
+
+  const res = NextResponse.next();
+  res.headers.set('x-user-role', session.role);
+  if (session.username) res.headers.set('x-user-username', session.username);
+  return res;
+}
+
+export const config = {
+  matcher: [
+    '/home/:path*',
+    '/performance/:path*',
+    '/control/:path*',
+    '/risk/:path*',
+    '/settings/:path*',
+    '/contact/:path*',
+    '/vault/:path*',
+    '/investor/:path*',
+    '/analytics/:path*',
+    '/connections/:path*',
+    '/audit-trading/:path*',
+    '/monitoring/:path*',
+    '/wealth/:path*',
+    '/presentasi/:path*',
+    '/roadmap/:path*',
+    '/reporting/:path*',
+  ],
+};

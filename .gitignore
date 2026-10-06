@@ -1,0 +1,42 @@
+# === Environment & secrets — JANGAN PERNAH COMMIT ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# === Node / Next.js ===
+node_modules/
+.next/
+out/
+npm-debug.log*
+
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# === OS / editor ===
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# === Backup & log ===
+*.backup_*
+*.bak
+*.log
+backups/
+backup/
+
+# === Data runtime (bisa berisi data pribadi) ===
+data/api-keys.json
+data/reset_tokens.json
+
+# === Backup file & data runtime (audit 25 Agu 2026) ===
+*.bak_*
+/data/

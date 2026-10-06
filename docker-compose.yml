@@ -1,0 +1,24 @@
+services:
+  command-center:
+    build: .
+    container_name: coblai-command-center
+    restart: always
+    network_mode: host
+    env_file:
+      - .env.local
+    volumes:
+      - command-center-data:/app/data
+    environment:
+      - STATE_BACKUP_PATH=/app/data/latest_state.json
+      - BROKERS_DATA_PATH=/app/data/brokers.json
+      - VPS_DATA_PATH=/app/data/vps.json
+      - HOSTNAME=127.0.0.1
+      - TZ=Asia/Singapore
+      - DAILY_SNAPSHOT_PATH=/app/data/daily_snapshots.jsonl
+      - USERS_DATA_PATH=/app/data/users.json
+      - REGIONS_DATA_PATH=/app/data/regions.json
+      - SETTINGS_DATA_PATH=/app/data/settings.json
+      - UPLOADS_DIR=/app/data/uploads
+      - NEXT_MANUAL_SIG_HANDLE=true
+volumes:
+  command-center-data:

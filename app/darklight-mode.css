@@ -1,0 +1,90 @@
+/* 
+ * DARK / LIGHT MODE — tambahkan ke globals.css
+ * Toggle via class di <html>: dark-mode atau light-mode
+ * Diset oleh GlobalHeader.jsx via localStorage
+ */
+
+/* DEFAULT = DARK MODE (tidak perlu override) */
+html.dark-mode {
+  --bg-primary:   #05080F;
+  --bg-secondary: #0A0F1A;
+  --bg-header:    #07090F;
+  --bg-clock:     #0A0F1A;
+  --border:       #1a2332;
+  --text:         #ffffff;
+  --text-muted:   rgba(255,255,255,0.5);
+  --text-dim:     rgba(255,255,255,0.3);
+  color-scheme: dark;
+}
+
+/* LIGHT MODE */
+html.light-mode {
+  --bg-primary:   #f4f6fa;
+  --bg-secondary: #ffffff;
+  --bg-header:    #ffffff;
+  --bg-clock:     #f9fafb;
+  --border:       #e5e7eb;
+  --text:         #111827;
+  --text-muted:   #6b7280;
+  --text-dim:     #9ca3af;
+  color-scheme: light;
+}
+
+/* Light mode overrides untuk elemen umum */
+html.light-mode body {
+  background-color: var(--bg-primary);
+  color: var(--text);
+}
+
+/* Tabel di light mode */
+html.light-mode table {
+  color: var(--text);
+}
+
+/* Input di light mode */
+html.light-mode input,
+html.light-mode select,
+html.light-mode textarea {
+  background-color: #ffffff;
+  border-color: #d1d5db;
+  color: #111827;
+}
+
+html.light-mode input:focus,
+html.light-mode select:focus {
+  border-color: #3b82f6;
+}
+
+/* Card/panel di light mode */
+html.light-mode .bg-\[\#0A0F1A\],
+html.light-mode .bg-\[\#05080F\],
+html.light-mode .bg-\[\#060910\],
+html.light-mode .bg-\[\#07090F\] {
+  background-color: #ffffff !important;
+}
+
+/* Border di light mode */
+html.light-mode .border-\[\#1a2332\],
+html.light-mode .border-\[\#0d1420\] {
+  border-color: #e5e7eb !important;
+}
+
+/* Text di light mode */
+html.light-mode .text-white {
+  color: #111827 !important;
+}
+
+html.light-mode .text-white\/50,
+html.light-mode .text-white\/60,
+html.light-mode .text-white\/40 {
+  color: #6b7280 !important;
+}
+
+html.light-mode .text-white\/30 {
+  color: #9ca3af !important;
+}
+
+/* Transition smooth saat toggle */
+*, *::before, *::after {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
