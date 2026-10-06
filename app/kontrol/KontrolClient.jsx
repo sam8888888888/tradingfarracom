@@ -7,8 +7,8 @@
  */
 
 import { useState, useEffect, useCallback } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
-import GlobalFooter from "@/components/GlobalFooter";
+import AppShell from "@/components/AppShell";
+
 
 // ── Types ──────────────────────────────────────────────────────────
 const STATUS_COLOR = {

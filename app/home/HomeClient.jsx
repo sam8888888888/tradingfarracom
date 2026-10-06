@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { Users, Wifi, WifiOff, Activity } from "lucide-react";
-import GlobalHeader from "@/components/GlobalHeader";
-import GlobalFooter from "@/components/GlobalFooter";
+import AppShell from "@/components/AppShell";
+
 
 // ── GRAFIK HARGA EMAS LIVE (TradingView) ──────────────────────────
 function GoldChartWidget() {
@@ -348,8 +348,8 @@ export default function HomeClient({ role }) {
   const canSeeSettings = role === "admin";
 
   return (
-    <div className="min-h-screen bg-[#05080F] flex flex-col">
-      <GlobalHeader role={role} />
+    <AppShell role={role}>
+      
 
       <div className="px-4 md:px-6 py-6 flex-1 max-w-7xl mx-auto w-full">
       {/* FIX (11 Agu 2026, permintaan Boss): chart gold FULL WIDTH —
@@ -465,7 +465,6 @@ export default function HomeClient({ role }) {
         )}
       </div>
 
-      <GlobalFooter />
-    </div>
+    </AppShell>
   );
 }
