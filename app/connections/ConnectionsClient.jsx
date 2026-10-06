@@ -80,7 +80,7 @@ export default function ConnectionsClient({ role, embedded = false }) {
   });
 
   return (
-    <div className="min-h-screen bg-[#05080F] flex flex-col">
+    <AppShell role={role}>
       {!embedded && <GlobalHeader role={role} />}
       <div className={`flex-1 p-4 md:p-6 max-w-7xl mx-auto w-full ${embedded ? "p-0 md:p-0" : ""}`}>
 
@@ -199,7 +199,7 @@ export default function ConnectionsClient({ role, embedded = false }) {
           Online = data sent within the last 5 minutes. Stale = last data is older than 5 minutes — balance is NOT current. Never = no data has ever arrived — check that the EA is installed, enabled, and the WebRequest URL is whitelisted in MT5.
         </p>
       </div>
-      {!embedded && <GlobalFooter />}
+      {!embedded && </AppShell>}
     </div>
   );
 }
