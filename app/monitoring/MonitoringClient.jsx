@@ -116,7 +116,7 @@ export default function MonitoringClient({ role, embedded = false }) {
 
   if (!config) {
     return (
-      <div className="min-h-screen bg-[#05080F] text-white">
+      <AppShell role={role}> className="min-h-screen bg-[#05080F] text-white">
         {!embedded && <GlobalHeader role={role} />}
         <main className={`max-w-4xl px-4 py-8 ${embedded ? "" : "mx-auto"}`}>
           <p className="text-white/50 font-mono text-sm">Memuat pengaturan...</p>

@@ -119,7 +119,7 @@ export default function AnalyticsClient({ role }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#05080F]">
+    <AppShell role={role}> className="min-h-screen bg-[#05080F]">
             <div className="px-4 md:px-6 py-4 max-w-6xl mx-auto w-full">
         <h1 className="text-white text-lg font-bold font-mono mb-1">📊 Analytics &amp; Risk Intelligence</h1>
         <p className="text-xs text-white/40 mb-4">Metrik institusional dari snapshot harian + posisi live. Estimasi, bukan janji presisi broker.</p>

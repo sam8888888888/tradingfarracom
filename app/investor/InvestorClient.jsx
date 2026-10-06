@@ -844,7 +844,7 @@ export default function InvestorClient({ role }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#05080F]">
+    <AppShell role={role}> className="min-h-screen bg-[#05080F]">
             <div className="px-6 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
