@@ -192,7 +192,7 @@ export default function PresentationClient({ role, embedded = false }) {
   ];
 
   return (
-    <AppShell role={role}> className={embedded ? "w-full bg-[#04070D] border border-[#1a2332] rounded-xl overflow-hidden" : "min-h-screen bg-[#04070D] flex flex-col overflow-hidden"}>
+    <div className={embedded ? "w-full bg-[#04070D] border border-[#1a2332] rounded-xl overflow-hidden" : "min-h-screen bg-[#04070D] flex flex-col overflow-hidden"}>
       <div className="flex items-center justify-between px-6 py-4">
         <div className="text-sm font-mono text-white/60">🎤 MODE PRESENTASI — Tante Hedon Command Center</div>
         <div className="flex gap-2">
@@ -229,5 +229,4 @@ export default function PresentationClient({ role, embedded = false }) {
       `}</style>
     </div>
   );
-    </AppShell>
 }

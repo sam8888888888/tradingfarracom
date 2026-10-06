@@ -436,8 +436,9 @@ export default function RoadmapClient({ role }) {
   const labelCls = "block text-[10px] font-mono uppercase tracking-wider text-white/40 mb-1";
 
   return (
-    <AppShell role={role}>
-            <main className="flex-1 p-4 md:p-6 max-w-7xl mx-auto w-full">
+    <div className="min-h-screen bg-[#05080F] flex flex-col">
+      <GlobalHeader role={role} />
+      <main className="flex-1 p-4 md:p-6 max-w-7xl mx-auto w-full">
         {/* ── Judul ── */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
@@ -520,7 +521,7 @@ export default function RoadmapClient({ role }) {
           />
         )}
       </main>
-      </AppShell>
+      <GlobalFooter />
     </div>
   );
 }

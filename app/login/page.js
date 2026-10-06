@@ -165,7 +165,7 @@ export default function LoginPage() {
   }
 
   return (
-    <AppShell role={role}> className="min-h-screen flex flex-col items-center justify-center px-4 bg-[#05080F]">
+    <div className="min-h-screen flex flex-col items-center justify-center px-4 bg-[#05080F]">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <h1 className="text-xl font-mono font-bold text-amber-500/90 tracking-widest">{COMPANY_NAME}</h1>
@@ -383,5 +383,4 @@ export default function LoginPage() {
       )}
     </div>
   );
-    </AppShell>
 }

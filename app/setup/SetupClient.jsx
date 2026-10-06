@@ -102,7 +102,7 @@ export default function SetupClient() {
   const currentStepIdx = step >= 1 && step <= 3 ? step : 0;
 
   return (
-    <AppShell role={role}> className="min-h-screen bg-[#05080F] flex flex-col items-center justify-center px-4 py-10">
+    <div className="min-h-screen bg-[#05080F] flex flex-col items-center justify-center px-4 py-10">
       <div className="w-full max-w-lg">
         {/* Logo emas inisial (default, tanpa upload) */}
         <div className="flex justify-center mb-6">
@@ -281,5 +281,4 @@ export default function SetupClient() {
       </p>
     </div>
   );
-    </AppShell>
 }

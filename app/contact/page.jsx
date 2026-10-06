@@ -39,7 +39,7 @@ export default function ContactPage() {
   };
 
   return (
-    <AppShell role={role}>
+    <div className="min-h-screen bg-[#05080F] flex flex-col">
       <GlobalHeader role="admin" />
       <div className="flex-1 p-6 max-w-2xl mx-auto w-full">
 
@@ -142,7 +142,7 @@ export default function ContactPage() {
           </div>
         )}
       </div>
-      </AppShell>
+      <GlobalFooter />
     </div>
   );
 }

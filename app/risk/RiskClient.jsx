@@ -623,8 +623,9 @@ export default function RiskClient({ role }) {
   .sort((a, b) => b.score - a.score);
 
   return (
-    <AppShell role={role}> className="min-h-screen bg-[#05080F]">
-            <div className="px-6 py-3 flex items-center justify-between">
+    <div className="min-h-screen bg-[#05080F]">
+      <GlobalHeader role={role} />
+      <div className="px-6 py-3 flex items-center justify-between">
         <h2 className="text-white font-semibold text-sm uppercase tracking-wide font-mono">🛡 Risk Center</h2>
         <div className="flex items-center gap-2">
           {/* Manual Post-Mortem (5 Agu 2026) — admin only */}
@@ -1311,7 +1312,7 @@ export default function RiskClient({ role }) {
           </div>
         </div>
       </div>
-      </AppShell>
+      <GlobalFooter />
     </div>
   );
 }

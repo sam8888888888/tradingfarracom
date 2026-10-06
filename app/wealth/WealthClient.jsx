@@ -87,7 +87,7 @@ export default function WealthClient({ role, embedded = false }) {
   const inv = data?.investors;
 
   return (
-    <AppShell role={role}> className={embedded ? "w-full" : "min-h-screen bg-[#05080F] flex flex-col"}>
+    <div className={embedded ? "w-full" : "min-h-screen bg-[#05080F] flex flex-col"}>
       {!embedded && <GlobalHeader role={role} />}
       <main className={embedded ? "w-full" : "flex-1 p-4 md:p-6 max-w-6xl mx-auto w-full"}>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -174,7 +174,7 @@ export default function WealthClient({ role, embedded = false }) {
           </>
         )}
       </main>
-      {!embedded && </AppShell>}
+      {!embedded && <GlobalFooter />}
     </div>
   );
 }

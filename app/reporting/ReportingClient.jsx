@@ -31,8 +31,9 @@ export default function ReportingClient({ role }) {
   ].filter((t) => t.show);
 
   return (
-    <AppShell role={role}>
-            <main className="flex-1 w-full">
+    <div className="min-h-screen bg-[#05080F] flex flex-col">
+      <GlobalHeader role={role} />
+      <main className="flex-1 w-full">
         {/* ── TAB BAR (pola Settings) ── */}
         <div className="border-b border-[#1a2332] bg-[#080C14]">
           <div className="px-4 md:px-6 pt-4 pb-0 max-w-7xl mx-auto w-full">
@@ -64,7 +65,7 @@ export default function ReportingClient({ role }) {
           {tab === "reports" && isStaff && <LaporanClient role={role} embedded />}
         </div>
       </main>
-        {/* footer handled by AppShell */}
-    </AppShell>
+      <GlobalFooter />
+    </div>
   );
 }

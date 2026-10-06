@@ -7,8 +7,8 @@
  */
 
 import { useState, useEffect, useCallback } from "react";
-import AppShell from "@/components/AppShell";
-
+import GlobalHeader from "@/components/GlobalHeader";
+import GlobalFooter from "@/components/GlobalFooter";
 
 // ── Types ──────────────────────────────────────────────────────────
 const STATUS_COLOR = {
@@ -146,7 +146,7 @@ export default function KontrolClient({ role }) {
 
   // ── Render ─────────────────────────────────────────────────────
   return (
-    <AppShell role={role}>
+    <div className="min-h-screen flex flex-col bg-[#05080F] text-slate-200">
       <GlobalHeader role={role} />
       {!isAdmin && (
         <div className="px-6 py-2 bg-amber-500/10 border-b border-amber-500/20 text-amber-300 text-[11px] font-mono">
@@ -297,7 +297,8 @@ export default function KontrolClient({ role }) {
         )}
       </main>
 
-        {/* footer removed — included by AppShell */}
+      <GlobalFooter />
+
       {/* ── MODALS ────────────────────────────────────────────── */}
       {selectedBroker && (
         <DetailModal broker={selectedBroker} onClose={() => setSelectedBroker(null)} />
@@ -631,6 +632,6 @@ function OverrideModal({ brokerId, initialTP, initialHC, onSave, onClose }) {
           </button>
         </div>
       </div>
-    </AppShell>
+    </div>
   );
 }
