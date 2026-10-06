@@ -2,59 +2,158 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── FONT PREMIUM (CSS variables dari next/font di layout.js) ── */
+/* ════════════════════════════════════════════════════════════════
+   COMMAND CENTER DESIGN SYSTEM — trading.farraha.com
+   Brand: TheDonLabs  |  Theme: Institutional Dark Navy / Teal
+   Sumber: Mockup Mami (Dashboard + EA Fleet) + source live
+   ════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── PALET WARNA UTAMA ── */
+  --bg-app:     #0B0F14;  /* deep navy (dasbor utama) */
+  --bg-surface: #0E131A;  /* sidebar / header */
+  --bg-card:    #111827;  /* kartu stat / tabel container */
+  --bg-elev:    #121A22;  /* hover state / elevated */
+  --border:     #1F2A37;  /* garis kartu / divider */
+  --border-subtle: rgba(255,255,255,0.06);
+
+  /* ── AKSEN ── */
+  --accent-teal:   #2DD4BF;
+  --accent-teal-dk:#14B8A6;
+  --success:       #10B981;
+  --warning:       #F59E0B;
+  --danger:        #EF4444;
+  --info:          #3B82F6;
+
+  /* ── TEKS ── */
+  --text-primary:   #F8FAFC;  /* judul, angka besar */
+  --text-secondary: #94A3B8;  /* subtitle, label */
+  --text-muted:     #64748B;  /* caption, breadcrumb */
+  --text-dim:       rgba(255,255,255,0.40);
+
+  /* ── FONT VARIABEL (dari layout.js) ── */
+  --font-sans:   var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), var(--font-sans);
+  --font-mono:   var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* ── SPASI & RADIUS ── */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-full: 9999px;
+}
+
+/* ═══ BASE ── */
+html { scroll-behavior: smooth; }
 body {
-  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.font-display {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-}
+/* ═══ SCROLLBAR PREMIUM ── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.14); }
 
-.font-mono,
-code,
-pre,
-kbd {
-  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+/* ═══ DESAIN KARTU (CARD) ── */
+.glass-card {
+  background: linear-gradient(160deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, transform 0.15s ease;
 }
+.glass-card:hover { border-color: rgba(45,212,191,0.25); transform: translateY(-1px); }
 
-/* FIX (11 Agu 2026, permintaan Boss — menu satu baris): sembunyikan
-   scrollbar pada nav horizontal (menu tetap bisa di-scroll di layar
-   sempit, tapi tidak terlihat scrollbar-nya). */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* ═══ UI PREMIUM — utility ringan (landing & dashboard) ═══ */
-
-/* Gradasi teks emas — headline utama */
+/* ═══ GRADASI TEKS EMAS (header / judul) ── */
 .text-gradient-gold {
-  background: linear-gradient(120deg, #fbbf24 0%, #f59e0b 45%, #fcd34d 100%);
+  background: linear-gradient(120deg, #f7e199 0%, #d4af37 35%, #a67c1f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  font-weight: 800;
 }
 
-/* Glass card: latar semi-transparan + border halus */
-.glass-card {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
+/* ═══ GLOW TEAL (aksen aktif) ── */
+.glow-teal {
+  box-shadow: 0 0 20px rgba(45,212,191,0.15), 0 0 40px rgba(45,212,191,0.05);
 }
 
-/* Grid halus di latar hero */
-.bg-grid-faint {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
+/* ═══ STATUS BADGE ── */
+.badge-active  { background: rgba(16,185,129,0.12); color: #10B981; border: 1px solid rgba(16,185,129,0.25); }
+.badge-standby { background: rgba(245,158,11,0.12); color: #F59E0B; border: 1px solid rgba(245,158,11,0.25); }
+.badge-locked  { background: rgba(239,68,68,0.12);  color: #EF4444; border: 1px solid rgba(239,68,68,0.25);  }
+.badge-offline { background: rgba(148,163,184,0.10); color: #64748B; border: 1px solid rgba(148,163,184,0.15); }
+
+/* ═══ BADGE MODE (Hardwork / Santai / Puasa) ── */
+.badge-mode { padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-width: 1px; }
+
+/* ═══ TABEL PREMIUM DARK ── */
+.table-dark th { background: #0D1117; color: #94A3B8; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; border-bottom: 1px solid #1F2A37; padding: 10px 12px; }
+.table-dark td { padding: 10px 12px; font-size: 12px; border-bottom: 1px solid rgba(255,255,255,0.04); color: #F8FAFC; }
+.table-dark tr:hover td { background: rgba(45,212,191,0.04); }
+.table-dark tr { transition: background 0.12s ease; }
+
+/* ═══ SIDEBAR NAV LINK ── */
+.nav-link { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-family: var(--font-mono); color: #64748B; text-decoration: none; transition: all 0.15s ease; border: 1px solid transparent; }
+.nav-link:hover { color: #94A3B8; background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.06); }
+.nav-link.active { color: #F8FAFC; background: rgba(45,212,191,0.08); border-color: rgba(45,212,191,0.2); box-shadow: 0 0 12px rgba(45,212,191,0.12); }
+.nav-link .nav-icon { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.7; }
+.nav-link.active .nav-icon { opacity: 1; color: #2DD4BF; }
+
+/* ═══ HEADER BARIS 3 ── NAVIGASI DESKTOP ── */
+.header-nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.header-nav a { padding: 4px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; color: #64748B; text-decoration: none; white-space: nowrap; transition: all 0.15s ease; border: 1px solid transparent; }
+.header-nav a:hover { color: #94A3B8; background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.05); }
+.header-nav a.active { color: #2DD4BF; background: rgba(45,212,191,0.06); border-color: rgba(45,212,191,0.2); font-weight: 600; }
+
+/* ═══ SIDEBAR STRUCTURE ── */
+.sidebar-container { position: fixed; top: 0; left: 0; width: 240px; height: 100vh; background: var(--bg-surface); border-right: 1px solid var(--border); z-index: 50; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; }
+.sidebar-brand { padding: 20px 16px; border-bottom: 1px solid var(--border); }
+.sidebar-nav { flex: 1; padding: 12px 8px; }
+.sidebar-bottom { padding: 16px; border-top: 1px solid var(--border); }
+
+/* ═══ MAIN CONTENT OFFSET (untuk sidebar 240px) ── */
+.main-offset { margin-left: 240px; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ═══ HEADER 3 BARIS ── */
+.header-top { background: var(--bg-app); border-bottom: 1px solid var(--border); padding: 8px 16px; }
+.header-row1 { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.header-row3 { display: flex; align-items: center; gap: 4px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.04); }
+
+/* ═══ METRIC CARD (Dashboard KPI) ── */
+.metric-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; transition: all 0.2s ease; }
+.metric-card:hover { border-color: rgba(45,212,191,0.2); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.metric-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #64748B; font-weight: 600; }
+.metric-value { font-size: 28px; font-weight: 800; font-family: var(--font-mono); color: var(--text-primary); }
+
+/* ═══ CHART / GAUGE ── */
+.gauge-ring { stroke: #1F2A37; stroke-width: 6; }
+.gauge-progress { stroke: #2DD4BF; stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.8s ease; }
+
+/* ═══ COUNT-UP ANIMATION ── */
+@keyframes countUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.count-anim { animation: countUp 0.4s ease-out both; }
+
+/* ═══ PULSE LIVE DOT ── */
+@keyframes pulseLive { 0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); } 50% { box-shadow: 0 0 0 6px rgba(16,185,129,0); } }
+.pulse-live { animation: pulseLive 1.5s infinite ease-in-out; }
+
+/* ═══ MOBILE SIDEBAR HAMBURGER ── */
+.mobile-menu-btn { display: none; }
+@media (max-width: 1024px) {
+  .sidebar-container { transform: translateX(-100%); transition: transform 0.25s ease; }
+  .sidebar-container.open { transform: translateX(0); }
+  .main-offset { margin-left: 0; }
+  .mobile-menu-btn { display: flex; }
 }
 
-/* Cahaya lembut di belakang CTA */
-.glow-amber {
-  box-shadow: 0 0 44px -12px rgba(251, 191, 36, 0.45);
-}
+/* ═══ NO SCROLLBAR (utility) ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ═══ GLOW CARD LIGHT ── */
+.glow-card { box-shadow: 0 0 24px -8px rgba(45,212,191,0.15); }
