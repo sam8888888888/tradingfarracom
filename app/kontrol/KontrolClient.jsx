@@ -146,7 +146,7 @@ export default function KontrolClient({ role }) {
 
   // ── Render ─────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen flex flex-col bg-[#05080F] text-slate-200">
+    <AppShell role={role}>
       <GlobalHeader role={role} />
       {!isAdmin && (
         <div className="px-6 py-2 bg-amber-500/10 border-b border-amber-500/20 text-amber-300 text-[11px] font-mono">
@@ -297,8 +297,7 @@ export default function KontrolClient({ role }) {
         )}
       </main>
 
-      <GlobalFooter />
-
+        {/* footer removed — included by AppShell */}
       {/* ── MODALS ────────────────────────────────────────────── */}
       {selectedBroker && (
         <DetailModal broker={selectedBroker} onClose={() => setSelectedBroker(null)} />
@@ -632,6 +631,6 @@ function OverrideModal({ brokerId, initialTP, initialHC, onSave, onClose }) {
           </button>
         </div>
       </div>
-    </div>
+    </AppShell>
   );
 }

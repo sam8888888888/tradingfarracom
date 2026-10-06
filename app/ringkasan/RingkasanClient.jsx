@@ -510,7 +510,7 @@ export default function RingkasanClient({ role, embedded = false }) {
   const snapHasData = execData?.dataState?.snapshotHasData;
 
   return (
-    <div className={embedded ? "w-full" : "min-h-screen bg-[#05080F]"}>
+    <AppShell className={embedded ? "w-full" : "min-h-screen bg-[var(--bg-app)]"} role="shell-wrapper" role={role}>
       {!embedded && <GlobalHeader role={role} />}
       <div className="px-4 md:px-6 py-4 max-w-7xl mx-auto w-full">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-1">
@@ -616,7 +616,7 @@ export default function RingkasanClient({ role, embedded = false }) {
         <SectionTitle num={9} title="Benchmark & Alpha — EA vs Pasar" accent="bg-amber-500/80" />
         <BenchmarkSection />
       </div>
-      {!embedded && <GlobalFooter />}
-    </div>
+        {/* AppShell footer handled by wrapper close */}
+    </AppShell>
   );
 }
