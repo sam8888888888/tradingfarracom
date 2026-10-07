@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import GlobalHeader from "@/components/GlobalHeader";
 import GlobalFooter from "@/components/GlobalFooter";
+import AppShell from "@/components/AppShell";
 import BenchmarkSection from "@/components/BenchmarkSection";
 import {
   ComposedChart, Area, Line, AreaChart,
@@ -509,8 +510,16 @@ export default function RingkasanClient({ role, embedded = false }) {
   const liveHasData = execData?.dataState?.liveHasData;
   const snapHasData = execData?.dataState?.snapshotHasData;
 
+  // FIX (7 Okt 2026) — /reporting 500 "ReferenceError: AppShell is not defined":
+  // wrapper dulu diubah paksa jadi <AppShell> tapi import-nya tidak pernah
+  // ditambah + atribut role dobel. Sekarang:
+  //   embedded (dipakai tab Summary di /reporting) → kontainer <div> polos,
+  //   tanpa sidebar/footer tambahan karena induknya sudah punya.
+  //   non-embedded (/ringkasan mandiri) → AppShell penuh (sidebar + footer).
+  const ShellTag = embedded ? "div" : AppShell;
+
   return (
-    <AppShell className={embedded ? "w-full" : "min-h-screen bg-[var(--bg-app)]"} role="shell-wrapper" role={role}>
+    <ShellTag {...(embedded ? { className: "w-full" } : { role })}>
       {!embedded && <GlobalHeader role={role} />}
       <div className="px-4 md:px-6 py-4 max-w-7xl mx-auto w-full">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-1">
@@ -616,7 +625,7 @@ export default function RingkasanClient({ role, embedded = false }) {
         <SectionTitle num={9} title="Benchmark & Alpha — EA vs Pasar" accent="bg-amber-500/80" />
         <BenchmarkSection />
       </div>
-        {/* AppShell footer handled by wrapper close */}
-    </AppShell>
+        {/* footer: disediakan AppShell saat non-embedded; embedded tanpa footer */}
+    </ShellTag>
   );
 }
