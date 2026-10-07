@@ -1,4 +1,5 @@
 "use client";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, Settings, ShieldCheck, LockKeyhole, BarChart3, ChartSpline, FileCheck, Globe, TrendingUp, ChevronRight, Building2, Server, Zap } from "lucide-react";
 
@@ -12,6 +13,16 @@ export default function Sidebar({ role = "guest" }) {
   const isAdmin = role === "admin";
   const isStaff = isAdmin || role === "sekretaris" || role === "investor";
 
+  // ZONA diambil dari API (sama seperti header lama) — JANGAN di-hardcode.
+  // Sebelumnya uk/euro ditulis mati, jadi US & ASIA hilang dari menu.
+  const [zones, setZones] = useState([]);
+  useEffect(() => {
+    fetch("/api/zones")
+      .then((r) => r.json())
+      .then((d) => setZones(d.zones || []))
+      .catch(() => {});
+  }, []);
+
   const navSections = [
     {
       label: "WORKSPACE",
@@ -24,10 +35,16 @@ export default function Sidebar({ role = "guest" }) {
     {
       label: "PERFORMANCE",
       items: [
+        // Semua zona dari API: UK ZONE, EU ZONE, US ZONE, ASIA ZONE (label
+        // " ZONE" dipangkas supaya rapi di sidebar).
+        ...zones.map((z) => ({
+          href: `/performance/${z.value}`,
+          label: z.label.replace(/\s*ZONE\s*$/i, ""),
+          icon: Globe,
+          show: true,
+        })),
         { href: "/performance/cent", label: "Cent", icon: BarChart3, show: true },
         { href: "/performance/propfirm", label: "Propfirm", icon: TrendingUp, show: true },
-        { href: "/performance/uk", label: "UK", icon: Globe, show: true },
-        { href: "/performance/euro", label: "Euro", icon: Globe, show: true },
       ],
     },
     {
