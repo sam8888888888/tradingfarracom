@@ -88,7 +88,7 @@ export default function SecurityTab() {
     }
   };
 
-  if (loading) return <p className="text-white/40 text-sm font-mono py-8">Memuat data keamanan...</p>;
+  if (loading) return <p className="text-white/50 text-sm font-mono py-8">Memuat data keamanan...</p>;
 
   return (
     <div className="space-y-5 max-w-3xl">
@@ -98,23 +98,23 @@ export default function SecurityTab() {
       <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
           <div className="text-lg font-mono font-bold text-white">{stats?.total ?? 0}</div>
-          <div className="text-[10px] text-white/40 font-mono uppercase mt-1">Total Login</div>
+          <div className="text-[10px] text-white/50 font-mono uppercase mt-1">Total Login</div>
         </div>
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
           <div className="text-lg font-mono font-bold text-emerald-400">{stats?.success ?? 0}</div>
-          <div className="text-[10px] text-white/40 font-mono uppercase mt-1">Sukses</div>
+          <div className="text-[10px] text-white/50 font-mono uppercase mt-1">Sukses</div>
         </div>
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
           <div className="text-lg font-mono font-bold text-red-400">{stats?.failed ?? 0}</div>
-          <div className="text-[10px] text-white/40 font-mono uppercase mt-1">Gagal</div>
+          <div className="text-[10px] text-white/50 font-mono uppercase mt-1">Gagal</div>
         </div>
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
           <div className="text-lg font-mono font-bold text-sky-400">{stats?.uniqueUsers ?? 0}</div>
-          <div className="text-[10px] text-white/40 font-mono uppercase mt-1">User Aktif</div>
+          <div className="text-[10px] text-white/50 font-mono uppercase mt-1">User Aktif</div>
         </div>
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
           <div className="text-lg font-mono font-bold text-amber-400">{stats?.uniqueIps ?? 0}</div>
-          <div className="text-[10px] text-white/40 font-mono uppercase mt-1">IP Berbeda</div>
+          <div className="text-[10px] text-white/50 font-mono uppercase mt-1">IP Berbeda</div>
         </div>
       </div>
 
@@ -123,7 +123,7 @@ export default function SecurityTab() {
         <div className="flex items-center justify-between gap-3 mb-2">
           <div>
             <div className="text-xs font-bold font-mono text-amber-400">🛡 IP Whitelist</div>
-            <div className="text-[10px] text-white/40 font-mono mt-0.5">
+            <div className="text-[10px] text-white/50 font-mono mt-0.5">
               Aktif = hanya IP di daftar yang boleh login. JANGAN lupa daftarkan IP Anda sendiri sebelum mengaktifkan!
             </div>
           </div>
@@ -141,7 +141,7 @@ export default function SecurityTab() {
 
         <div className="flex flex-wrap gap-1.5 mb-3">
           {(config?.ipWhitelist || []).length === 0 ? (
-            <span className="text-[10px] font-mono text-white/30">Belum ada IP terdaftar.</span>
+            <span className="text-[10px] font-mono text-white/50">Belum ada IP terdaftar.</span>
           ) : (
             (config?.ipWhitelist || []).map((ip) => (
               <span key={ip} className="inline-flex items-center gap-1 bg-[#05080F] border border-[#1a2332] rounded px-2 py-1 text-[10px] font-mono text-sky-300">
@@ -163,7 +163,7 @@ export default function SecurityTab() {
             + Tambah
           </button>
         </div>
-        <p className="text-[9px] text-white/25 font-mono mt-2">
+        <p className="text-[10px] text-white/25 font-mono mt-2">
           💡 IP Anda saat ini (untuk whitelist) bisa dilihat dari log login di bawah — baris paling atas dengan status sukses.
         </p>
       </div>
@@ -173,7 +173,7 @@ export default function SecurityTab() {
         <div className="flex items-center justify-between mb-2">
           <div>
             <div className="text-xs font-bold font-mono text-amber-400">📋 Log Login</div>
-            <div className="text-[10px] text-white/40 font-mono mt-0.5">150 percobaan terakhir — siapa masuk, kapan, dari IP mana</div>
+            <div className="text-[10px] text-white/50 font-mono mt-0.5">150 percobaan terakhir — siapa masuk, kapan, dari IP mana</div>
           </div>
           <button onClick={clearLogs} className="px-2 py-1 rounded text-[10px] font-mono text-red-400/80 hover:text-red-300 border border-red-900/40">
             🗑 Hapus Log
@@ -181,12 +181,12 @@ export default function SecurityTab() {
         </div>
 
         {logs.length === 0 ? (
-          <p className="text-[10px] font-mono text-white/30 py-4">Belum ada catatan login.</p>
+          <p className="text-[10px] font-mono text-white/50 py-4">Belum ada catatan login.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-[11px] font-mono">
               <thead>
-                <tr className="text-[9px] uppercase tracking-wider text-white/40 border-b border-[#1a2332]">
+                <tr className="text-[10px] uppercase tracking-wider text-white/50 border-b border-[#1a2332]">
                   <th className="py-1.5 pr-3">Waktu</th>
                   <th className="py-1.5 pr-3">User</th>
                   <th className="py-1.5 pr-3">IP</th>

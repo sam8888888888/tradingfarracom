@@ -433,7 +433,7 @@ export default function RoadmapClient({ role }) {
 
   const inputCls =
     "w-full bg-[#0d1420] border border-[#1a2332] rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/50 disabled:opacity-60 disabled:cursor-not-allowed";
-  const labelCls = "block text-[10px] font-mono uppercase tracking-wider text-white/40 mb-1";
+  const labelCls = "block text-[10px] font-mono uppercase tracking-wider text-white/50 mb-1";
 
   return (
     <div className="isi-sidebar min-h-screen bg-[#05080F] flex flex-col">
@@ -445,12 +445,12 @@ export default function RoadmapClient({ role }) {
             <h1 className="text-xl md:text-2xl font-bold font-mono text-white">
               🗺 ROADMAP TRADING — HOW TO BE BILLIONAIRE
             </h1>
-            <p className="text-[11px] font-mono text-white/40 mt-1">
+            <p className="text-[11px] font-mono text-white/50 mt-1">
               Ultra Compound 2.0 — Self-Funding Capital Flywheel · TradingCenter.site
             </p>
           </div>
           {cfg?.updatedBy && (
-            <div className="text-[10px] font-mono text-white/30 text-right">
+            <div className="text-[10px] font-mono text-white/50 text-right">
               <div>Update terakhir: {cfg.updatedBy}</div>
               {cfg.updatedAt && <div>{new Date(cfg.updatedAt).toLocaleString("id-ID")}</div>}
             </div>
@@ -465,9 +465,9 @@ export default function RoadmapClient({ role }) {
                 key={t.key}
                 disabled
                 title="Segera menyusul"
-                className="px-3 py-2 rounded-lg border border-[#1a2332] bg-[#0A0F1A]/60 text-white/30 font-mono text-[11px] cursor-not-allowed"
+                className="px-3 py-2 rounded-lg border border-[#1a2332] bg-[#0A0F1A]/60 text-white/50 font-mono text-[11px] cursor-not-allowed"
               >
-                {t.label} <span className="ml-1 text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-amber-400/70">SOON</span>
+                {t.label} <span className="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-amber-400/70">SOON</span>
               </button>
             ) : (
               <button
@@ -493,7 +493,7 @@ export default function RoadmapClient({ role }) {
         )}
 
         {!draft && !err && (
-          <p className="font-mono text-xs text-white/40">Memuat roadmap...</p>
+          <p className="font-mono text-xs text-white/50">Memuat roadmap...</p>
         )}
 
         {tab === "ringkasan" && draft && computedAll && Object.keys(computedAll).length > 0 && (
@@ -544,7 +544,7 @@ function PhaseView({
   const f = phase; // alias — objek fase aktif
   const inputCls =
     "w-full bg-[#0d1420] border border-[#1a2332] rounded-lg px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/50 disabled:opacity-60 disabled:cursor-not-allowed";
-  const labelCls = "block text-[10px] font-mono uppercase tracking-wider text-white/40 mb-1";
+  const labelCls = "block text-[10px] font-mono uppercase tracking-wider text-white/50 mb-1";
   const num = (v) => {
     const x = parseFloat(v);
     return isNaN(x) ? 0 : x;
@@ -559,7 +559,7 @@ function PhaseView({
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-sm font-bold font-mono text-amber-300">⚙️ PARAMETER {meta.title}</h2>
           {!canEdit && (
-            <span className="text-[10px] font-mono text-white/30">
+            <span className="text-[10px] font-mono text-white/50">
               🔒 Hanya admin & sekretaris yang bisa mengubah
             </span>
           )}
@@ -620,7 +620,7 @@ function PhaseView({
                 value={round4(f.alloc.treasury * 100)}
                 onChange={(e) => set("alloc.treasury", num(e.target.value) / 100)} />
             </div>
-            <div className="mt-1 text-[9px] font-mono text-white/30">
+            <div className="mt-1 text-[10px] font-mono text-white/50">
               🔄 Compound · 👨‍👩‍👧 WD Pribadi · 🏢 WD Ops · 🔒 WD Darurat · ⚡ Treasury
             </div>
           </div>
@@ -650,15 +650,15 @@ function PhaseView({
       {/* ── TABEL PROYEKSI 20 HARI ── */}
       <section className="mb-6 rounded-2xl border border-[#1a2332] bg-[#0A0F1A] p-4 md:p-5 overflow-hidden">
         <h2 className="text-sm font-bold font-mono text-white mb-1">
-          📈 PROYEKSI {f.tradingDays} HARI TRADING <span className="text-white/30 font-normal">(per akun)</span>
+          📈 PROYEKSI {f.tradingDays} HARI TRADING <span className="text-white/50 font-normal">(per akun)</span>
         </h2>
-        <p className="text-[10px] font-mono text-white/30 mb-4">
+        <p className="text-[10px] font-mono text-white/50 mb-4">
           Kalender otomatis — tanggal berikutnya mengikuti tanggal mulai, Sabtu & Minggu dilewati.
         </p>
         <div className="overflow-x-auto -mx-1 px-1">
           <table className="w-full text-[11px] font-mono">
             <thead>
-              <tr className="text-white/40 text-[9px] uppercase tracking-wider">
+              <tr className="text-white/50 text-[10px] uppercase tracking-wider">
                 <th className="text-left py-2 pr-2">Hari</th>
                 <th className="text-left py-2 pr-2">Tanggal</th>
                 <th className="text-right py-2 px-2">Modal Awal</th>
@@ -696,11 +696,11 @@ function PhaseView({
                 <td className="py-2 pr-2 whitespace-nowrap font-bold">{main.panenRow.date}</td>
                 <td className="py-2 px-2 text-right">{fmtUSD(main.panenRow.modal0)}</td>
                 <td className="py-2 px-2 text-right text-emerald-300">+{fmtUSD(main.panenRow.profit)}</td>
-                <td className="py-2 px-2 text-right text-white/40">—</td>
-                <td className="py-2 px-2 text-right text-white/40">—</td>
-                <td className="py-2 px-2 text-right text-white/40">—</td>
-                <td className="py-2 px-2 text-right text-white/40">—</td>
-                <td className="py-2 px-2 text-right text-white/40">—</td>
+                <td className="py-2 px-2 text-right text-white/50">—</td>
+                <td className="py-2 px-2 text-right text-white/50">—</td>
+                <td className="py-2 px-2 text-right text-white/50">—</td>
+                <td className="py-2 px-2 text-right text-white/50">—</td>
+                <td className="py-2 px-2 text-right text-white/50">—</td>
                 <td className="py-2 px-2 text-right font-bold text-amber-100">{fmtUSD(main.panenRow.modal1)}</td>
                 <td className="py-2 px-2 text-right font-bold">{fmtUSD(main.panenRow.totalKeluar)}</td>
                 <td className="py-2 pl-2 text-right font-bold">Rp{fmtIDR(main.panenRow.idr)}</td>
@@ -719,7 +719,7 @@ function PhaseView({
               Aset berbeda · Isolasi total
             </span>
           </div>
-          <p className="text-[10px] font-mono text-white/30 mb-3">
+          <p className="text-[10px] font-mono text-white/50 mb-3">
             Lahir saat Treasury akun utama (semua akun) ≥ ${f.child.treasuryThreshold} · Modal = Treasury terkumpul · Profit {Math.round(f.child.profitRate * 100)}%/hari
           </p>
 
@@ -740,7 +740,7 @@ function PhaseView({
               <div className="overflow-x-auto -mx-1 px-1">
                 <table className="w-full text-[11px] font-mono">
                   <thead>
-                    <tr className="text-white/40 text-[9px] uppercase tracking-wider">
+                    <tr className="text-white/50 text-[10px] uppercase tracking-wider">
                       <th className="text-left py-2 pr-2">Hari</th>
                       <th className="text-left py-2 pr-2">Tanggal</th>
                       <th className="text-right py-2 px-2">Modal Awal</th>
@@ -778,11 +778,11 @@ function PhaseView({
                         <td className="py-2 pr-2 whitespace-nowrap font-bold">{child.panenRow.date}</td>
                         <td className="py-2 px-2 text-right">{fmtUSD(child.panenRow.modal0)}</td>
                         <td className="py-2 px-2 text-right text-emerald-300">+{fmtUSD(child.panenRow.profit)}</td>
-                        <td className="py-2 px-2 text-right text-white/40">—</td>
-                        <td className="py-2 px-2 text-right text-white/40">—</td>
-                        <td className="py-2 px-2 text-right text-white/40">—</td>
-                        <td className="py-2 px-2 text-right text-white/40">—</td>
-                        <td className="py-2 px-2 text-right text-white/40">—</td>
+                        <td className="py-2 px-2 text-right text-white/50">—</td>
+                        <td className="py-2 px-2 text-right text-white/50">—</td>
+                        <td className="py-2 px-2 text-right text-white/50">—</td>
+                        <td className="py-2 px-2 text-right text-white/50">—</td>
+                        <td className="py-2 px-2 text-right text-white/50">—</td>
                         <td className="py-2 px-2 text-right font-bold text-violet-100">{fmtUSD(child.panenRow.modal1)}</td>
                         <td className="py-2 px-2 text-right font-bold">{fmtUSD(child.panenRow.totalKeluar)}</td>
                         <td className="py-2 pl-2 text-right font-bold">Rp{fmtIDR(child.panenRow.idr)}</td>
@@ -822,7 +822,7 @@ function PhaseView({
         <h2 className="text-sm font-bold font-mono text-white mb-3">📜 GARIS PANDUAN KERJA & IRON RULES</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-[11px] font-mono leading-relaxed">
           <div>
-            <div className="text-white/40 text-[10px] uppercase tracking-wider mb-2">Bagaimana Sistem Bekerja</div>
+            <div className="text-white/50 text-[10px] uppercase tracking-wider mb-2">Bagaimana Sistem Bekerja</div>
             <ul className="space-y-1.5 text-white/80">
               <li>💵 <b>Modal awal sekali</b> ({f.accounts} akun × ${fmtUSD(f.capitalPerAccount)} = ${fmtUSD(f.capitalPerAccount * f.accounts)}), <b>zero injection</b> — profit yang bekerja.</li>
               <li>📈 Target <b>{Math.round(f.profitRate * 100)}%/hari</b> per akun, {f.tradingDays} hari trading per fase, Sabtu & Minggu libur.</li>
@@ -834,7 +834,7 @@ function PhaseView({
             </ul>
           </div>
           <div>
-            <div className="text-white/40 text-[10px] uppercase tracking-wider mb-2">⚖️ Iron Rules — Tidak Bisa Diganggu Gugat</div>
+            <div className="text-white/50 text-[10px] uppercase tracking-wider mb-2">⚖️ Iron Rules — Tidak Bisa Diganggu Gugat</div>
             <ol className="space-y-1.5 text-white/80 list-decimal list-inside">
               <li>WD wajib setiap hari trading — tidak ada hari tanpa WD.</li>
               <li>Zero injection dari luar — semua self-funding.</li>
@@ -847,7 +847,7 @@ function PhaseView({
             </ol>
           </div>
         </div>
-        <div className="mt-4 pt-3 border-t border-[#0d1420] text-center text-[9px] font-mono text-white/25">
+        <div className="mt-4 pt-3 border-t border-[#0d1420] text-center text-[10px] font-mono text-white/25">
           © TANTE HEDON TRADING SYSTEM · TradingCenter.site · ROADMAP: How to Be Billionaire · Proyeksi, bukan jaminan hasil
         </div>
       </section>
@@ -917,7 +917,7 @@ function RingkasanView({ cfg, draft, computedAll, meta }) {
   });
 
   if (!rows.length) {
-    return <p className="font-mono text-xs text-white/40">Memuat ringkasan...</p>;
+    return <p className="font-mono text-xs text-white/50">Memuat ringkasan...</p>;
   }
 
   const TOT = rows.reduce(
@@ -944,7 +944,7 @@ function RingkasanView({ cfg, draft, computedAll, meta }) {
   const gabunganGrand = TOT.grand + CHILD_TOT.grand;
   const gabunganIdr = TOT.grandIdr + CHILD_TOT.grandIdr;
 
-  const thCls = "text-left py-2 pr-2 text-white/40 text-[9px] uppercase tracking-wider whitespace-nowrap";
+  const thCls = "text-left py-2 pr-2 text-white/50 text-[10px] uppercase tracking-wider whitespace-nowrap";
   const tdCls = "py-1.5 pr-2 text-right font-mono whitespace-nowrap";
   const labelClsT = "py-1.5 pr-3 text-left font-mono text-white/60 whitespace-nowrap";
 
@@ -955,7 +955,7 @@ function RingkasanView({ cfg, draft, computedAll, meta }) {
         <h2 className="text-sm md:text-base font-bold font-mono text-emerald-300 mb-1">
           📊 RINGKASAN GRAND TOTAL — ROADMAP HOW TO BE BILLIONAIRE
         </h2>
-        <p className="text-[11px] font-mono text-white/40">
+        <p className="text-[11px] font-mono text-white/50">
           {rows.length} cluster utama · {nChildBorn} akun anak · ±{totalHari} hari trading + panen · Ultra Compound 2.0 — Self-Funding Capital Flywheel
         </p>
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -969,7 +969,7 @@ function RingkasanView({ cfg, draft, computedAll, meta }) {
       {/* ── TABEL RINGKASAN PER FASE ── */}
       <section className="mb-6 rounded-2xl border border-[#1a2332] bg-[#0A0F1A] p-4 md:p-5 overflow-hidden">
         <h3 className="text-sm font-bold font-mono text-white mb-1">📋 RINGKASAN PER CLUSTER (angka hidup)</h3>
-        <p className="text-[10px] font-mono text-white/30 mb-3">
+        <p className="text-[10px] font-mono text-white/50 mb-3">
           Berubah otomatis saat parameter fase diubah · nilai = laporan akhir per fase
         </p>
         <div className="overflow-x-auto -mx-1 px-1">
@@ -1002,7 +1002,7 @@ function RingkasanView({ cfg, draft, computedAll, meta }) {
               <tr className="border-t border-[#0d1420]">
                 <td className={labelClsT}>📈 Modal Akhir/Akun ($)</td>
                 {rows.map((r) => <td key={r.key} className={tdCls}>{fmtUSD(r.modalAkhirPerAkun)}</td>)}
-                <td className={`${tdCls} pl-2 pr-0 text-white/40`}>—</td>
+                <td className={`${tdCls} pl-2 pr-0 text-white/50`}>—</td>
               </tr>
               <tr className="border-t border-[#0d1420]">
                 <td className={labelClsT}>🏆 Total Panen ($)</td>
@@ -1052,13 +1052,13 @@ function RingkasanView({ cfg, draft, computedAll, meta }) {
             {nChildBorn} akun anak (F1 lahir treasury · F2/F3 modal $100)
           </span>
         </div>
-        <p className="text-[10px] font-mono text-white/30 mb-3">
+        <p className="text-[10px] font-mono text-white/50 mb-3">
           Sesuai Excel: F1 lahir dari Treasury ($173,66) · F2/F3 dibuka modal tetap $100 & main penuh + panen · isolasi total.
         </p>
         <div className="overflow-x-auto -mx-1 px-1">
           <table className="w-full text-[11px] font-mono">
             <thead>
-              <tr className="text-white/40 text-[9px] uppercase tracking-wider">
+              <tr className="text-white/50 text-[10px] uppercase tracking-wider">
                 <th className="text-left py-2 pr-2">Fase</th>
                 <th className="text-left py-2 pr-2">Status</th>
                 <th className="text-right py-2 px-2">Modal Awal ($)</th>
@@ -1076,7 +1076,7 @@ function RingkasanView({ cfg, draft, computedAll, meta }) {
                         {r.mode === "fixed" ? "✅ modal $100 · main penuh + panen" : `✅ lahir ${r.bornDay} (detail di tab F1)`}
                       </span>
                     ) : (
-                      <span className="text-white/40">{r.message}</span>
+                      <span className="text-white/50">{r.message}</span>
                     )}
                   </td>
                   <td className="py-1.5 px-2 text-right">{fmtUSD(r.modalAwal)}</td>
@@ -1127,7 +1127,7 @@ function RingkasanView({ cfg, draft, computedAll, meta }) {
             </div>
           ))}
         </div>
-        <div className="mt-4 pt-3 border-t border-[#0d1420] text-center text-[9px] font-mono text-white/25">
+        <div className="mt-4 pt-3 border-t border-[#0d1420] text-center text-[10px] font-mono text-white/25">
           © TANTE HEDON TRADING SYSTEM · TradingCenter.site · ROADMAP: How to Be Billionaire · 3 Fase + Akun Anak Complete 🏆 · Proyeksi, bukan jaminan hasil
         </div>
       </section>
@@ -1138,9 +1138,9 @@ function RingkasanView({ cfg, draft, computedAll, meta }) {
 function InfoCard({ label, value, sub }) {
   return (
     <div className="rounded-xl border border-[#1a2332] bg-[#0A0F1A] p-4">
-      <div className="text-[10px] font-mono uppercase tracking-wider text-white/40">{label}</div>
+      <div className="text-[10px] font-mono uppercase tracking-wider text-white/50">{label}</div>
       <div className="mt-1 text-lg font-bold font-mono text-white">{value}</div>
-      {sub && <div className="mt-1 text-[10px] font-mono text-white/30">{sub}</div>}
+      {sub && <div className="mt-1 text-[10px] font-mono text-white/50">{sub}</div>}
     </div>
   );
 }
@@ -1148,7 +1148,7 @@ function InfoCard({ label, value, sub }) {
 function MiniStat({ label, value, accent }) {
   return (
     <div className={`rounded-lg border px-3 py-2 ${accent ? "border-violet-400/40 bg-violet-500/[0.08]" : "border-white/5 bg-white/[0.02]"}`}>
-      <div className="text-[9px] font-mono uppercase tracking-wider text-white/30">{label}</div>
+      <div className="text-[10px] font-mono uppercase tracking-wider text-white/50">{label}</div>
       <div className={`text-sm font-bold font-mono ${accent ? "text-violet-200" : "text-white"}`}>{value}</div>
     </div>
   );
@@ -1157,9 +1157,9 @@ function MiniStat({ label, value, accent }) {
 function FinalStat({ label, value, sub, accent }) {
   return (
     <div className={`rounded-xl border p-3 ${accent ? "border-amber-500/30 bg-amber-500/[0.06]" : "border-[#1a2332] bg-white/[0.02]"}`}>
-      <div className="text-[9px] font-mono uppercase tracking-wider text-white/40">{label}</div>
+      <div className="text-[10px] font-mono uppercase tracking-wider text-white/50">{label}</div>
       <div className={`mt-1 text-sm md:text-base font-bold font-mono ${accent ? "text-amber-300" : "text-white"}`}>{value}</div>
-      {sub && <div className="mt-0.5 text-[9px] font-mono text-white/30">{sub}</div>}
+      {sub && <div className="mt-0.5 text-[10px] font-mono text-white/50">{sub}</div>}
     </div>
   );
 }

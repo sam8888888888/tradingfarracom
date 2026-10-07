@@ -237,7 +237,7 @@ function VpsSection({ vpsList, brokers, onChanged, setError }) {
           </thead>
           <tbody>
             {vpsList.length === 0 && (
-              <tr><td colSpan={3} className="text-center text-white/40 py-4">No VPS registered yet.</td></tr>
+              <tr><td colSpan={3} className="text-center text-white/50 py-4">No VPS registered yet.</td></tr>
             )}
             {vpsList.map((v) => (
               <tr key={v.id} className="border-b border-[#0d1420] last:border-0">
@@ -388,7 +388,7 @@ function ZoneSection({ zones, regions, onChanged, setError }) {
           </thead>
           <tbody>
             {zones.length === 0 && (
-              <tr><td colSpan={4} className="text-center text-white/40 py-4">No zones registered yet.</td></tr>
+              <tr><td colSpan={4} className="text-center text-white/50 py-4">No zones registered yet.</td></tr>
             )}
             {zones.map((z) => (
               <tr key={z.value} className="border-b border-[#0d1420] last:border-0">
@@ -543,7 +543,7 @@ function RegionSection({ regions, zones, brokers, onChanged, setError }) {
           </thead>
           <tbody>
             {regions.length === 0 && (
-              <tr><td colSpan={4} className="text-center text-white/40 py-4">No regions registered yet.</td></tr>
+              <tr><td colSpan={4} className="text-center text-white/50 py-4">No regions registered yet.</td></tr>
             )}
             {regions.map((r) => (
               <tr key={r.value} className="border-b border-[#0d1420] last:border-0">
@@ -749,7 +749,7 @@ function BrokerSection({ brokers, vpsList, regions, onChanged, setError }) {
           </thead>
           <tbody>
             {brokers.length === 0 && (
-              <tr><td colSpan={7} className="text-center text-white/40 py-4">No brokers registered yet.</td></tr>
+              <tr><td colSpan={7} className="text-center text-white/50 py-4">No brokers registered yet.</td></tr>
             )}
             {brokers.map((b, idx) => (
               <tr key={b.slot} className="border-b border-[#0d1420] last:border-0">
@@ -1173,7 +1173,7 @@ function UserTab() {
             <button type="button" onClick={() => setEditUser(null)} className="px-4 py-2 text-xs font-mono rounded bg-white/5 border border-white/20 text-white/60 hover:text-white transition-colors">
               Cancel
             </button>
-            <span className="text-[11px] text-white/40 font-mono">Editing: {editUser.username}</span>
+            <span className="text-[11px] text-white/50 font-mono">Editing: {editUser.username}</span>
           </div>
         </form>
       )}
@@ -1257,7 +1257,7 @@ function UserTab() {
                     )}
                   </td>
                   <td className="px-4 py-2.5">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-mono ${u.twoFactorEnabled ? "bg-emerald-900/50 text-emerald-400" : "bg-white/5 text-white/40"}`}>
+                    <span className={`px-2 py-0.5 rounded text-[10px] font-mono ${u.twoFactorEnabled ? "bg-emerald-900/50 text-emerald-400" : "bg-white/5 text-white/50"}`}>
                       {u.twoFactorEnabled ? "🔐 ON" : "OFF"}
                     </span>
                   </td>
@@ -1274,7 +1274,7 @@ function UserTab() {
                     </button>
                     <button
                       onClick={() => handleDelete(u.username, u.isProtected)}
-                      className={`text-[11px] transition-colors ${u.isProtected ? "text-white/30 cursor-not-allowed" : "text-red-500/80 hover:text-red-400"}`}
+                      className={`text-[11px] transition-colors ${u.isProtected ? "text-white/50 cursor-not-allowed" : "text-red-500/80 hover:text-red-400"}`}
                     >
                       Delete
                     </button>
@@ -1292,7 +1292,7 @@ function UserTab() {
           <div className="bg-[#0A0F1A] border border-emerald-900/40 rounded-xl p-6 max-w-md w-full" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-emerald-400 font-bold font-mono text-sm">🔐 Two-Factor Authentication — {twoFaUser}</h3>
-              <button onClick={() => setTwoFaUser(null)} className="text-white/40 hover:text-white">✕</button>
+              <button onClick={() => setTwoFaUser(null)} className="text-white/50 hover:text-white">✕</button>
             </div>
 
             {twoFa && twoFa.enabled ? (
@@ -1472,7 +1472,7 @@ function BrandingTab() {
             ) : settings?.logoUrl ? (
               <img src={settings.logoUrl} alt="Logo saat ini" className="max-w-full max-h-full object-contain" />
             ) : (
-              <span className="text-[10px] text-white/30 font-mono">No logo yet</span>
+              <span className="text-[10px] text-white/50 font-mono">No logo yet</span>
             )}
           </div>
           <div>
@@ -1481,7 +1481,7 @@ function BrandingTab() {
               onChange={handleLogoSelect}
               className="text-white text-xs font-mono mb-2 block"
             />
-            <p className="text-[11px] text-white/40 font-mono mb-2">PNG/JPG/WEBP/SVG, max 2MB</p>
+            <p className="text-[11px] text-white/50 font-mono mb-2">PNG/JPG/WEBP/SVG, max 2MB</p>
             <div className="bg-sky-500/10 border border-sky-500/30 rounded px-3 py-2 mb-2 text-[11px] text-white/70 font-mono leading-relaxed">
               <strong className="text-sky-400">📐 Size guide:</strong><br />
               Minimal 200×200px, ideal 400×400px (persegi) atau 500×160px (landscape). PNG transparan paling bagus.

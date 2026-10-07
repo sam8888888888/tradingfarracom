@@ -53,7 +53,7 @@ function GoldChartWidget() {
       <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden" style={{ height: 450 }}>
         <div ref={containerRef} className="tradingview-widget-container w-full h-full" />
       </div>
-      <p className="text-white/30 text-[10px] font-mono mt-1.5">
+      <p className="text-white/50 text-[10px] font-mono mt-1.5">
         Price data by TradingView. Not part of the 58 broker account data.
       </p>
     </div>
@@ -284,7 +284,7 @@ function CalendarWidget() {
       <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden" style={{ height: 480 }}>
         <div ref={containerRef} className="tradingview-widget-container w-full h-full" />
       </div>
-      <p className="text-white/30 text-[10px] font-mono mt-1.5">
+      <p className="text-white/50 text-[10px] font-mono mt-1.5">
         Live economic calendar by TradingView.
       </p>
     </div>
@@ -416,11 +416,11 @@ export default function HomeClient({ role }) {
               <span className="w-1 h-4 bg-amber-500/80 rounded-full"></span>
               EA Feeder (MT5 Native) — White Label Data
             </h2>
-            <p className="text-white/40 text-[10px] font-mono mb-3 leading-relaxed">
+            <p className="text-white/50 text-[10px] font-mono mb-3 leading-relaxed">
               💡 Kenapa hanya USD? Hampir semua pair trading dipasangkan dengan USD (XAUUSD, EURUSD, GBPUSD, dll) — jadi berita USD adalah yang paling relevan untuk EA. Untuk berita pair/mata uang lain, lihat kalender TradingView di atas.
             </p>
             {feedEvents.length === 0 ? (
-              <p className="text-white/40 text-xs font-mono">
+              <p className="text-white/50 text-xs font-mono">
                 Waiting for EA feeder data... Update your EA to v6.6 to send calendar events here.
               </p>
             ) : (

@@ -356,7 +356,7 @@ export default function LaporanClient({ role, embedded = false }) {
           <div className="px-5 py-3 border-b border-[#1a2332] flex flex-wrap items-center justify-between gap-2">
             <div>
               <div className="text-xs font-bold tracking-widest font-mono text-amber-400">📅 Laporan Terjadwal — PDF Bulanan Otomatis</div>
-              <div className="text-[11px] text-white/40 font-mono mt-0.5">
+              <div className="text-[11px] text-white/50 font-mono mt-0.5">
                 Laporan performa bulan kalender sebelumnya dikirim otomatis ke email yang Anda daftarkan.
               </div>
             </div>
@@ -392,20 +392,20 @@ export default function LaporanClient({ role, embedded = false }) {
                 <div className="text-[10px] text-white/50 uppercase tracking-wide font-mono mb-2">Jadwal Pengiriman</div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-[10px] text-white/40 font-mono mb-1">Kirim tiap tanggal</label>
+                    <label className="block text-[10px] text-white/50 font-mono mb-1">Kirim tiap tanggal</label>
                     <input type="number" min="1" max="28" defaultValue={schedule?.dayOfMonth}
                       onBlur={(e) => saveSchedule({ dayOfMonth: e.target.value })}
                       className="w-full bg-[#05080F] border border-[#1a2332] rounded px-2 py-1.5 text-xs font-mono text-white" />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-white/40 font-mono mb-1">Jam (GMT+8)</label>
+                    <label className="block text-[10px] text-white/50 font-mono mb-1">Jam (GMT+8)</label>
                     <input type="number" min="0" max="23" defaultValue={schedule?.hourMyt}
                       onBlur={(e) => saveSchedule({ hourMyt: e.target.value })}
                       className="w-full bg-[#05080F] border border-[#1a2332] rounded px-2 py-1.5 text-xs font-mono text-white" />
                   </div>
                 </div>
                 {schedule && (
-                  <p className="text-[10px] text-white/40 font-mono mt-1.5">
+                  <p className="text-[10px] text-white/50 font-mono mt-1.5">
                     ⏰ {String(schedule.hourMyt).padStart(2, '0')}:00 <b className="text-white/70">MYT (GMT+8 — Asia/Singapore, zona server)</b> ={' '}
                     {String((schedule.hourMyt + 7) % 24).padStart(2, '0')}:00 WIB (GMT+7) = {String((schedule.hourMyt + 16) % 24).padStart(2, '0')}:00 UTC
                   </p>
@@ -420,7 +420,7 @@ export default function LaporanClient({ role, embedded = false }) {
                 {/* Daftar email — tambah/edit/hapus */}
                 <div className="space-y-1.5 mb-2">
                   {(schedule?.recipients || []).length === 0 && (
-                    <div className="text-[11px] text-white/30 font-mono py-1">
+                    <div className="text-[11px] text-white/50 font-mono py-1">
                       Belum ada penerima — tambahkan email di bawah.
                     </div>
                   )}
@@ -436,7 +436,7 @@ export default function LaporanClient({ role, embedded = false }) {
                             autoFocus
                           />
                           <button onClick={() => commitEdit(idx)} className="text-emerald-400 hover:text-emerald-300 text-xs font-mono" title="Simpan">✓</button>
-                          <button onClick={() => setEditIdx(-1)} className="text-white/40 hover:text-white/70 text-xs font-mono" title="Batal">✕</button>
+                          <button onClick={() => setEditIdx(-1)} className="text-white/50 hover:text-white/70 text-xs font-mono" title="Batal">✕</button>
                         </>
                       ) : (
                         <>
@@ -472,10 +472,10 @@ export default function LaporanClient({ role, embedded = false }) {
               </div>
             </div>
 
-            <div className="text-[11px] text-white/40 font-mono flex flex-wrap items-center gap-3 border-t border-[#1a2332] pt-3">
+            <div className="text-[11px] text-white/50 font-mono flex flex-wrap items-center gap-3 border-t border-[#1a2332] pt-3">
               <span>Terakhir terkirim: <b className="text-white/70">{schedule?.lastSentMonth || 'belum pernah'}</b></span>
               {sMsg && <span className={sMsg.startsWith('✅') || sMsg.startsWith('⏳') ? 'text-emerald-400' : 'text-red-400'}>{sMsg}</span>}
-              <span className="text-white/30 ml-auto">PDF bulan lalu: monthly_report_YYYY-MM.pdf di server · Notifikasi Telegram otomatis</span>
+              <span className="text-white/50 ml-auto">PDF bulan lalu: monthly_report_YYYY-MM.pdf di server · Notifikasi Telegram otomatis</span>
             </div>
           </div>
         </div>
@@ -555,9 +555,9 @@ export default function LaporanClient({ role, embedded = false }) {
         {/* ── GRAFIK ── */}
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4 mb-4" style={{ height: 340 }}>
           {loading ? (
-            <div className="h-full flex items-center justify-center text-white/40 text-xs font-mono">Loading data...</div>
+            <div className="h-full flex items-center justify-center text-white/50 text-xs font-mono">Loading data...</div>
           ) : hybridSeries.length === 0 ? (
-            <div className="h-full flex items-center justify-center text-white/40 text-xs font-mono text-center px-4">
+            <div className="h-full flex items-center justify-center text-white/50 text-xs font-mono text-center px-4">
               No data for this filter combination yet.
             </div>
           ) : (
@@ -625,18 +625,18 @@ export default function LaporanClient({ role, embedded = false }) {
             </thead>
             <tbody>
               {hybridSeries.length === 0 && (
-                <tr><td colSpan={5} className="text-center text-white/40 py-6">No data yet.</td></tr>
+                <tr><td colSpan={5} className="text-center text-white/50 py-6">No data yet.</td></tr>
               )}
               {hybridSeries.map((row) => (
                 <tr key={row.date} className="border-b border-[#0d1420] last:border-0">
                   <td className="px-4 py-2 text-white">
-                    {row.date} {row._liveOverride && <span className="text-emerald-400 text-[9px]">● LIVE</span>}
+                    {row.date} {row._liveOverride && <span className="text-emerald-400 text-[10px]">● LIVE</span>}
                   </td>
                   {/* FIX (11 Agu 2026, audit Reports — K2): snapshot kosong
                       ditampilkan "NO DATA" (abu-abu), bukan $0 yang menyesatkan */}
                   {row.isEmpty ? (
                     <>
-                      <td className="px-3 py-2 text-right text-white/30 italic" colSpan={4}>
+                      <td className="px-3 py-2 text-right text-white/50 italic" colSpan={4}>
                         NO DATA — EA tidak mengirim / akun offline
                       </td>
                     </>

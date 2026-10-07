@@ -38,7 +38,7 @@ export default function ReportingClient({ role }) {
         <div className="border-b border-[#1a2332] bg-[#080C14]">
           <div className="px-4 md:px-6 pt-4 pb-0 max-w-7xl mx-auto w-full">
             <h1 className="text-white text-lg md:text-xl font-bold font-mono mb-1">Reporting</h1>
-            <p className="text-white/40 text-[11px] font-mono mb-4">
+            <p className="text-white/50 text-[11px] font-mono mb-4">
               Ringkasan eksekutif & laporan performa — semua dalam satu tempat.
             </p>
             <div className="flex gap-2 flex-wrap">

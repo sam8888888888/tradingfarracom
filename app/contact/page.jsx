@@ -136,7 +136,7 @@ export default function ContactPage() {
               {loading ? "Sending..." : "📤 Send Message"}
             </button>
 
-            <p className="text-white/30 text-[10px] font-mono text-center">
+            <p className="text-white/50 text-[10px] font-mono text-center">
               Your message is saved & forwarded to our support team — we'll respond via the email/WhatsApp you provide above.
             </p>
           </div>

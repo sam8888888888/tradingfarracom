@@ -102,7 +102,7 @@ export default function AktivasiClient() {
     suspended: "text-red-400",
     grace: "text-amber-400",
     checking: "text-sky-400",
-    unactivated: "text-white/40",
+    unactivated: "text-white/50",
   };
 
   return (
@@ -116,7 +116,7 @@ export default function AktivasiClient() {
         </p>
 
         {licenseInfo && step === "input" && (
-          <div className={`mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4 ${statusColor[licenseInfo.status] || "text-white/40"}`}>
+          <div className={`mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4 ${statusColor[licenseInfo.status] || "text-white/50"}`}>
             <div className="flex items-center justify-between mb-2">
               <span className="font-bold text-sm">Lisensi Terpasang</span>
               <span className={`text-xs font-mono uppercase px-2 py-0.5 rounded ${licenseInfo.status === "active" ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/40" : licenseInfo.status === "expired" ? "bg-red-500/15 text-red-400 border-red-500/40" : licenseInfo.status === "grace" ? "bg-amber-500/15 text-amber-400 border-amber-500/40" : "bg-white/10 text-white/70 border-white/20"}`}>

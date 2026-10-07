@@ -34,7 +34,7 @@ function MetricCard({ title, value, sub, good }) {
     <div className={CARD}>
       <div className="text-[11px] text-white/50 uppercase tracking-wide">{title}</div>
       <div className={`text-2xl font-bold mt-1 ${good === true ? 'text-emerald-400' : good === false ? 'text-red-400' : 'text-white'}`}>{value}</div>
-      {sub && <div className="text-[11px] text-white/40 mt-1">{sub}</div>}
+      {sub && <div className="text-[11px] text-white/50 mt-1">{sub}</div>}
     </div>
   );
 }
@@ -44,7 +44,7 @@ function SectionTitle({ num, title, accent = 'bg-sky-500/80', extra }) {
     <div className="flex items-center justify-between flex-wrap gap-2 mb-3 mt-8 first:mt-0">
       <h3 className="text-white text-xs uppercase tracking-widest font-mono flex items-center gap-2">
         <span className={`w-1 h-4 ${accent} rounded-full`}></span>
-        <span className="text-white/40">{num}.</span> {title}
+        <span className="text-white/50">{num}.</span> {title}
       </h3>
       {extra}
     </div>
@@ -123,12 +123,12 @@ export default function AnalyticsClient({ role }) {
       <Sidebar role={role} />
       <div className="px-4 md:px-6 py-4 max-w-6xl mx-auto w-full">
         <h1 className="text-white text-lg font-bold font-mono mb-1">📊 Analytics &amp; Risk Intelligence</h1>
-        <p className="text-xs text-white/40 mb-4">Metrik institusional dari snapshot harian + posisi live. Estimasi, bukan janji presisi broker.</p>
+        <p className="text-xs text-white/50 mb-4">Metrik institusional dari snapshot harian + posisi live. Estimasi, bukan janji presisi broker.</p>
 
         {/* ── 1. METRICS ── */}
         <SectionTitle num={1} title="Metrik Institusional" accent="bg-sky-500/80" />
         {!metrics ? (
-          <p className="text-sm text-white/40">Memuat…</p>
+          <p className="text-sm text-white/50">Memuat…</p>
         ) : !metrics.enoughData ? (
           <div className={`${CARD} text-sm text-amber-300`}>⏳ Data belum cukup — {metrics.message || 'butuh ≥5 hari return.'} Snapshot harian terus terkumpul otomatis.</div>
         ) : (
@@ -143,7 +143,7 @@ export default function AnalyticsClient({ role }) {
               <MetricCard title="Expected Shortfall" value={`${metrics.esDailyPct}%`} sub="rata-rata hari terburuk" />
               <MetricCard title="Best / Worst Day" value={`${metrics.bestDayPct}% / ${metrics.worstDayPct}%`} sub={`${metrics.daysObserved} hari observasi`} />
             </div>
-            <p className="text-[11px] text-white/30 mt-3">Metode: return harian dari balance snapshot; VaR/ES historis; annualisasi √252.</p>
+            <p className="text-[11px] text-white/50 mt-3">Metode: return harian dari balance snapshot; VaR/ES historis; annualisasi √252.</p>
           </>
         )}
 
@@ -158,11 +158,11 @@ export default function AnalyticsClient({ role }) {
                 {p > 0 ? '+' : ''}{p}%
               </button>
             ))}
-            <span className="text-[11px] text-white/40 ml-2">Notional estimasi: XAU $240k/lot · Forex $100k/lot · lain $50k/lot</span>
+            <span className="text-[11px] text-white/50 ml-2">Notional estimasi: XAU $240k/lot · Forex $100k/lot · lain $50k/lot</span>
           </div>
         </div>
         {!stress ? (
-          <p className="text-sm text-white/40">Menghitung…</p>
+          <p className="text-sm text-white/50">Menghitung…</p>
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3 mb-3">
@@ -185,7 +185,7 @@ export default function AnalyticsClient({ role }) {
                       <td className={r.impact >= 0 ? 'text-emerald-400' : 'text-red-400'}>{fmtUsd(r.impact)}</td>
                     </tr>
                   ))}
-                  {!stress.symbols?.length && <tr><td colSpan={5} className="py-3 text-white/40">Tidak ada posisi net terbuka.</td></tr>}
+                  {!stress.symbols?.length && <tr><td colSpan={5} className="py-3 text-white/50">Tidak ada posisi net terbuka.</td></tr>}
                 </tbody>
               </table>
             </div>
@@ -195,7 +195,7 @@ export default function AnalyticsClient({ role }) {
         {/* ── 3. BROKER HEALTH ── */}
         <SectionTitle num={3} title="Broker Health" accent="bg-emerald-500/80" />
         {!brokers ? (
-          <p className="text-sm text-white/40">Memuat…</p>
+          <p className="text-sm text-white/50">Memuat…</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {brokers.map((b) => (
@@ -204,7 +204,7 @@ export default function AnalyticsClient({ role }) {
                   <span className="font-semibold text-sm">{b.broker}</span>
                   <ScoreBadge label={b.label} />
                 </div>
-                <div className="text-3xl font-bold mb-1">{b.compositeScore}<span className="text-sm text-white/40">/100</span></div>
+                <div className="text-3xl font-bold mb-1">{b.compositeScore}<span className="text-sm text-white/50">/100</span></div>
                 <div className="text-[11px] text-white/50 space-y-0.5">
                   <div>Akun: {b.online}/{b.accounts} online · stale: {b.staleAccounts}</div>
                   <div>Balance: {fmtUsd(b.balance)} ({b.balanceSharePct}% dari total)</div>
@@ -213,14 +213,14 @@ export default function AnalyticsClient({ role }) {
                 </div>
               </div>
             ))}
-            {!brokers.length && <p className="text-sm text-white/40">Belum ada akun live.</p>}
+            {!brokers.length && <p className="text-sm text-white/50">Belum ada akun live.</p>}
           </div>
         )}
 
         {/* ── 4. SLIPPAGE ── */}
         <SectionTitle num={4} title="Slippage" accent="bg-rose-500/80" />
         {!slippage ? (
-          <p className="text-sm text-white/40">Memuat…</p>
+          <p className="text-sm text-white/50">Memuat…</p>
         ) : (
           <div className={CARD}>
             <p className="text-xs text-white/50 mb-2">{slippage.note}</p>
@@ -237,7 +237,7 @@ export default function AnalyticsClient({ role }) {
                 ))}
               </tbody>
             </table>
-            <p className="text-[11px] text-white/30 mt-2">Ambang warna: hijau &lt;$0.50 · kuning $0.50–1 · merah &gt;$1 per order.</p>
+            <p className="text-[11px] text-white/50 mt-2">Ambang warna: hijau &lt;$0.50 · kuning $0.50–1 · merah &gt;$1 per order.</p>
           </div>
         )}
 
@@ -274,15 +274,15 @@ export default function AnalyticsClient({ role }) {
             <div key={e.id} className={`${CARD} text-xs`}>
               <div className="flex justify-between mb-1">
                 <span className="font-semibold">{e.tag}</span>
-                <span className="text-white/40">{e.date}{e.accountId ? ` · akun ${e.accountId}` : ''} · oleh {e.createdBy}</span>
+                <span className="text-white/50">{e.date}{e.accountId ? ` · akun ${e.accountId}` : ''} · oleh {e.createdBy}</span>
               </div>
               <p className="text-white/70">{e.note}</p>
             </div>
           ))}
-          {!journal.length && <p className="text-sm text-white/40">Belum ada catatan.</p>}
+          {!journal.length && <p className="text-sm text-white/50">Belum ada catatan.</p>}
         </div>
 
-        <p className="text-white/30 text-[10px] font-mono mt-6">
+        <p className="text-white/50 text-[10px] font-mono mt-6">
           Laporan PDF terjadwal kini tersedia di menu Reports → Laporan Terjadwal.
         </p>
       </div>

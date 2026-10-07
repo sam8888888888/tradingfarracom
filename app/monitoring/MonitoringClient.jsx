@@ -17,7 +17,7 @@ function Field({ label, help, children }) {
     <div className="mb-5">
       <label className="block text-[11px] text-white/60 mb-1 font-mono uppercase tracking-wide">{label}</label>
       {children}
-      {help && <p className="text-[11px] text-white/40 mt-1 leading-relaxed">{help}</p>}
+      {help && <p className="text-[11px] text-white/50 mt-1 leading-relaxed">{help}</p>}
     </div>
   );
 }
@@ -165,7 +165,7 @@ export default function MonitoringClient({ role, embedded = false }) {
                 onChange={(v) => set("enabled", v)}
                 label="monitoring EA & notifikasi"
               />
-              <p className="text-[11px] text-white/40 mt-2">
+              <p className="text-[11px] text-white/50 mt-2">
                 Saat AKTIF, Command Center mengecek EA setiap menit. EA yang berhenti lapor akan
                 langsung di-notifikasi ke Telegram.
               </p>
@@ -266,19 +266,19 @@ export default function MonitoringClient({ role, embedded = false }) {
           <div className="space-y-5">
             <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-5">
               <h2 className="text-sm font-bold font-mono text-emerald-400 mb-4">📡 Status Akun</h2>
-              <p className="text-[11px] text-white/40 mb-3">
+              <p className="text-[11px] text-white/50 mb-3">
                 Pemeriksaan terakhir: {status?.lastCheckAt ? new Date(status.lastCheckAt).toLocaleString("id-ID") : "belum berjalan"}.
                 Akun <span className="text-amber-400">berhenti lapor</span>: <b>{staleAccounts.length}</b>
               </p>
               {(status?.accounts || []).length === 0 ? (
-                <p className="text-white/40 text-xs font-mono">Belum ada akun EA terdaftar.</p>
+                <p className="text-white/50 text-xs font-mono">Belum ada akun EA terdaftar.</p>
               ) : (
                 <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                   {(status?.accounts || []).map((a) => (
                     <div key={a.accountId} className="flex items-center justify-between bg-[#05080F] border border-[#161d2b] rounded-lg px-3 py-2">
                       <div className="min-w-0">
                         <div className="text-xs font-mono text-white/80 truncate">{a.label || a.accountId}</div>
-                        <div className="text-[10px] font-mono text-white/40">
+                        <div className="text-[10px] font-mono text-white/50">
                           {a.accountId} · {a.broker || "-"} {a.symbol || ""}
                         </div>
                       </div>
@@ -288,7 +288,7 @@ export default function MonitoringClient({ role, embedded = false }) {
                         ) : a.netStatus === "online" ? (
                           <span className="text-[10px] font-mono text-emerald-400">🟢 online</span>
                         ) : (
-                          <span className="text-[10px] font-mono text-white/30">⚪ belum kirim</span>
+                          <span className="text-[10px] font-mono text-white/50">⚪ belum kirim</span>
                         )}
                       </div>
                     </div>
@@ -300,13 +300,13 @@ export default function MonitoringClient({ role, embedded = false }) {
             <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-5">
               <h2 className="text-sm font-bold font-mono text-amber-400 mb-4">📜 Riwayat Notifikasi</h2>
               {log.length === 0 ? (
-                <p className="text-white/40 text-xs font-mono">Belum ada notifikasi terkirim.</p>
+                <p className="text-white/50 text-xs font-mono">Belum ada notifikasi terkirim.</p>
               ) : (
                 <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                   {log.slice().reverse().map((entry, i) => (
                     <div key={i} className="bg-[#05080F] border border-[#161d2b] rounded-lg px-3 py-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono text-white/40">
+                        <span className="text-[10px] font-mono text-white/50">
                           {new Date(entry.ts).toLocaleString("id-ID")}
                         </span>
                         <span className="text-[10px] font-mono uppercase text-white/50">

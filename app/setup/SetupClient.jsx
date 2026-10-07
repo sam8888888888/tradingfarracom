@@ -122,7 +122,7 @@ export default function SetupClient() {
         <div className="flex items-center gap-2 mb-8">
           {STEPS.map((s, i) => (
             <div key={s.id} className="flex-1">
-              <div className={`text-center text-[9px] font-mono uppercase tracking-wider mb-1 ${step >= i + 1 ? "text-amber-400" : "text-white/30"}`}>
+              <div className={`text-center text-[10px] font-mono uppercase tracking-wider mb-1 ${step >= i + 1 ? "text-amber-400" : "text-white/50"}`}>
                 {s.icon} {s.label}
               </div>
               <div className={`h-1.5 rounded-full ${step > i ? "bg-amber-500" : step === i + 1 ? "bg-amber-500/50" : "bg-[#1a2332]"}`} />
@@ -142,7 +142,7 @@ export default function SetupClient() {
                   <span className="text-xl">{s.icon}</span>
                   <div>
                     <div className="text-white font-semibold text-sm">{s.label}</div>
-                    <div className="text-white/40 text-[11px] font-mono">{s.desc}</div>
+                    <div className="text-white/50 text-[11px] font-mono">{s.desc}</div>
                   </div>
                 </li>
               ))}
@@ -153,7 +153,7 @@ export default function SetupClient() {
             >
               🚀 Mulai Setup
             </button>
-            <p className="text-center text-white/30 text-[10px] font-mono mt-3">
+            <p className="text-center text-white/50 text-[10px] font-mono mt-3">
               Butuh ±2 menit · Lisensi didapat dari thedonlabs.com
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function SetupClient() {
         {step === 1 && (
           <form onSubmit={createAdmin} className="bg-[#0A0F1A] border border-[#1a2332] rounded-2xl p-6">
             <div className="text-sm font-bold text-white font-mono mb-1">👤 Langkah 1 — Akun Admin</div>
-            <p className="text-[11px] text-white/40 font-mono mb-4">
+            <p className="text-[11px] text-white/50 font-mono mb-4">
               Ini akun untuk login dashboard. Simpan baik-baik — akun ini punya akses penuh.
             </p>
             <div className="space-y-3">
@@ -200,7 +200,7 @@ export default function SetupClient() {
         {step === 2 && (
           <form onSubmit={activateLicense} className="bg-[#0A0F1A] border border-[#1a2332] rounded-2xl p-6">
             <div className="text-sm font-bold text-white font-mono mb-1">🔐 Langkah 2 — Aktivasi Lisensi</div>
-            <p className="text-[11px] text-white/40 font-mono mb-4">
+            <p className="text-[11px] text-white/50 font-mono mb-4">
               Masukkan License Key berawalan <span className="text-amber-300">CC-</span> yang Anda beli dari thedonlabs.com.
               1 lisensi = 1 dashboard.
             </p>
@@ -208,7 +208,7 @@ export default function SetupClient() {
               <label className="block text-[10px] text-white/50 uppercase tracking-wide font-mono mb-1">License Key</label>
               <input className={`${inputCls} text-center text-lg tracking-[0.15em]`} value={licenseKey} onChange={(e) => setLicenseKey(e.target.value.toUpperCase())} placeholder="CC-XXXX-XXXX-XXXX" />
             </div>
-            <p className="text-[10px] text-white/30 font-mono mt-2">
+            <p className="text-[10px] text-white/50 font-mono mt-2">
               Belum punya? <a href="https://thedonlabs.com" target="_blank" rel="noopener" className="text-sky-400 underline">Beli di thedonlabs.com</a>
             </p>
             {msg && <div className={`mt-3 text-[11px] font-mono ${msg.ok ? "text-emerald-400" : "text-red-400"}`}>{msg.text}</div>}
@@ -225,7 +225,7 @@ export default function SetupClient() {
         {step === 3 && (
           <form onSubmit={saveName} className="bg-[#0A0F1A] border border-[#1a2332] rounded-2xl p-6">
             <div className="text-sm font-bold text-white font-mono mb-1">✏️ Langkah 3 — Nama Pemilik</div>
-            <p className="text-[11px] text-white/40 font-mono mb-4">
+            <p className="text-[11px] text-white/50 font-mono mb-4">
               Nama ini tampil di judul dashboard &amp; footer laporan. Bisa nama pribadi atau nama usaha.
               <span className="text-amber-300"> Logo tidak wajib</span> — diganti kapan pun dari Pengaturan.
             </p>
@@ -240,7 +240,7 @@ export default function SetupClient() {
                 </div>
                 <div className="text-xs font-mono text-white/70">
                   <div className="text-white font-bold">{ownerName.toUpperCase()}</div>
-                  <div className="text-white/40 text-[10px]">Tampilan header &amp; laporan — tanpa logo</div>
+                  <div className="text-white/50 text-[10px]">Tampilan header &amp; laporan — tanpa logo</div>
                 </div>
               </div>
             )}
@@ -269,14 +269,14 @@ export default function SetupClient() {
             >
               🔑 Masuk ke Dashboard
             </button>
-            <p className="text-[10px] text-white/30 font-mono mt-3">
+            <p className="text-[10px] text-white/50 font-mono mt-3">
               Tips: lengkapi SMTP &amp; API Key nanti di menu Pengaturan
             </p>
           </div>
         )}
       </div>
 
-      <p className="text-white/20 text-[10px] font-mono mt-8">
+      <p className="text-white/50 text-[10px] font-mono mt-8">
         Command Center · Produk ekosistem thedonlabs.com
       </p>
     </div>

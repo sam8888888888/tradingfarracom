@@ -91,12 +91,12 @@ function GroupSection({ groupKey, accounts, posLimits }) {
 
   return (
     <div className="mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
-      <div className="flex items-center justify-between px-5 py-3 border-b border-[#1a2332]">
+      <div className="flex flex-wrap items-center justify-between gap-y-2 px-5 py-3 border-b border-[#1a2332]">
         <div className="flex items-center gap-2">
           <span className={`text-xs font-bold tracking-widest font-mono ${meta.color}`}>{meta.label}</span>
-          <span className="text-[11px] text-white/40 font-mono">{accounts.length} account(s)</span>
+          <span className="text-[11px] text-white/50 font-mono">{accounts.length} account(s)</span>
         </div>
-        <div className="flex gap-4 text-xs font-mono">
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono">
           <span className="text-white/60">Balance <span className="text-white font-semibold">{fmtUsd(totalBal)}</span></span>
           <span className={totalTodayPL >= 0 ? "text-emerald-400" : "text-red-400"}>P/L Today {fmtUsd(totalTodayPL)}</span>
           <span className="text-white/60">Min Margin <span className="text-white font-semibold">{minMargin != null && minMargin < 999999 ? minMargin.toFixed(0) + "%" : "—"}</span></span>
@@ -112,7 +112,7 @@ function GroupSection({ groupKey, accounts, posLimits }) {
       </div>
 
       {accounts.length === 0 ? (
-        <div className="px-5 py-6 text-center text-white/40 text-sm font-mono">
+        <div className="px-5 py-6 text-center text-white/50 text-sm font-mono">
           No {meta.label} accounts yet.
         </div>
       ) : (
@@ -151,7 +151,7 @@ function GroupSection({ groupKey, accounts, posLimits }) {
                 <tr key={a.accSlot ?? a.slot} className={`border-b border-[#0d1420] hover:bg-white/[0.02] transition-colors ${isZombie ? "bg-red-500/[0.04]" : ""}`}>
                   <td className="px-4 py-2.5">
                     <div className="text-white font-medium">{a.label}</div>
-                    <div className="text-white/40 text-[11px]">Slot #{a.slot}</div>
+                    <div className="text-white/50 text-[11px]">Slot #{a.slot}</div>
                   </td>
                   <td className="px-2 py-2.5 text-white/70">{a.serverLocation || "-"}</td>
                   <td className="px-2 py-2.5">
@@ -170,15 +170,15 @@ function GroupSection({ groupKey, accounts, posLimits }) {
                   <td className={`px-2 py-2.5 text-right ${(a.flt ?? 0) >= 0 ? "text-emerald-400" : "text-red-400"}`}>{fmtUsd(a.flt)}</td>
                   <td className={`px-2 py-2.5 text-right ${(a.tpl ?? 0) >= 0 ? "text-emerald-400" : "text-red-400"}`}>{fmtUsd(a.tpl)}</td>
                   <td className={`px-2 py-2.5 text-right ${(a.dd ?? 0) > 10 ? "text-red-400 font-semibold" : "text-white/80"}`}>{(a.dd ?? 0).toFixed(1)}%</td>
-                  <td className={`px-2 py-2.5 text-right ${a.mgn == null ? "text-white/40" : a.mgn < 200 ? "text-red-400 font-semibold" : a.mgn < 500 ? "text-yellow-400" : "text-emerald-400"}`}>
+                  <td className={`px-2 py-2.5 text-right ${a.mgn == null ? "text-white/50" : a.mgn < 200 ? "text-red-400 font-semibold" : a.mgn < 500 ? "text-yellow-400" : "text-emerald-400"}`}>
                     {a.mgn != null ? a.mgn.toFixed(0) + "%" : "—"}
                   </td>
                   {/* Fitur 4: Net Exposure per akun */}
-                  <td className={`px-2 py-2.5 text-right ${!hasExp ? "text-white/40" : netExp > 0.001 ? "text-emerald-400" : netExp < -0.001 ? "text-red-400" : "text-white/60"}`}>
+                  <td className={`px-2 py-2.5 text-right ${!hasExp ? "text-white/50" : netExp > 0.001 ? "text-emerald-400" : netExp < -0.001 ? "text-red-400" : "text-white/60"}`}>
                     {hasExp ? `${netExp > 0 ? "▲" : netExp < 0 ? "▼" : "="} ${Math.abs(netExp).toFixed(2)}` : "—"}
                   </td>
                   {/* Fitur 4: Open positions + zombie flag */}
-                  <td className={`px-2 py-2.5 text-right ${(a.ops ?? 0) > 0 ? "text-white" : "text-white/40"}`}>
+                  <td className={`px-2 py-2.5 text-right ${(a.ops ?? 0) > 0 ? "text-white" : "text-white/50"}`}>
                     {a.ops != null ? a.ops : "—"}{isZombie ? " 🧟" : ""}
                   </td>
                   {/* Fitur 4: Slippage avg/max */}
@@ -195,7 +195,7 @@ function GroupSection({ groupKey, accounts, posLimits }) {
                     const openLot = (a.blot || 0) + (a.slot || 0);
                     const over = lim.maxLot != null && openLot > lim.maxLot;
                     return (
-                      <td className={`px-2 py-2.5 text-right ${lim.maxLot == null ? "text-white/30" : over ? "text-red-400 font-semibold" : "text-white/70"}`}>
+                      <td className={`px-2 py-2.5 text-right ${lim.maxLot == null ? "text-white/50" : over ? "text-red-400 font-semibold" : "text-white/70"}`}>
                         {lim.maxLot != null ? `${lim.maxLot}${over ? ` 🚨(${openLot.toFixed(1)})` : ""}` : "—"}
                       </td>
                     );
@@ -204,7 +204,7 @@ function GroupSection({ groupKey, accounts, posLimits }) {
                   <td className="px-2 py-2.5 text-right text-white/70">
                     {a.hwm != null ? fmtUsd(a.hwm) : "—"}
                   </td>
-                  <td className={`px-2 py-2.5 text-right ${a.hwm == null ? "text-white/40" : ddPeakPct(a) > 10 ? "text-red-400 font-semibold" : ddPeakPct(a) > 5 ? "text-yellow-400" : "text-emerald-400"}`}>
+                  <td className={`px-2 py-2.5 text-right ${a.hwm == null ? "text-white/50" : ddPeakPct(a) > 10 ? "text-red-400 font-semibold" : ddPeakPct(a) > 5 ? "text-yellow-400" : "text-emerald-400"}`}>
                     {a.hwm != null ? ddPeakPct(a).toFixed(1) + "%" : "—"}
                   </td>
                   <td className="px-2 py-2.5 text-right text-white/80">{a.tier || "-"}</td>
@@ -653,19 +653,19 @@ export default function RiskClient({ role }) {
           <div className="bg-[#0A0F1A] border border-amber-500/30 rounded-xl overflow-hidden">
             <div className="px-4 py-2.5 border-b border-[#1a2332] flex items-center justify-between">
               <div className="text-[11px] font-bold tracking-widest font-mono text-amber-400">📰 NEWS COUNTDOWN — NEXT HIGH IMPACT</div>
-              <div className="text-[10px] font-mono text-white/30">{newsData.totalEvents} events recorded · refreshes every 60 seconds</div>
+              <div className="text-[10px] font-mono text-white/50">{newsData.totalEvents} events recorded · refreshes every 60 seconds</div>
             </div>
             <div className="px-4 py-3">
               <div className="flex flex-wrap items-center gap-4">
                 <div className="text-2xl font-mono font-bold text-amber-300">{newsData.next.countdownLabel}</div>
                 <div className="flex-1 min-w-[200px]">
                   <div className="text-xs font-mono text-white/85 font-bold">{newsData.next.name}</div>
-                  <div className="text-[11px] font-mono text-white/40 mt-0.5">
+                  <div className="text-[11px] font-mono text-white/50 mt-0.5">
                     {newsData.next.currency} · {newsData.next.country || ""} · {new Date(newsData.next.timeMs).toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Jakarta" })} WIB
                     {newsData.next.forecast != null ? ` · Forecast: ${newsData.next.forecast}` : ""}
                   </div>
                 </div>
-                <div className="text-[10px] font-mono text-white/30">⚠️ Spread melebar & slippage tinggi ±1-2 jam sebelum news — pertimbangkan tutup/hedge posisi</div>
+                <div className="text-[10px] font-mono text-white/50">⚠️ Spread melebar & slippage tinggi ±1-2 jam sebelum news — pertimbangkan tutup/hedge posisi</div>
               </div>
               {newsData.upcoming.length > 1 && (
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -673,7 +673,7 @@ export default function RiskClient({ role }) {
                     <div key={i} className="bg-[#080E1C] border border-[#1a2332] rounded px-2.5 py-1.5 text-[10px] font-mono">
                       <span className="text-amber-300 font-bold">{n.countdownLabel}</span>
                       <span className="text-white/60 ml-1.5">{n.currency}</span>
-                      <span className="text-white/40 ml-1">{n.name}</span>
+                      <span className="text-white/50 ml-1">{n.name}</span>
                     </div>
                   ))}
                 </div>
@@ -705,20 +705,20 @@ export default function RiskClient({ role }) {
             🌐 Net Exp: <span className={`font-bold ${Math.abs(totalNetAll) < 0.001 ? "text-white" : totalNetAll > 0 ? "text-emerald-400" : "text-red-400"}`}>
               {totalBlotAll > 0 || totalSlotAll > 0 ? `${totalNetAll > 0 ? "▲BUY" : totalNetAll < 0 ? "▼SELL" : "="} ${Math.abs(totalNetAll).toFixed(2)}` : "—"}
             </span>
-            <span className="text-white/40 text-[10px] ml-1">(B {totalBlotAll.toFixed(1)} / S {totalSlotAll.toFixed(1)})</span>
+            <span className="text-white/50 text-[10px] ml-1">(B {totalBlotAll.toFixed(1)} / S {totalSlotAll.toFixed(1)})</span>
           </div>
           <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg px-4 py-2 text-xs font-mono text-red-400">
             🧟 Zombie: {zombieCount}
           </div>
           {/* PRIORITAS 2: Margin Utilization + DD dari puncak (HWM) */}
           <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg px-4 py-2 text-xs font-mono text-white">
-            📊 Margin Used: <span className={`font-bold ${marginUtilPct == null ? "text-white/40" : marginUtilPct > 50 ? "text-red-400" : marginUtilPct > 25 ? "text-yellow-400" : "text-emerald-400"}`}>
+            📊 Margin Used: <span className={`font-bold ${marginUtilPct == null ? "text-white/50" : marginUtilPct > 50 ? "text-red-400" : marginUtilPct > 25 ? "text-yellow-400" : "text-emerald-400"}`}>
               {marginUtilPct != null ? marginUtilPct.toFixed(1) + "%" : "—"}
             </span>
-            <span className="text-white/40 text-[10px] ml-1">of equity</span>
+            <span className="text-white/50 text-[10px] ml-1">of equity</span>
           </div>
           <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg px-4 py-2 text-xs font-mono text-white">
-            📉 DD from Peak: <span className={`font-bold ${ddFromPeakAll == null ? "text-white/40" : ddFromPeakAll > 10 ? "text-red-400" : ddFromPeakAll > 5 ? "text-yellow-400" : "text-emerald-400"}`}>
+            📉 DD from Peak: <span className={`font-bold ${ddFromPeakAll == null ? "text-white/50" : ddFromPeakAll > 10 ? "text-red-400" : ddFromPeakAll > 5 ? "text-yellow-400" : "text-emerald-400"}`}>
               {ddFromPeakAll != null ? ddFromPeakAll.toFixed(1) + "%" : "—"}
             </span>
           </div>
@@ -738,11 +738,11 @@ export default function RiskClient({ role }) {
           const row = (a, i, isTop) => (
             <div key={a.accountId ?? i} className="flex items-center justify-between px-3 py-1.5 border-b border-[#0d1420] last:border-0">
               <span className="flex items-center gap-2 text-[11px] font-mono text-white/70 truncate">
-                <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold ${isTop ? "bg-emerald-500/20 text-emerald-300" : "bg-red-500/20 text-red-300"}`}>
+                <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${isTop ? "bg-emerald-500/20 text-emerald-300" : "bg-red-500/20 text-red-300"}`}>
                   {isTop ? "▲" : "▼"}
                 </span>
                 {a.label || `Account ${a.accountId || a.slot || "?"}`}
-                <span className="text-white/30">({a.mode || "?"})</span>
+                <span className="text-white/50">({a.mode || "?"})</span>
               </span>
               <span className={`text-[11px] font-mono font-bold ${(a.tpl || 0) >= 0 ? "text-emerald-400" : "text-red-400"}`}>
                 {(a.tpl || 0) >= 0 ? "+" : ""}{fmtUsd(a.tpl || 0)}
@@ -772,7 +772,7 @@ export default function RiskClient({ role }) {
         <div className="mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
           <div className="px-5 py-3 border-b border-[#1a2332]">
             <div className="text-xs font-bold tracking-widest font-mono text-red-400">🚨 Auto De-risking Circuit Breaker</div>
-            <div className="text-[11px] text-white/40 font-mono mt-1">
+            <div className="text-[11px] text-white/50 font-mono mt-1">
               Total floating loss seluruh akun menembus ambang → otomatis pause + close semua broker + notifikasi Telegram. Set sendiri sesuai kondisi.
             </div>
           </div>
@@ -801,7 +801,7 @@ export default function RiskClient({ role }) {
                 className="bg-[#080E1C] border border-[#1E3A5F] text-white placeholder-slate-600 rounded-md px-3 py-2 text-sm font-mono outline-none focus:border-red-400/40 w-40"
               />
             </div>
-            <div className="text-[11px] text-white/40 pb-2">
+            <div className="text-[11px] text-white/50 pb-2">
               {deRiskCfg && (
                 <div>
                   <div>Reset when recovered above <span className="text-white/70">{Math.round((deRiskCfg.resetPct || 0.6) * 100)}%</span> ambang</div>
@@ -830,7 +830,7 @@ export default function RiskClient({ role }) {
         <div className="mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
           <div className="px-5 py-3 border-b border-[#1a2332]">
             <div className="text-xs font-bold tracking-widest font-mono text-orange-400">📉 Daily Loss Limit per Account</div>
-            <div className="text-[11px] text-white/40 font-mono mt-1">
+            <div className="text-[11px] text-white/50 font-mono mt-1">
               Batas rugi harian per akun — alert otomatis ke Telegram saat dcl (daily cut loss dari EA) menembus ambang. Bisa diset sendiri, tanpa restart.
             </div>
           </div>
@@ -872,7 +872,7 @@ export default function RiskClient({ role }) {
               </span>
             )}
             {dlCfg && (
-              <div className="text-[11px] text-white/40 pb-2 w-full">
+              <div className="text-[11px] text-white/50 pb-2 w-full">
                 Last changed: {dlCfg.updatedBy || "—"} {dlCfg.updatedAt ? `· ${new Date(dlCfg.updatedAt).toLocaleString("id-ID")}` : ""}
               </div>
             )}
@@ -885,7 +885,7 @@ export default function RiskClient({ role }) {
         <div className="mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
           <div className="px-5 py-3 border-b border-[#1a2332]">
             <div className="text-xs font-bold tracking-widest font-mono text-lime-400">⛔ Position Limit per Account</div>
-            <div className="text-[11px] text-white/40 font-mono mt-1">
+            <div className="text-[11px] text-white/50 font-mono mt-1">
               Open lot limit per account/broker (compliance) — key = accountId ("109881663") or slot ("slot:12"). Leave the value empty then Save = remove the limit.
             </div>
           </div>
@@ -968,7 +968,7 @@ export default function RiskClient({ role }) {
           <div className="mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
             <div className="px-5 py-3 border-b border-[#1a2332]">
               <div className="text-xs font-bold tracking-widest font-mono text-sky-400">🏦 Broker Exposure Split</div>
-              <div className="text-[11px] text-white/40 font-mono mt-1">
+              <div className="text-[11px] text-white/50 font-mono mt-1">
                 Konsentrasi dana per broker — kalau satu broker krisis/bangkrut, berapa exposure yang terdampak (anti systemic risk)
               </div>
             </div>
@@ -1019,7 +1019,7 @@ export default function RiskClient({ role }) {
           <div className="mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
             <div className="px-5 py-3 border-b border-[#1a2332]">
               <div className="text-xs font-bold tracking-widest font-mono text-teal-400">📡 Broker Quality Ranking</div>
-              <div className="text-[11px] text-white/40 font-mono mt-1">
+              <div className="text-[11px] text-white/50 font-mono mt-1">
                 LP Toxicity Score — kualitas eksekusi per broker (slippage avg/max + latency). A = eksekusi bersih, D = broker "nakal" (slippage tinggi)
               </div>
             </div>
@@ -1041,7 +1041,7 @@ export default function RiskClient({ role }) {
                 <tbody>
                   {brokerQuality.map((b, i) => (
                     <tr key={b.broker} className="border-b border-[#0d1420] hover:bg-white/[0.02] transition-colors">
-                      <td className="px-4 py-2.5 text-white/40">{i + 1}</td>
+                      <td className="px-4 py-2.5 text-white/50">{i + 1}</td>
                       <td className="px-2 py-2.5">
                         <span className="text-white font-medium">{b.broker}</span>
                         {b.grade === "D" && <span className="ml-2 text-[10px] text-red-400 font-bold">🚨 NAKAL</span>}
@@ -1084,7 +1084,7 @@ export default function RiskClient({ role }) {
           <div className="mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
             <div className="px-5 py-3 border-b border-[#1a2332]">
               <div className="text-xs font-bold tracking-widest font-mono text-violet-400">🧩 Factor Exposure per Asset</div>
-              <div className="text-[11px] text-white/40 font-mono mt-1">
+              <div className="text-[11px] text-white/50 font-mono mt-1">
                 Konsentrasi & exposure per instrumen (XAUUSD / XAGUSD / USDJPY / dll) — kalau satu aset over-exposed, seluruh portfolio ikut sensitif ke pergerakan aset itu
               </div>
             </div>
@@ -1139,23 +1139,23 @@ export default function RiskClient({ role }) {
         <div className="mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
           <div className="px-5 py-3 border-b border-[#1a2332]">
             <div className="text-xs font-bold tracking-widest font-mono text-cyan-400">🔗 Correlation Matrix</div>
-            <div className="text-[11px] text-white/40 font-mono mt-1">
+            <div className="text-[11px] text-white/50 font-mono mt-1">
               Korelasi floating antar akun/broker dari snapshot harian — kalau banyak akun bergerak sama (merah), portofolio rentan saat regime shift
             </div>
           </div>
           <div className="px-5 py-4 font-mono">
             {corrLoading ? (
-              <div className="text-white/40 text-xs">Calculating correlation...</div>
+              <div className="text-white/50 text-xs">Calculating correlation...</div>
             ) : corrData?.warning ? (
-              <div className="text-white/40 text-xs">{corrData.warning}</div>
+              <div className="text-white/50 text-xs">{corrData.warning}</div>
             ) : corrData?.labels?.length >= 2 ? (
               <div className="overflow-auto max-h-[420px]">
                 <table className="border-collapse">
                   <thead>
                     <tr>
-                      <th className="text-[9px] text-white/40 px-1 py-0.5 text-right sticky left-0 bg-[#0A0F1A]">AKUN</th>
+                      <th className="text-[10px] text-white/50 px-1 py-0.5 text-right sticky left-0 bg-[#0A0F1A]">AKUN</th>
                       {corrData.labels.map((l, i) => (
-                        <th key={i} className="text-[8px] text-white/40 px-1 py-0.5 text-center max-w-[28px] truncate" title={l}>
+                        <th key={i} className="text-[10px] text-white/50 px-1 py-0.5 text-center max-w-[28px] truncate" title={l}>
                           {l.length > 6 ? l.slice(0, 5) + "…" : l}
                         </th>
                       ))}
@@ -1164,14 +1164,14 @@ export default function RiskClient({ role }) {
                   <tbody>
                     {corrData.matrix.map((row, i) => (
                       <tr key={i}>
-                        <td className="text-[9px] text-white/50 px-1 py-0.5 text-right sticky left-0 bg-[#0A0F1A] max-w-[60px] truncate" title={corrData.labels[i]}>
+                        <td className="text-[10px] text-white/50 px-1 py-0.5 text-right sticky left-0 bg-[#0A0F1A] max-w-[60px] truncate" title={corrData.labels[i]}>
                           {corrData.labels[i].length > 8 ? corrData.labels[i].slice(0, 7) + "…" : corrData.labels[i]}
                         </td>
                         {row.map((v, j) => {
                           const r = v ?? 0;
                           const bg = r > 0.7 ? "bg-red-500/80" : r > 0.3 ? "bg-orange-500/70" : r > -0.3 ? "bg-slate-600/50" : r > -0.7 ? "bg-teal-600/60" : "bg-emerald-500/70";
                           return (
-                            <td key={j} className={`px-1 py-0.5 text-center text-[8px] ${r > 0.3 ? "text-white" : "text-white/70"} ${bg}`} title={`${corrData.labels[i]} vs ${corrData.labels[j]}: ${r.toFixed(2)}`}>
+                            <td key={j} className={`px-1 py-0.5 text-center text-[10px] ${r > 0.3 ? "text-white" : "text-white/70"} ${bg}`} title={`${corrData.labels[i]} vs ${corrData.labels[j]}: ${r.toFixed(2)}`}>
                               {r.toFixed(1)}
                             </td>
                           );
@@ -1182,10 +1182,10 @@ export default function RiskClient({ role }) {
                 </table>
               </div>
             ) : (
-              <div className="text-white/40 text-xs">No correlation data yet.</div>
+              <div className="text-white/50 text-xs">No correlation data yet.</div>
             )}
             {corrData?.days && (
-              <div className="mt-2 text-[10px] text-white/30">
+              <div className="mt-2 text-[10px] text-white/50">
                 Based on {corrData.days} days of snapshots · <span className="text-red-400">■</span> &gt;0.7 strong correlation (risk) · <span className="text-emerald-500">■</span> &lt;-0.7 berlawanan (hedge)
               </div>
             )}
@@ -1197,7 +1197,7 @@ export default function RiskClient({ role }) {
           <div className="mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
             <div className="px-5 py-3 border-b border-[#1a2332]">
               <div className="text-xs font-bold tracking-widest font-mono text-amber-400">⚡ Shock Simulator</div>
-              <div className="text-[11px] text-white/40 font-mono mt-1">
+              <div className="text-[11px] text-white/50 font-mono mt-1">
                 Dampak pergerakan harga terhadap floating seluruh akun — per aset, berdasarkan net exposure saat ini (lot BUY − lot SELL)
               </div>
             </div>
@@ -1237,7 +1237,7 @@ export default function RiskClient({ role }) {
                       <div className={`text-lg font-bold mt-1 ${neg ? "text-red-400" : "text-emerald-400"}`}>
                         {netPnl >= 0 ? "+" : ""}{fmtUsd(netPnl)}
                       </div>
-                      <div className="text-[10px] text-white/40 mt-1">
+                      <div className="text-[10px] text-white/50 mt-1">
                         Net lot {s.net.toFixed(2)}
                       </div>
                     </div>
@@ -1245,7 +1245,7 @@ export default function RiskClient({ role }) {
                 })}
             </div>
             <div className="px-5 pb-3">
-              <div className="text-[10px] text-white/30 font-mono">
+              <div className="text-[10px] text-white/50 font-mono">
                 Simulasi kasar (net exposure, belum termasuk margin/spread). XAU 1 lot = 100 oz, XAG 1 lot = 5.000 oz, FX 1 lot ≈ $10/pip. Posisi BUY & SELL bersamaan saling mengurangi exposure.
               </div>
             </div>
@@ -1258,15 +1258,15 @@ export default function RiskClient({ role }) {
         <div className="mb-6 bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
           <div className="px-5 py-3 border-b border-[#1a2332]">
             <div className="text-xs font-bold tracking-widest font-mono text-rose-400">🕵️ Audit Trail</div>
-            <div className="text-[11px] text-white/40 font-mono mt-1">
+            <div className="text-[11px] text-white/50 font-mono mt-1">
               Log immutable setiap aksi command — siapa, kapan, dari IP mana, hasilnya (pertanggungjawaban investor/kustomer)
             </div>
           </div>
           <div className="overflow-auto max-h-[380px]">
             {auditLoading ? (
-              <div className="px-5 py-4 text-white/40 text-xs font-mono">Loading audit log...</div>
+              <div className="px-5 py-4 text-white/50 text-xs font-mono">Loading audit log...</div>
             ) : auditEntries.length === 0 ? (
-              <div className="px-5 py-4 text-white/40 text-xs font-mono">No command actions recorded yet.</div>
+              <div className="px-5 py-4 text-white/50 text-xs font-mono">No command actions recorded yet.</div>
             ) : (
               <table className="w-full text-xs font-mono">
                 <thead className="bg-[#080C14] sticky top-0">
@@ -1303,7 +1303,7 @@ export default function RiskClient({ role }) {
                           {e.status}
                         </span>
                       </td>
-                      <td className="px-2 py-2 text-white/40 truncate max-w-[220px]" title={e.message}>{e.message || "—"}</td>
+                      <td className="px-2 py-2 text-white/50 truncate max-w-[220px]" title={e.message}>{e.message || "—"}</td>
                     </tr>
                   ))}
                 </tbody>

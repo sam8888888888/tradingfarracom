@@ -18,7 +18,7 @@ export default function GlobalFooter() {
 
   return (
     <footer className="border-t border-[#0d1420] bg-[#060910] py-3 px-6 mt-auto">
-      <div className="flex flex-col items-center gap-1.5 text-[10px] font-mono text-white/40">
+      <div className="flex flex-col items-center gap-1.5 text-[10px] font-mono text-white/50">
         {/* Kiri: Copyright — hanya nama perusahaan (white label) */}
         <span>© {year} {companyName}. All rights reserved.</span>
 

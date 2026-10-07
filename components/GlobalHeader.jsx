@@ -140,7 +140,7 @@ function WorldClockBar({ clocks }) {
               home ? "bg-orange-950/40 border-orange-900/70" : "bg-[#0A0F1A] border-[#1a2332]"
             }`}
           >
-            <span className={`text-[8px] uppercase tracking-wider font-mono truncate w-full text-center ${home ? "text-orange-500/90" : "text-white/50"}`}>
+            <span className={`text-[10px] uppercase tracking-wider font-mono truncate w-full text-center ${home ? "text-orange-500/90" : "text-white/50"}`}>
               {c.label}{home ? " ★" : ""}
             </span>
             <span className={`text-[11px] sm:text-xs md:text-sm font-bold font-mono tabular-nums ${home ? "text-orange-400" : "text-white"}`}>
@@ -148,8 +148,8 @@ function WorldClockBar({ clocks }) {
             </span>
             {sess && (
               <span
-                className={`text-[7px] sm:text-[8px] font-mono mt-0.5 text-center leading-tight ${
-                  sess.active ? "text-emerald-400" : "text-white/40"
+                className={`text-[10px] sm:text-[10px] font-mono mt-0.5 text-center leading-tight ${
+                  sess.active ? "text-emerald-400" : "text-white/50"
                 }`}
               >
                 {sess.active ? "🟢 Open" : "⚫ Closed"} · {sess.subLabel}

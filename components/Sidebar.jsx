@@ -16,6 +16,10 @@ export default function Sidebar({ role = "guest" }) {
   // ZONA diambil dari API (sama seperti header lama) — JANGAN di-hardcode.
   // Sebelumnya uk/euro ditulis mati, jadi US & ASIA hilang dari menu.
   const [zones, setZones] = useState([]);
+
+  // MENU MOBILE: CSS .mobile-menu-btn sudah ada sejak awal tapi tidak ada
+  // tombol yang memakainya — di HP sidebar tersembunyi tanpa cara membuka.
+  const [open, setOpen] = useState(false);
   useEffect(() => {
     fetch("/api/zones")
       .then((r) => r.json())
@@ -72,7 +76,24 @@ export default function Sidebar({ role = "guest" }) {
   ];
 
   return (
-    <aside className="sidebar-container">
+    <>
+      {!open && (
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          aria-label="Buka menu"
+          aria-expanded={open}
+          onClick={() => setOpen(true)}
+        >
+          ☰
+        </button>
+      )}
+    <aside className={`sidebar-container${open ? " open" : ""}`}>
+      {open && (
+        <button type="button" className="sidebar-close" aria-label="Tutup menu" onClick={() => setOpen(false)}>
+          ✕
+        </button>
+      )}
       {/* Brand */}
       <div className="sidebar-brand">
         <a href="/home" className="flex items-center gap-3 group">
@@ -81,7 +102,7 @@ export default function Sidebar({ role = "guest" }) {
           </div>
           <div className="flex flex-col">
             <span className="text-gradient-gold text-sm font-extrabold tracking-wide font-display leading-none">THEDONLABS</span>
-            <span className="text-[9px] text-[#6B7280] font-mono tracking-[0.15em] uppercase leading-none mt-0.5">Command Center</span>
+            <span className="text-[10px] text-[#6B7280] font-mono tracking-[0.15em] uppercase leading-none mt-0.5">Command Center</span>
           </div>
         </a>
       </div>
@@ -90,7 +111,7 @@ export default function Sidebar({ role = "guest" }) {
       <nav className="sidebar-nav flex flex-col gap-2">
         {navSections.map((section) => (
           <div key={section.label}>
-            <div className="text-[9px] font-mono font-semibold text-[#64748B] uppercase tracking-[0.1em] px-3 py-1">
+            <div className="text-[10px] font-mono font-semibold text-[#64748B] uppercase tracking-[0.1em] px-3 py-1">
               {section.label}
             </div>
             <div className="flex flex-col gap-0.5 px-1">
@@ -125,9 +146,10 @@ export default function Sidebar({ role = "guest" }) {
               {role === "admin" ? "ADMIN" : role === "sekretaris" ? "STAFF" : role === "investor" ? "INV" : "GUEST"}
             </span>
           </div>
-          <div className="text-[9px] text-[#475569] font-mono mt-1">TheDonLabs Command OS v2</div>
+          <div className="text-[10px] text-[#475569] font-mono mt-1">TheDonLabs Command OS v2</div>
         </div>
       </div>
     </aside>
+    </>
   );
 }

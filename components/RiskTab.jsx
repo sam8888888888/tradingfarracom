@@ -30,31 +30,31 @@ export default function RiskTab({ role }) {
   return (
     <div className="space-y-4">
       {err && <p className="font-mono text-xs text-red-400">Error: {err}</p>}
-      {!data && !err && <p className="font-mono text-xs text-white/40">Memuat data risiko...</p>}
+      {!data && !err && <p className="font-mono text-xs text-white/50">Memuat data risiko...</p>}
 
       {data && (
         <>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             <div className="rounded-lg bg-[#0c1320] border border-[#1a2332] p-3">
-              <div className="text-[10px] font-mono uppercase text-white/40">🛡 AMAN</div>
+              <div className="text-[10px] font-mono uppercase text-white/50">🛡 AMAN</div>
               <div className="text-xl font-mono text-emerald-400">{invs.filter((i) => i.status.color === "emerald").length}</div>
             </div>
             <div className="rounded-lg bg-[#0c1320] border border-[#1a2332] p-3">
-              <div className="text-[10px] font-mono uppercase text-white/40">⚠️ PERHATIAN</div>
+              <div className="text-[10px] font-mono uppercase text-white/50">⚠️ PERHATIAN</div>
               <div className="text-xl font-mono text-amber-400">{invs.filter((i) => i.status.color === "amber").length}</div>
             </div>
             <div className="rounded-lg bg-[#0c1320] border border-[#1a2332] p-3">
-              <div className="text-[10px] font-mono uppercase text-white/40">🚨 KRITIS</div>
+              <div className="text-[10px] font-mono uppercase text-white/50">🚨 KRITIS</div>
               <div className="text-xl font-mono text-red-400">{invs.filter((i) => i.status.color === "red").length}</div>
             </div>
             <div className="rounded-lg bg-[#0c1320] border border-[#1a2332] p-3">
-              <div className="text-[10px] font-mono uppercase text-white/40">👥 Investor</div>
+              <div className="text-[10px] font-mono uppercase text-white/50">👥 Investor</div>
               <div className="text-xl font-mono text-white">{invs.length}</div>
             </div>
           </div>
 
           {invs.length === 0 ? (
-            <p className="font-mono text-xs text-white/30 py-8">Belum ada data investor.</p>
+            <p className="font-mono text-xs text-white/50 py-8">Belum ada data investor.</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
               {invs.map((inv) => (

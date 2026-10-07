@@ -38,7 +38,7 @@ function Card({ title, value, sub, color = "text-white", icon, delay = 0 }) {
       style={{ animationDelay: `${delay}s` }}
     >
       <div className="flex items-center justify-between">
-        <span className="text-[10px] font-mono uppercase tracking-wider text-white/40">{icon} {title}</span>
+        <span className="text-[10px] font-mono uppercase tracking-wider text-white/50">{icon} {title}</span>
       </div>
       <div className={`mt-2 text-2xl md:text-3xl font-bold font-mono ${color}`}>
         <CountUp value={value} prefix="$" />
@@ -93,7 +93,7 @@ export default function WealthClient({ role, embedded = false }) {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
             <h1 className="text-xl md:text-2xl font-bold font-mono text-white">💰 Total Wealth</h1>
-            <p className="text-[11px] font-mono text-white/40 mt-1">
+            <p className="text-[11px] font-mono text-white/50 mt-1">
               Rekapitulasi seluruh aset — kas vault, portfolio broker & dana investor (terpisah)
             </p>
           </div>
@@ -101,7 +101,7 @@ export default function WealthClient({ role, embedded = false }) {
         </div>
 
         {err && <p className="font-mono text-xs text-red-400">Error: {err}</p>}
-        {!data && !err && <p className="font-mono text-xs text-white/40">Memuat...</p>}
+        {!data && !err && <p className="font-mono text-xs text-white/50">Memuat...</p>}
 
         {data && (
           <>
@@ -127,11 +127,11 @@ export default function WealthClient({ role, embedded = false }) {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-5">
               <div className="rounded-xl border border-[#1a2332] bg-[#0b101b] p-4">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-white/40 mb-3">📊 Komposisi Dana</div>
+                <div className="text-[10px] font-mono uppercase tracking-wider text-white/50 mb-3">📊 Komposisi Dana</div>
                 <Donut perusahaan={w?.perusahaan || 0} investor={w?.investor || 0} />
               </div>
               <div className="rounded-xl border border-[#1a2332] bg-[#0b101b] p-4">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-white/40 mb-3">👥 Investor (NAV)</div>
+                <div className="text-[10px] font-mono uppercase tracking-wider text-white/50 mb-3">👥 Investor (NAV)</div>
                 {inv?.list?.length ? (
                   <div className="space-y-1.5">
                     {inv.list.slice(0, 8).map((x) => (
@@ -141,13 +141,13 @@ export default function WealthClient({ role, embedded = false }) {
                       </div>
                     ))}
                   </div>
-                ) : <p className="text-[11px] font-mono text-white/30">Belum ada investor dengan alokasi.</p>}
+                ) : <p className="text-[11px] font-mono text-white/50">Belum ada investor dengan alokasi.</p>}
               </div>
             </div>
 
             {/* Equity curve 30d */}
             <div className="rounded-xl border border-[#1a2332] bg-[#0b101b] p-4">
-              <div className="text-[10px] font-mono uppercase tracking-wider text-white/40 mb-3">📉 Equity Curve Broker (30 hari)</div>
+              <div className="text-[10px] font-mono uppercase tracking-wider text-white/50 mb-3">📉 Equity Curve Broker (30 hari)</div>
               {data.series?.length > 1 ? (
                 <svg viewBox="0 0 600 160" className="w-full h-40">
                   {(() => {
@@ -169,7 +169,7 @@ export default function WealthClient({ role, embedded = false }) {
                     );
                   })()}
                 </svg>
-              ) : <p className="text-[11px] font-mono text-white/30">Belum ada data snapshot cukup.</p>}
+              ) : <p className="text-[11px] font-mono text-white/50">Belum ada data snapshot cukup.</p>}
             </div>
           </>
         )}

@@ -15,7 +15,7 @@ function fmtLot(v) {
   return `${Number(v).toFixed(2)}`;
 }
 function moneyColor(v) {
-  if (v === null || v === undefined) return "text-white/40";
+  if (v === null || v === undefined) return "text-white/50";
   return v >= 0 ? "text-emerald-400" : "text-red-500";
 }
 
@@ -53,7 +53,7 @@ export default function ExposureSection({ accounts = [] }) {
           <span className="w-1 h-4 bg-cyan-500/80 rounded-full"></span>
           Open Exposure — Posisi Terbuka
         </h3>
-        <span className="text-[10px] font-mono text-white/30">
+        <span className="text-[10px] font-mono text-white/50">
           {rows.length} akun berposisi · {totalPositions} posisi
         </span>
       </div>
@@ -61,29 +61,29 @@ export default function ExposureSection({ accounts = [] }) {
       {/* KPI ringkas */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-2 mb-3">
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg px-3 py-2">
-          <div className="text-[9px] text-white/50 uppercase tracking-wider font-mono">Akun Berposisi</div>
+          <div className="text-[10px] text-white/50 uppercase tracking-wider font-mono">Akun Berposisi</div>
           <div className="text-lg font-bold font-mono text-white">{rows.length}</div>
         </div>
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg px-3 py-2">
-          <div className="text-[9px] text-white/50 uppercase tracking-wider font-mono">Net Exposure</div>
+          <div className="text-[10px] text-white/50 uppercase tracking-wider font-mono">Net Exposure</div>
           <div className={`text-lg font-bold font-mono ${moneyColor(totalNet)}`}>
             {rows.length ? `${totalNet > 0 ? "▲" : totalNet < 0 ? "▼" : "="} ${fmtLot(Math.abs(totalNet))}` : "—"}
           </div>
         </div>
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg px-3 py-2">
-          <div className="text-[9px] text-white/50 uppercase tracking-wider font-mono">Lot Buy / Sell</div>
+          <div className="text-[10px] text-white/50 uppercase tracking-wider font-mono">Lot Buy / Sell</div>
           <div className="text-lg font-bold font-mono">
             <span className="text-sky-400">{fmtLot(totalLotBuy)}</span>
-            <span className="text-white/30 mx-1">/</span>
+            <span className="text-white/50 mx-1">/</span>
             <span className="text-rose-400">{fmtLot(totalLotSell)}</span>
           </div>
         </div>
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg px-3 py-2">
-          <div className="text-[9px] text-white/50 uppercase tracking-wider font-mono">Floating P/L</div>
+          <div className="text-[10px] text-white/50 uppercase tracking-wider font-mono">Floating P/L</div>
           <div className={`text-lg font-bold font-mono ${moneyColor(totalFloating)}`}>{fmtUsd(totalFloating)}</div>
         </div>
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg px-3 py-2">
-          <div className="text-[9px] text-white/50 uppercase tracking-wider font-mono">Status</div>
+          <div className="text-[10px] text-white/50 uppercase tracking-wider font-mono">Status</div>
           <div className={`text-lg font-bold font-mono ${rows.length ? "text-amber-400" : "text-emerald-400"}`}>
             {rows.length ? "⚠ AKTIF" : "✅ AMAN"}
           </div>
@@ -93,7 +93,7 @@ export default function ExposureSection({ accounts = [] }) {
       {/* Tabel detail */}
       {rows.length === 0 ? (
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl px-4 py-5 text-center">
-          <div className="text-white/40 text-xs font-mono">
+          <div className="text-white/50 text-xs font-mono">
             Tidak ada posisi terbuka — seluruh akun bersih. ✅
           </div>
         </div>
@@ -123,7 +123,7 @@ export default function ExposureSection({ accounts = [] }) {
                     </td>
                     <td className="px-2 py-2 text-white font-semibold">{r.symbol || "-"}</td>
                     <td className="px-2 py-2 text-center">
-                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${r.ops > 0 ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" : "bg-white/5 text-white/40 border-white/10"}`}>
+                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${r.ops > 0 ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30" : "bg-white/5 text-white/50 border-white/10"}`}>
                         {r.ops}
                       </span>
                     </td>

@@ -71,7 +71,7 @@ function EquityChart({ series, height = 120 }) {
         <polyline points={pts} fill="none" stroke={color} strokeWidth="2" />
         <polygon points={`${pad},${H - pad} ${pts} ${W - pad},${H - pad}`} fill={color} opacity="0.08" />
       </svg>
-      <div className="flex justify-between text-[9px] font-mono text-white/30 mt-1">
+      <div className="flex justify-between text-[10px] font-mono text-white/50 mt-1">
         <span>{series[0]?.date}</span>
         <span className={up ? "text-emerald-400" : "text-red-400"}>
           {up ? "▲" : "▼"} {fmtMoney(values[values.length - 1])}
@@ -144,7 +144,7 @@ function DashboardView({ investors, role, me }) {
       {isInvestorRole && (
         <Section title="Akun Trading Saya">
           {(me?.accounts || []).length === 0 ? (
-            <p className="text-white/40 text-xs font-mono py-4">Data akun akan muncul setelah pengelola meng-assign akun ke Anda.</p>
+            <p className="text-white/50 text-xs font-mono py-4">Data akun akan muncul setelah pengelola meng-assign akun ke Anda.</p>
           ) : (
             <>
                 <div className="overflow-x-auto">
@@ -163,7 +163,7 @@ function DashboardView({ investors, role, me }) {
                       <tr key={acc.accountId} className="border-b border-[#121a28]">
                         <td className="py-2 pr-3 text-white/70">
                           #{acc.accountId}
-                          {acc.demo && <span className="ml-1 text-[9px] text-amber-400/70">(demo)</span>}
+                          {acc.demo && <span className="ml-1 text-[10px] text-amber-400/70">(demo)</span>}
                         </td>
                         <td className="py-2 pr-3 text-amber-400">{acc.pct != null ? acc.pct + "%" : "—"}</td>
                         <td className="py-2 pr-3">{fmtMoney(acc.balance)}</td>
@@ -218,8 +218,8 @@ function DashboardView({ investors, role, me }) {
                       {i === 0 && (
                         <td className="py-2 pr-3 text-white" rowSpan={Math.max(inv.accounts?.length || 1, 1)}>
                           <div className="font-bold">{inv.name}</div>
-                          <div className="text-white/40 text-[10px]">{inv.email || inv.username}</div>
-                          {inv.demo && <span className="text-[9px] text-amber-400/70">DEMO</span>}
+                          <div className="text-white/50 text-[10px]">{inv.email || inv.username}</div>
+                          {inv.demo && <span className="text-[10px] text-amber-400/70">DEMO</span>}
                         </td>
                       )}
                       {i === 0 && (
@@ -230,7 +230,7 @@ function DashboardView({ investors, role, me }) {
                       )}
                       <td className="py-2 pr-3 text-white/70">
                         #{acc.accountId}
-                        {acc.demo && <span className="ml-1 text-[9px] text-amber-400/70">(demo)</span>}
+                        {acc.demo && <span className="ml-1 text-[10px] text-amber-400/70">(demo)</span>}
                       </td>
                       <td className="py-2 pr-3">{fmtMoney(acc.balance)}</td>
                       <td className="py-2 pr-3 text-emerald-400">{fmtMoney(acc.equity)}</td>
@@ -241,7 +241,7 @@ function DashboardView({ investors, role, me }) {
                       <td className="py-2 pr-3 text-amber-400">{acc.maxDrawdownPct != null ? acc.maxDrawdownPct.toFixed(1) + "%" : "—"}</td>
                       <td className="py-2 pr-3 text-white">{fmtMoney(inv.nav?.nav)}</td>
                       <td className="py-2">
-                        <span className={`px-1.5 py-0.5 rounded text-[9px] ${inv.active ? "bg-emerald-900/40 text-emerald-400" : "bg-red-900/40 text-red-400"}`}>
+                        <span className={`px-1.5 py-0.5 rounded text-[10px] ${inv.active ? "bg-emerald-900/40 text-emerald-400" : "bg-red-900/40 text-red-400"}`}>
                           {inv.active ? "AKTIF" : "NONAKTIF"}
                         </span>
                       </td>
@@ -267,9 +267,9 @@ function DashboardView({ investors, role, me }) {
             <div className="flex items-center justify-between mb-4">
               <div>
                 <div className="text-white font-bold font-mono text-sm">👁 Detail Investor — {detail.name}</div>
-                <div className="text-[10px] font-mono text-white/40">{detail.email || detail.username} {detail.demo ? "· DEMO" : ""}</div>
+                <div className="text-[10px] font-mono text-white/50">{detail.email || detail.username} {detail.demo ? "· DEMO" : ""}</div>
               </div>
-              <button onClick={() => setDetail(null)} className="text-white/40 hover:text-white text-lg">✕</button>
+              <button onClick={() => setDetail(null)} className="text-white/50 hover:text-white text-lg">✕</button>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
@@ -384,7 +384,7 @@ function LaporanView({ investors, role, me }) {
   if (!inv) {
     return (
       <Section title="Laporan Investor">
-        <p className="text-white/40 text-xs font-mono py-4">Laporan akan tersedia setelah investor terdaftar dan akun di-assign.</p>
+        <p className="text-white/50 text-xs font-mono py-4">Laporan akan tersedia setelah investor terdaftar dan akun di-assign.</p>
       </Section>
     );
   }
@@ -397,7 +397,7 @@ function LaporanView({ investors, role, me }) {
           {sched ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
               <div>
-                <label className="block text-[10px] text-white/40 font-mono mb-1">Status</label>
+                <label className="block text-[10px] text-white/50 font-mono mb-1">Status</label>
                 <button
                   onClick={() => saveSched({ enabled: !sched.enabled })}
                   className={`px-4 py-1.5 rounded text-xs font-bold font-mono transition ${sched.enabled ? "bg-emerald-600 text-white hover:bg-emerald-500" : "bg-white/10 text-white/70 hover:bg-white/20"}`}
@@ -406,19 +406,19 @@ function LaporanView({ investors, role, me }) {
                 </button>
               </div>
               <div>
-                <label className="block text-[10px] text-white/40 font-mono mb-1">Kirim tiap tanggal (1–28)</label>
+                <label className="block text-[10px] text-white/50 font-mono mb-1">Kirim tiap tanggal (1–28)</label>
                 <input type="number" min="1" max="28" defaultValue={sched.dayOfMonth} onBlur={(e) => saveSched({ dayOfMonth: e.target.value })} className={inputCls} />
               </div>
               <div>
-                <label className="block text-[10px] text-white/40 font-mono mb-1">Jam (GMT+8 — zona server)</label>
+                <label className="block text-[10px] text-white/50 font-mono mb-1">Jam (GMT+8 — zona server)</label>
                 <input type="number" min="0" max="23" defaultValue={sched.hourMyt} onBlur={(e) => saveSched({ hourMyt: e.target.value })} className={inputCls} />
               </div>
             </div>
           ) : (
-            <p className="text-white/40 text-xs font-mono">Memuat jadwal...</p>
+            <p className="text-white/50 text-xs font-mono">Memuat jadwal...</p>
           )}
           {sched && (
-            <p className="text-[10px] text-white/40 font-mono mt-2">
+            <p className="text-[10px] text-white/50 font-mono mt-2">
               ⏰ {String(sched.hourMyt).padStart(2, "0")}:00 MYT (GMT+8) = {String((sched.hourMyt + 7) % 24).padStart(2, "0")}:00 WIB — PDF dikirim otomatis ke email masing-masing investor (investor tanpa email dilewati).
               {sched.lastSentAt && <> · Terakhir terkirim: {fmtDate(sched.lastSentAt)}</>}
             </p>
@@ -427,7 +427,7 @@ function LaporanView({ investors, role, me }) {
             <button onClick={sendNow} disabled={sending} className={btnGreen}>
               {sending ? "⏳ Mengirim..." : "📤 Kirim Sekarang (ke semua investor)"}
             </button>
-            <span className="text-[10px] text-white/30 font-mono ml-3">Butuh SMTP aktif (Settings → Email/SMTP) agar email terkirim.</span>
+            <span className="text-[10px] text-white/50 font-mono ml-3">Butuh SMTP aktif (Settings → Email/SMTP) agar email terkirim.</span>
           </div>
         </Section>
       )}
@@ -449,7 +449,7 @@ function LaporanView({ investors, role, me }) {
           <Kpi label="Modal Masuk" value={fmtMoney(inv.nav?.totalDeposit)} />
           <Kpi label="Profit / Rugi" value={`${inv.nav?.pnl >= 0 ? "+" : ""}${fmtMoney(inv.nav?.pnl)}`} color={inv.nav?.pnl >= 0 ? "text-emerald-400" : "text-red-400"} />
         </div>
-        <p className="text-[11px] text-white/40 font-mono mb-4">
+        <p className="text-[11px] text-white/50 font-mono mb-4">
           Laporan mencakup hanya akun yang di-assign ke investor ini — data terisolasi, tidak bercampur dengan investor lain atau dana perusahaan.
         </p>
         {(inv.accounts || []).map((acc) =>
@@ -493,7 +493,7 @@ function LaporanView({ investors, role, me }) {
         >
           📄 Download PDF
         </button>
-        <span className="text-[10px] text-white/30 font-mono ml-3">PDF investor-grade: KPI, rincian akun, kurva ekuitas, footer nama pengelola.</span>
+        <span className="text-[10px] text-white/50 font-mono ml-3">PDF investor-grade: KPI, rincian akun, kurva ekuitas, footer nama pengelola.</span>
       </Section>
     </>
   );
@@ -575,17 +575,17 @@ function ManajemenView({ investors, reload, brokers }) {
             + Tambah
           </button>
         </div>
-        <p className="text-[10px] font-mono text-white/30">
+        <p className="text-[10px] font-mono text-white/50">
           Currency: mata uang laporan investor (angka otomatis dikonversi dari USD). Entity: label badan hukum untuk konsolidasi multi-entity.
         </p>
-        <p className="text-[10px] text-white/30 font-mono mt-2">
+        <p className="text-[10px] text-white/50 font-mono mt-2">
           Investor langsung bisa login dengan username &amp; password ini (role investor). Setelah dibuat, assign akun trading-nya di bawah.
         </p>
       </Section>
 
       <Section title="👥 Daftar Investor & Assign Akun">
         {investors.length === 0 ? (
-          <p className="text-white/40 text-xs font-mono py-3">Belum ada investor.</p>
+          <p className="text-white/50 text-xs font-mono py-3">Belum ada investor.</p>
         ) : (
           <div className="space-y-3">
             {investors.map((inv) => (
@@ -593,8 +593,8 @@ function ManajemenView({ investors, reload, brokers }) {
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div>
                     <span className="text-xs font-bold font-mono text-white">{inv.name}</span>
-                    <span className="text-[10px] text-white/40 font-mono ml-2">{inv.email || inv.username}</span>
-                    {inv.demo && <span className="ml-2 text-[9px] text-amber-400/70">DEMO</span>}
+                    <span className="text-[10px] text-white/50 font-mono ml-2">{inv.email || inv.username}</span>
+                    {inv.demo && <span className="ml-2 text-[10px] text-amber-400/70">DEMO</span>}
                   </div>
                   <div className="flex items-center gap-2">
                     <button onClick={() => toggleActive(inv)} className={inv.active ? btnGreen : btnGold}>
@@ -606,7 +606,7 @@ function ManajemenView({ investors, reload, brokers }) {
                   </div>
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <span className="text-[10px] text-white/40 font-mono">Akun (alokasi):</span>
+                  <span className="text-[10px] text-white/50 font-mono">Akun (alokasi):</span>
                   {(inv.allocations || []).length === 0 && <span className="text-[10px] text-amber-400/80 font-mono">Belum ada akun di-assign</span>}
                   {(inv.allocations || []).map((alloc) => (
                     <span key={alloc.accountId} className="inline-flex items-center gap-1 bg-[#0A0F1A] border border-[#1a2332] rounded px-2 py-0.5 text-[10px] font-mono text-white/80">
@@ -617,7 +617,7 @@ function ManajemenView({ investors, reload, brokers }) {
                         className="w-12 bg-[#05080F] border border-[#1a2332] rounded px-1 py-0 text-[10px] font-mono text-amber-300 text-center focus:outline-none focus:border-amber-600/50"
                         title="Ubah persen alokasi (1–100)"
                       />
-                      <span className="text-white/40">%</span>
+                      <span className="text-white/50">%</span>
                       <button onClick={() => doUnassign(inv.id, alloc.accountId)} className="text-red-400 hover:text-red-300" title="Lepas akun">
                         ✕
                       </button>
@@ -635,7 +635,7 @@ function ManajemenView({ investors, reload, brokers }) {
                     {assignFor === inv.id && assignAcc && (
                       <>
                         <input type="number" min="1" max="100" value={assignPct} onChange={(e) => setAssignPct(e.target.value)} className={inputCls + " w-16"} title="Persen alokasi" />
-                        <span className="text-[10px] text-white/40">%</span>
+                        <span className="text-[10px] text-white/50">%</span>
                         <button onClick={doAssign} className={btnGold}>
                           ✔
                         </button>
@@ -643,7 +643,7 @@ function ManajemenView({ investors, reload, brokers }) {
                     )}
                   </div>
                 </div>
-                <p className="text-[9px] text-white/25 font-mono mt-1">
+                <p className="text-[10px] text-white/25 font-mono mt-1">
                   Satu akun bisa dibagi ke beberapa investor (total ≤ 100% — sisanya milik pengelola). Equity/P/L investor = nilai akun × persen alokasi.
                 </p>
               </div>
@@ -713,7 +713,7 @@ function AkuntansiView({ investors, reload }) {
               <Kpi label="NAV" value={fmtMoney(inv.nav?.nav)} />
               <Kpi label="Profit / Rugi" value={`${inv.nav?.pnl >= 0 ? "+" : ""}${fmtMoney(inv.nav?.pnl)}`} color={inv.nav?.pnl >= 0 ? "text-emerald-400" : "text-red-400"} />
             </div>
-            <p className="text-[10px] text-white/30 font-mono mt-2">
+            <p className="text-[10px] text-white/50 font-mono mt-2">
               NAV = equity akun + deposit − withdrawal (dana investor terpisah dari Vault perusahaan).
             </p>
           </Section>
@@ -734,7 +734,7 @@ function AkuntansiView({ investors, reload }) {
 
           <Section title="📒 Riwayat Deposit">
             {(!ledger?.deposits || ledger.deposits.length === 0) ? (
-              <p className="text-white/30 text-[11px] font-mono">Belum ada deposit.</p>
+              <p className="text-white/50 text-[11px] font-mono">Belum ada deposit.</p>
             ) : (
               <table className="w-full text-left text-xs font-mono">
                 <thead>
@@ -759,7 +759,7 @@ function AkuntansiView({ investors, reload }) {
 
           <Section title="💸 Riwayat Withdrawal">
             {(!ledger?.withdrawals || ledger.withdrawals.length === 0) ? (
-              <p className="text-white/30 text-[11px] font-mono">Belum ada penarikan.</p>
+              <p className="text-white/50 text-[11px] font-mono">Belum ada penarikan.</p>
             ) : (
               <table className="w-full text-left text-xs font-mono">
                 <thead>
@@ -776,7 +776,7 @@ function AkuntansiView({ investors, reload }) {
                       <td className="py-2 pr-3 text-white/60">{fmtDate(w.date)}</td>
                       <td className="py-2 pr-3 text-red-400">−{fmtMoney(w.amount)}</td>
                       <td className="py-2 pr-3">
-                        <span className={`px-1.5 py-0.5 rounded text-[9px] ${w.status === "done" ? "bg-emerald-900/40 text-emerald-400" : "bg-amber-900/40 text-amber-400"}`}>
+                        <span className={`px-1.5 py-0.5 rounded text-[10px] ${w.status === "done" ? "bg-emerald-900/40 text-emerald-400" : "bg-amber-900/40 text-amber-400"}`}>
                           {w.status === "done" ? "✅ DONE" : "⏳ PENDING"}
                         </span>
                       </td>
@@ -850,7 +850,7 @@ export default function InvestorClient({ role }) {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
             <h1 className="text-xl md:text-2xl font-bold font-mono text-white">🏦 Investor Center</h1>
-            <p className="text-[11px] font-mono text-white/40 mt-1">
+            <p className="text-[11px] font-mono text-white/50 mt-1">
               Pengelolaan dana investor terpisah dari dana perusahaan — performa, laporan, manajemen &amp; akuntansi per investor
             </p>
             {role === "investor" && me ? (
@@ -875,7 +875,7 @@ export default function InvestorClient({ role }) {
             }`}>
               {role === "admin" ? "👑 ADMIN" : role === "sekretaris" ? "🗂 SEKRETARIS" : role === "investor" ? "💎 INVESTOR" : "👁 GUEST"}
             </span>
-            <span className="text-[10px] font-mono text-white/30 hidden sm:inline">
+            <span className="text-[10px] font-mono text-white/50 hidden sm:inline">
               {new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}
             </span>
           </div>
@@ -897,7 +897,7 @@ export default function InvestorClient({ role }) {
         </div>
 
         {loading ? (
-          <p className="text-white/40 text-sm font-mono py-16 text-center">Memuat data investor...</p>
+          <p className="text-white/50 text-sm font-mono py-16 text-center">Memuat data investor...</p>
         ) : (
           <>
             {tab === "dashboard" && <DashboardView investors={investors} role={role} me={me} />}

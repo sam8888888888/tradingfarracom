@@ -57,7 +57,7 @@ function modeBadge(mode) {
   };
 }
 function achievedColor(ach, tgt) {
-  if (ach === null || ach === undefined) return "text-white/40";
+  if (ach === null || ach === undefined) return "text-white/50";
   if (ach < 0) return "text-red-500 font-semibold";
   if (ach >= (tgt || 0)) return "text-emerald-400 font-bold";
   return "text-white";
@@ -67,20 +67,20 @@ function tierColor(tier) {
   return level >= 6 ? "text-red-500 font-bold" : "text-white";
 }
 function moneyColor(v) {
-  if (v === null || v === undefined) return "text-white/40";
+  if (v === null || v === undefined) return "text-white/50";
   return v >= 0 ? "text-emerald-400" : "text-red-500";
 }
 function ddColor(dd) {
   return (dd || 0) > 10 ? "text-red-500 font-semibold" : "text-white";
 }
 function marginColor(mgn) {
-  if (mgn === null || mgn === undefined) return "text-white/40";
+  if (mgn === null || mgn === undefined) return "text-white/50";
   if (mgn >= 500) return "text-emerald-400";
   if (mgn >= 200) return "text-yellow-400";
   return "text-red-500 font-semibold";
 }
 function growthColor(g) {
-  if (g === null || g === undefined) return "text-white/40";
+  if (g === null || g === undefined) return "text-white/50";
   return g >= 0 ? "text-emerald-400 font-bold" : "text-red-500 font-bold";
 }
 function fmtUsd(v) {
@@ -307,7 +307,7 @@ export default function FleetGrid({ zoneValue, role }) {
                 <tr key={a.slot} className="border-b border-[#0d1420] hover:bg-white/[0.02] transition-colors">
                   <td className="px-3 py-2.5">
                     <div className="text-white font-medium">{a.label}</div>
-                    <div className="text-white/40 text-[11px]">Slot #{a.slot}</div>
+                    <div className="text-white/50 text-[11px]">Slot #{a.slot}</div>
                   </td>
                   <td className="px-2 py-2.5 text-white">{a.serverLocation || "-"}</td>
                   <td className="px-2 py-2.5 text-white">{a.vpsName || "—"}</td>
@@ -330,7 +330,7 @@ export default function FleetGrid({ zoneValue, role }) {
                   <td className={`px-2 py-2.5 text-center ${tierColor(a.tier)}`}>{a.tier || "-"}</td>
                   <td className="px-2 py-2.5 text-right text-white">{fmtPct(a.tgt)}</td>
                   <td className={`px-2 py-2.5 text-right ${achievedColor(a.ach, a.tgt)}`}>{fmtPct(a.ach)}</td>
-                  <td className={`px-2 py-2.5 text-right ${a.netStatus === "offline" ? "text-white/40 line-through" : "text-white"}`} title={a.netStatus === "offline" ? "Balance is STALE — EA not sending data" : "Live balance"}>{fmtUsd(a.bal)}</td>
+                  <td className={`px-2 py-2.5 text-right ${a.netStatus === "offline" ? "text-white/50 line-through" : "text-white"}`} title={a.netStatus === "offline" ? "Balance is STALE — EA not sending data" : "Live balance"}>{fmtUsd(a.bal)}</td>
                   <td className={`px-2 py-2.5 text-right ${moneyColor(a.flt)}`}>{fmtUsd(a.flt)}</td>
                   <td className={`px-2 py-2.5 text-right ${ddColor(a.dd)}`}>{fmtPct(a.dd)}</td>
                   <td className="px-2 py-2.5 text-right text-white">{fmtPct(a.maxdd)}</td>
@@ -347,7 +347,7 @@ export default function FleetGrid({ zoneValue, role }) {
             })}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={23} className="text-center py-16 text-white/40">
+                <td colSpan={23} className="text-center py-16 text-white/50">
                   {emptyLabel || `Waiting for EA data (zone: ${zoneLabel})...`}
                 </td>
               </tr>
@@ -381,7 +381,7 @@ export default function FleetGrid({ zoneValue, role }) {
               <div className="px-4 py-2.5 bg-[#0A0F1A] border border-[#1a2332] rounded-t-xl border-b-0">
                 <div className="flex items-center justify-between">
                   <span className="text-white font-bold text-sm tracking-widest font-mono">{g.label}</span>
-                  <span className="text-white/40 text-[11px] font-mono">{g.rows.length} accounts</span>
+                  <span className="text-white/50 text-[11px] font-mono">{g.rows.length} accounts</span>
                 </div>
               </div>
               <div className="rounded-b-xl overflow-hidden border border-[#1a2332] border-t-0">

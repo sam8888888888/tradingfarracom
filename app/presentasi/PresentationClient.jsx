@@ -58,15 +58,15 @@ export default function PresentationClient({ role, embedded = false }) {
           </div>
           <div className="mt-8 grid grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
             <div className="rounded-xl bg-white/5 border border-white/10 p-4">
-              <div className="text-[10px] uppercase tracking-wider text-white/40 font-mono">Kas Vault</div>
+              <div className="text-[10px] uppercase tracking-wider text-white/50 font-mono">Kas Vault</div>
               <div className="text-2xl font-mono text-emerald-400 mt-1">${fmt(wealth?.vault?.kas)}</div>
             </div>
             <div className="rounded-xl bg-white/5 border border-white/10 p-4">
-              <div className="text-[10px] uppercase tracking-wider text-white/40 font-mono">Equity Broker</div>
+              <div className="text-[10px] uppercase tracking-wider text-white/50 font-mono">Equity Broker</div>
               <div className="text-2xl font-mono text-sky-400 mt-1">${fmt(wealth?.brokers?.totalEquity)}</div>
             </div>
             <div className="rounded-xl bg-white/5 border border-white/10 p-4">
-              <div className="text-[10px] uppercase tracking-wider text-white/40 font-mono">Akun Online</div>
+              <div className="text-[10px] uppercase tracking-wider text-white/50 font-mono">Akun Online</div>
               <div className="text-2xl font-mono text-violet-400 mt-1">{fmt(wealth?.brokers?.onlineCount)}/{fmt(wealth?.brokers?.totalAccounts)}</div>
             </div>
           </div>
@@ -83,21 +83,21 @@ export default function PresentationClient({ role, embedded = false }) {
           <div className="text-center">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
               <div className="rounded-xl bg-white/5 border border-white/10 p-5">
-                <div className="text-[10px] uppercase tracking-wider text-white/40 font-mono">Alpha (Gold)</div>
+                <div className="text-[10px] uppercase tracking-wider text-white/50 font-mono">Alpha (Gold)</div>
                 <div className={`text-3xl font-mono mt-1 ${(b?.alpha ?? 0) >= 0 ? "text-emerald-400" : "text-red-400"}`}>
                   {(b?.alpha ?? 0) >= 0 ? "+" : ""}{(b?.alpha ?? 0).toFixed(1)}%
                 </div>
               </div>
               <div className="rounded-xl bg-white/5 border border-white/10 p-5">
-                <div className="text-[10px] uppercase tracking-wider text-white/40 font-mono">Return CC</div>
+                <div className="text-[10px] uppercase tracking-wider text-white/50 font-mono">Return CC</div>
                 <div className="text-3xl font-mono mt-1 text-white">{(b?.ccReturn ?? 0).toFixed(1)}%</div>
               </div>
               <div className="rounded-xl bg-white/5 border border-white/10 p-5">
-                <div className="text-[10px] uppercase tracking-wider text-white/40 font-mono">Return Gold</div>
+                <div className="text-[10px] uppercase tracking-wider text-white/50 font-mono">Return Gold</div>
                 <div className="text-3xl font-mono mt-1 text-amber-400">{(b?.benchReturn ?? 0).toFixed(1)}%</div>
               </div>
               <div className="rounded-xl bg-white/5 border border-white/10 p-5">
-                <div className="text-[10px] uppercase tracking-wider text-white/40 font-mono">Win Rate</div>
+                <div className="text-[10px] uppercase tracking-wider text-white/50 font-mono">Win Rate</div>
                 <div className="text-3xl font-mono mt-1 text-sky-400">{(b?.winRate ?? 0).toFixed(1)}%</div>
               </div>
             </div>
@@ -142,15 +142,15 @@ export default function PresentationClient({ role, embedded = false }) {
                     }`}>{inv.status.label}</span>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] font-mono">
-                    <div><span className="text-white/40">NAV</span><br /><b className="text-white">${fmt(inv.nav)}</b></div>
-                    <div><span className="text-white/40">Return</span><br /><b className={inv.returnPct >= 0 ? "text-emerald-400" : "text-red-400"}>{inv.returnPct >= 0 ? "+" : ""}{inv.returnPct}%</b></div>
-                    <div><span className="text-white/40">Max DD</span><br /><b className="text-amber-400">-{inv.maxDrawdownPct}%</b></div>
-                    <div><span className="text-white/40">Floating</span><br /><b className={inv.floatingPct >= 0 ? "text-emerald-400" : "text-red-400"}>{inv.floatingPct}%</b></div>
+                    <div><span className="text-white/50">NAV</span><br /><b className="text-white">${fmt(inv.nav)}</b></div>
+                    <div><span className="text-white/50">Return</span><br /><b className={inv.returnPct >= 0 ? "text-emerald-400" : "text-red-400"}>{inv.returnPct >= 0 ? "+" : ""}{inv.returnPct}%</b></div>
+                    <div><span className="text-white/50">Max DD</span><br /><b className="text-amber-400">-{inv.maxDrawdownPct}%</b></div>
+                    <div><span className="text-white/50">Floating</span><br /><b className={inv.floatingPct >= 0 ? "text-emerald-400" : "text-red-400"}>{inv.floatingPct}%</b></div>
                   </div>
                 </div>
               ))}
             </div>
-          ) : <p className="text-center font-mono text-white/40">Belum ada data investor.</p>}
+          ) : <p className="text-center font-mono text-white/50">Belum ada data investor.</p>}
         </div>
       ),
     },
@@ -186,7 +186,7 @@ export default function PresentationClient({ role, embedded = false }) {
               );
             })()}
           </svg>
-        ) : <p className="text-center font-mono text-white/40">Belum ada data snapshot cukup.</p>;
+        ) : <p className="text-center font-mono text-white/50">Belum ada data snapshot cukup.</p>;
       },
     },
   ];

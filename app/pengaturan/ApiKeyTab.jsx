@@ -220,7 +220,7 @@ export default function ApiKeyTab({ onGoContact }) {
             <span className="text-amber-400 font-bold min-w-[20px]">1.</span>
             <div>
               <p className="text-white">Generate your API key here — only once.</p>
-              <p className="text-white/40 text-[10px] mt-0.5">Click the &quot;+ Generate New Key&quot; button above, give it a name, click Generate.</p>
+              <p className="text-white/50 text-[10px] mt-0.5">Click the &quot;+ Generate New Key&quot; button above, give it a name, click Generate.</p>
             </div>
           </div>
 
@@ -228,7 +228,7 @@ export default function ApiKeyTab({ onGoContact }) {
             <span className="text-amber-400 font-bold min-w-[20px]">2.</span>
             <div>
               <p className="text-white">Copy the API key that appears. ⚠️ It is shown only ONCE!</p>
-              <p className="text-white/40 text-[10px] mt-0.5">Save it in Notepad or a secure note on your PC. This key cannot be viewed again after you close it.</p>
+              <p className="text-white/50 text-[10px] mt-0.5">Save it in Notepad or a secure note on your PC. This key cannot be viewed again after you close it.</p>
             </div>
           </div>
 
@@ -236,7 +236,7 @@ export default function ApiKeyTab({ onGoContact }) {
             <span className="text-amber-400 font-bold min-w-[20px]">3.</span>
             <div>
               <p className="text-white">Open MetaTrader 5 → right-click chart → EA Properties → Input tab</p>
-              <p className="text-white/40 text-[10px] mt-0.5">Cari parameter bernama <code className="text-green-400">[COMMAND CENTER] API Key Command Center</code></p>
+              <p className="text-white/50 text-[10px] mt-0.5">Cari parameter bernama <code className="text-green-400">[COMMAND CENTER] API Key Command Center</code></p>
               <code className="block bg-[#0A0F1A] border border-[#1a2332] rounded px-3 py-2 text-green-400 text-[10px] mt-1">
                 InpCmdCenterAPIKey = &quot;cc_live_xxx...&quot;  ← paste key di sini
               </code>
@@ -260,7 +260,7 @@ export default function ApiKeyTab({ onGoContact }) {
               <code className="block bg-[#0A0F1A] border border-[#1a2332] rounded px-3 py-2 text-green-400 text-[10px] mt-1">
                 InpCmdCenterURL = &quot;https://[domain-anda]/api/ingest&quot;
               </code>
-              <p className="text-white/40 text-[10px] mt-1">Ganti [domain-anda] dengan alamat dashboard ini. Contoh: https://tantehedon.coblai.com/api/ingest</p>
+              <p className="text-white/50 text-[10px] mt-1">Ganti [domain-anda] dengan alamat dashboard ini. Contoh: https://tantehedon.coblai.com/api/ingest</p>
             </div>
           </div>
 
@@ -268,7 +268,7 @@ export default function ApiKeyTab({ onGoContact }) {
             <span className="text-amber-400 font-bold min-w-[20px]">6.</span>
             <div>
               <p className="text-white">Click OK in MT5 — done! Data will arrive within 60 seconds.</p>
-              <p className="text-white/40 text-[10px] mt-0.5">Satu API Key bisa dipakai untuk SEMUA akun broker Anda. Tidak perlu generate key berbeda untuk setiap akun.</p>
+              <p className="text-white/50 text-[10px] mt-0.5">Satu API Key bisa dipakai untuk SEMUA akun broker Anda. Tidak perlu generate key berbeda untuk setiap akun.</p>
             </div>
           </div>
         </div>
@@ -287,9 +287,9 @@ export default function ApiKeyTab({ onGoContact }) {
       {error && <p className="text-red-400 text-xs font-mono mb-3">{error}</p>}
 
       {loading ? (
-        <p className="text-white/40 text-xs font-mono">Memuat...</p>
+        <p className="text-white/50 text-xs font-mono">Memuat...</p>
       ) : keys.length === 0 ? (
-        <div className="text-center py-12 text-white/30 font-mono text-sm">
+        <div className="text-center py-12 text-white/50 font-mono text-sm">
           No API keys yet. Generate your first key.
         </div>
       ) : (
@@ -314,8 +314,8 @@ export default function ApiKeyTab({ onGoContact }) {
                     {k.isActive ? "AKTIF" : "NONAKTIF"}
                   </span>
                 </div>
-                <code className="text-white/40 text-xs font-mono">{k.keyPreview}</code>
-                <div className="text-white/30 text-[11px] font-mono mt-1 space-x-4">
+                <code className="text-white/50 text-xs font-mono">{k.keyPreview}</code>
+                <div className="text-white/50 text-[11px] font-mono mt-1 space-x-4">
                   <span>Dibuat: {new Date(k.createdAt).toLocaleString("id-ID")}</span>
                   {k.lastUsedAt && (
                     <span>Last used: {new Date(k.lastUsedAt).toLocaleString("id-ID")}</span>

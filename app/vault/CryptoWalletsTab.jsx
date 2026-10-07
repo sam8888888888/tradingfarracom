@@ -214,7 +214,7 @@ export default function CryptoWalletsTab() {
             </button>
           </div>
         </div>
-        <p className="text-[10px] text-white/30 font-mono mt-2">
+        <p className="text-[10px] text-white/50 font-mono mt-2">
           Deteksi otomatis: T… → TRON · 0x… → EVM (pilih chain: ETH/BSC/Polygon/Arbitrum/OP/AVAX) · bc1/1/3 → BTC · base58 → SOLANA.
         </p>
       </div>
@@ -229,17 +229,17 @@ export default function CryptoWalletsTab() {
           <div className="flex items-center gap-2">
             <button onClick={doImport} className="px-4 py-2 rounded-md text-xs font-bold font-mono border border-sky-500/60 text-sky-300 hover:bg-sky-600/20">Import</button>
             <button onClick={() => setShowImport(false)} className="px-3 py-2 rounded-md text-xs font-mono text-white/50 hover:text-white">Batal</button>
-            <span className="text-[10px] text-white/30 font-mono">Satu alamat per baris · chain opsional (auto-detect) · 58+ wallet bisa langsung di-paste</span>
+            <span className="text-[10px] text-white/50 font-mono">Satu alamat per baris · chain opsional (auto-detect) · 58+ wallet bisa langsung di-paste</span>
           </div>
         </div>
       )}
 
       {/* ── Tabel wallet ── */}
       {loading ? (
-        <p className="text-sm text-white/40 font-mono">Memuat…</p>
+        <p className="text-sm text-white/50 font-mono">Memuat…</p>
       ) : wallets.length === 0 ? (
         <div className={`${CARD} text-center py-8`}>
-          <div className="text-white/40 text-xs font-mono">Belum ada wallet.{data?.wallets?.length ? ` Filter "${filter}" tidak cocok.` : " Tambahkan wallet pertama atau import CSV di atas."}</div>
+          <div className="text-white/50 text-xs font-mono">Belum ada wallet.{data?.wallets?.length ? ` Filter "${filter}" tidak cocok.` : " Tambahkan wallet pertama atau import CSV di atas."}</div>
         </div>
       ) : (
         <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
@@ -286,7 +286,7 @@ export default function CryptoWalletsTab() {
                     <td className="px-2 py-2">
                       <button onClick={() => copyAddr(w.address)} className="text-white/70 hover:text-white flex items-center gap-1" title="Klik untuk salin">
                         {shortAddr(w.address, 10)}
-                        <span className="text-white/30 text-[9px]">⧉</span>
+                        <span className="text-white/50 text-[10px]">⧉</span>
                       </button>
                     </td>
                     <td className="px-2 py-2 text-right text-white/85">
@@ -295,7 +295,7 @@ export default function CryptoWalletsTab() {
                     <td className="px-2 py-2 text-right text-emerald-400">
                       {w.balUsdt != null ? fmtUsd(w.balUsdt) : "—"}
                     </td>
-                    <td className={`px-2 py-2 text-right font-semibold ${w.usdTotal != null ? "text-white" : "text-white/30"}`}>
+                    <td className={`px-2 py-2 text-right font-semibold ${w.usdTotal != null ? "text-white" : "text-white/50"}`}>
                       {w.usdTotal != null ? fmtUsd(w.usdTotal) : "—"}
                     </td>
                     <td className="px-2 py-2 text-right">
@@ -304,14 +304,14 @@ export default function CryptoWalletsTab() {
                       ) : w.usdTotal != null ? (
                         <span className="text-[10px] text-emerald-400" title={w.lastOkAt ? `Terakhir OK: ${new Date(w.lastOkAt).toLocaleString("id-ID")}` : ""}>●</span>
                       ) : (
-                        <span className="text-[10px] text-white/30" title="Belum di-refresh">○</span>
+                        <span className="text-[10px] text-white/50" title="Belum di-refresh">○</span>
                       )}
                     </td>
                     <td className="px-2 py-2 text-center">
                       {editId === w.id ? (
                         <span className="flex gap-1 justify-center">
                           <button onClick={async () => { await api({ action: "update", id: w.id, label: editLabel, note: editNote, chain: editChain }); setEditId(null); }} className="text-emerald-400 hover:text-emerald-300">✓</button>
-                          <button onClick={() => setEditId(null)} className="text-white/40 hover:text-white">✕</button>
+                          <button onClick={() => setEditId(null)} className="text-white/50 hover:text-white">✕</button>
                         </span>
                       ) : (
                         <span className="flex gap-1 justify-center">
@@ -327,7 +327,7 @@ export default function CryptoWalletsTab() {
               </tbody>
             </table>
           </div>
-          <div className="px-3 py-2 border-t border-[#1a2332] text-[10px] text-white/30 font-mono flex flex-wrap justify-between gap-2">
+          <div className="px-3 py-2 border-t border-[#1a2332] text-[10px] text-white/50 font-mono flex flex-wrap justify-between gap-2">
             <span>Saldo native + USDT per wallet · harga ≈ USD dari CoinGecko (cache 5 menit)</span>
             <span>{wallets.length} wallet ditampilkan</span>
           </div>

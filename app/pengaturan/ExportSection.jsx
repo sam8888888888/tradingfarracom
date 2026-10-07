@@ -97,7 +97,7 @@ export default function ExportSection({ role }) {
       <div className="overflow-x-auto rounded-lg border border-[#1a2332]">
         <table className="w-full text-xs font-mono">
           <thead>
-            <tr className="text-left text-white/40 bg-[#0c1320]">
+            <tr className="text-left text-white/50 bg-[#0c1320]">
               <th className="px-3 py-2">Method</th>
               <th className="px-3 py-2">Endpoint</th>
               <th className="px-3 py-2">Isi Data</th>
@@ -122,7 +122,7 @@ export default function ExportSection({ role }) {
 curl -H "x-api-key: cc_live_xxx" "https://tantehedon.coblai.com/api/export/v1/trades?format=csv&from=2026-08-01"
 # Excel: Data → Get Data → From Web → paste URL + header x-api-key`}
         </code>
-        <p className="text-white/30 text-[10px] font-mono mt-2">
+        <p className="text-white/50 text-[10px] font-mono mt-2">
           ⚠️ Simpan API key Anda rahasia — siapa pun yang memegang key bisa menarik data sesuai hak key tersebut.
         </p>
       </div>
@@ -147,7 +147,7 @@ curl -H "x-api-key: cc_live_xxx" "https://tantehedon.coblai.com/api/export/v1/tr
               <div key={w.id} className="flex items-center justify-between gap-3 bg-[#0c1320] border border-[#1a2332] rounded-lg px-3 py-2">
                 <div className="flex-1 min-w-0">
                   <code className="text-white/70 text-xs font-mono truncate block">{w.label || "(tanpa label)"}</code>
-                  <code className="text-white/40 text-[11px] font-mono truncate block">{w.url}</code>
+                  <code className="text-white/50 text-[11px] font-mono truncate block">{w.url}</code>
                 </div>
                 <button onClick={() => toggle(w.id, w.enabled)}
                   className={`text-[10px] font-mono px-2 py-1 rounded border ${w.enabled ? "border-green-700/40 text-green-400" : "border-red-900/40 text-red-400"}`}>
@@ -169,7 +169,7 @@ curl -H "x-api-key: cc_live_xxx" "https://tantehedon.coblai.com/api/export/v1/tr
           <div className="mt-3 overflow-x-auto rounded-lg border border-[#1a2332]">
             <table className="w-full text-[11px] font-mono">
               <thead>
-                <tr className="text-left text-white/40 bg-[#0c1320]">
+                <tr className="text-left text-white/50 bg-[#0c1320]">
                   <th className="px-3 py-2">Waktu</th>
                   <th className="px-3 py-2">Key</th>
                   <th className="px-3 py-2">Resource</th>

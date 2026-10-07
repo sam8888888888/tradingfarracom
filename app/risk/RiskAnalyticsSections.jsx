@@ -20,7 +20,7 @@ function SectionTitle({ num, title, accent = 'bg-cyan-500/80' }) {
     <div className="flex items-center justify-between flex-wrap gap-2 mb-3 mt-8">
       <h3 className="text-white text-xs uppercase tracking-widest font-mono flex items-center gap-2">
         <span className={`w-1 h-4 ${accent} rounded-full`}></span>
-        <span className="text-white/40">{num}.</span> {title}
+        <span className="text-white/50">{num}.</span> {title}
       </h3>
     </div>
   );
@@ -31,7 +31,7 @@ function MetricCard({ title, value, sub, good }) {
     <div className={CARD}>
       <div className="text-[11px] text-white/50 uppercase tracking-wide">{title}</div>
       <div className={`text-2xl font-bold mt-1 ${good === true ? 'text-emerald-400' : good === false ? 'text-red-400' : 'text-white'}`}>{value}</div>
-      {sub && <div className="text-[11px] text-white/40 mt-1">{sub}</div>}
+      {sub && <div className="text-[11px] text-white/50 mt-1">{sub}</div>}
     </div>
   );
 }
@@ -68,11 +68,11 @@ function StressTestBlock() {
               {p > 0 ? '+' : ''}{p}%
             </button>
           ))}
-          <span className="text-[11px] text-white/40 ml-2">Notional estimasi: XAU $240k/lot · Forex $100k/lot · lain $50k/lot</span>
+          <span className="text-[11px] text-white/50 ml-2">Notional estimasi: XAU $240k/lot · Forex $100k/lot · lain $50k/lot</span>
         </div>
       </div>
       {!stress ? (
-        <p className="text-sm text-white/40">Menghitung…</p>
+        <p className="text-sm text-white/50">Menghitung…</p>
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 mb-3">
@@ -95,7 +95,7 @@ function StressTestBlock() {
                     <td className={r.impact >= 0 ? 'text-emerald-400' : 'text-red-400'}>{fmtUsd(r.impact)}</td>
                   </tr>
                 ))}
-                {!stress.symbols?.length && <tr><td colSpan={5} className="py-3 text-white/40">Tidak ada posisi net terbuka.</td></tr>}
+                {!stress.symbols?.length && <tr><td colSpan={5} className="py-3 text-white/50">Tidak ada posisi net terbuka.</td></tr>}
               </tbody>
             </table>
           </div>
@@ -118,7 +118,7 @@ function BrokerHealthBlock() {
     return () => { alive = false; };
   }, []);
 
-  if (!brokers) return <p className="text-sm text-white/40">Memuat…</p>;
+  if (!brokers) return <p className="text-sm text-white/50">Memuat…</p>;
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
       {brokers.map((b) => (
@@ -127,7 +127,7 @@ function BrokerHealthBlock() {
             <span className="font-semibold text-sm">{b.broker}</span>
             <ScoreBadge label={b.label} />
           </div>
-          <div className="text-3xl font-bold mb-1">{b.compositeScore}<span className="text-sm text-white/40">/100</span></div>
+          <div className="text-3xl font-bold mb-1">{b.compositeScore}<span className="text-sm text-white/50">/100</span></div>
           <div className="text-[11px] text-white/50 space-y-0.5">
             <div>Akun: {b.online}/{b.accounts} online · stale: {b.staleAccounts}</div>
             <div>Balance: {fmtUsd(b.balance)} ({b.balanceSharePct}% dari total)</div>
@@ -136,7 +136,7 @@ function BrokerHealthBlock() {
           </div>
         </div>
       ))}
-      {!brokers.length && <p className="text-sm text-white/40">Belum ada akun live.</p>}
+      {!brokers.length && <p className="text-sm text-white/50">Belum ada akun live.</p>}
     </div>
   );
 }
@@ -154,7 +154,7 @@ function SlippageBlock() {
     return () => { alive = false; };
   }, []);
 
-  if (!slippage) return <p className="text-sm text-white/40">Memuat…</p>;
+  if (!slippage) return <p className="text-sm text-white/50">Memuat…</p>;
   return (
     <div className={CARD}>
       <p className="text-xs text-white/50 mb-2">{slippage.note}</p>
@@ -171,7 +171,7 @@ function SlippageBlock() {
           ))}
         </tbody>
       </table>
-      <p className="text-[11px] text-white/30 mt-2">Ambang warna: hijau &lt;$0.50 · kuning $0.50–1 · merah &gt;$1 per order.</p>
+      <p className="text-[11px] text-white/50 mt-2">Ambang warna: hijau &lt;$0.50 · kuning $0.50–1 · merah &gt;$1 per order.</p>
     </div>
   );
 }

@@ -54,7 +54,7 @@ function MetricCard({ label, value, sub, accent }) {
     <div className="bench-fade bg-[#080E1C] border border-[#0F1E36] rounded-lg p-3">
       <div className={`text-lg font-mono font-bold ${accent || "text-white"}`}>{value}</div>
       <div className="text-[10px] text-slate-400 uppercase tracking-wide mt-1">{label}</div>
-      {sub && <div className="text-[9px] text-white/30 font-mono mt-0.5">{sub}</div>}
+      {sub && <div className="text-[10px] text-white/50 font-mono mt-0.5">{sub}</div>}
     </div>
   );
 }
@@ -146,34 +146,34 @@ export default function BenchmarkSection() {
 
       <div className="p-5">
         {loading ? (
-          <p className="text-white/40 text-sm font-mono py-8 text-center bench-pulse">Menghitung alpha &amp; beta...</p>
+          <p className="text-white/50 text-sm font-mono py-8 text-center bench-pulse">Menghitung alpha &amp; beta...</p>
         ) : err ? (
           <p className="text-red-400 text-xs font-mono py-6 text-center">{err}</p>
         ) : !metrics?.ok ? (
-          <p className="text-white/40 text-xs font-mono py-6 text-center">{metrics?.reason || "Data belum cukup — tunggu snapshot harian berikutnya."}</p>
+          <p className="text-white/50 text-xs font-mono py-6 text-center">{metrics?.reason || "Data belum cukup — tunggu snapshot harian berikutnya."}</p>
         ) : (
           <>
             {/* ── KARTU ALPHA UTAMA ── */}
             <div className="bench-shimmer rounded-xl p-[1px] mb-4">
               <div className="bg-[#0B1120] rounded-xl px-5 py-4 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="text-[10px] font-mono text-white/40 uppercase tracking-widest">Alpha vs {data?.benchLabel}</div>
+                  <div className="text-[10px] font-mono text-white/50 uppercase tracking-widest">Alpha vs {data?.benchLabel}</div>
                   <div className="text-4xl md:text-5xl font-mono font-black bench-countup" style={{ color: alphaPct >= 0 ? "#34d399" : "#f87171" }}>
                     <FmtPct value={alphaPct} refEl={countRef} decimals={2} />
                   </div>
-                  <div className="text-[10px] font-mono text-white/30 mt-1">
+                  <div className="text-[10px] font-mono text-white/50 mt-1">
                     {alphaPct >= 0 ? "🏆 Outperform pasar — EA menciptakan nilai" : "⚠️ Kalah dari pasar — review strategi"}
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-right">
                   <div className="bg-[#080E1C] rounded-lg px-3 py-2">
-                    <div className="text-[9px] text-white/40 font-mono uppercase">Return CC</div>
+                    <div className="text-[10px] text-white/50 font-mono uppercase">Return CC</div>
                     <div className={`text-sm font-mono font-bold ${metrics.ccReturn >= 0 ? "text-emerald-400" : "text-red-400"}`}>
                       {(metrics.ccReturn * 100).toFixed(1)}%
                     </div>
                   </div>
                   <div className="bg-[#080E1C] rounded-lg px-3 py-2">
-                    <div className="text-[9px] text-white/40 font-mono uppercase">Return {data?.benchLabel?.split(" ")[0]}</div>
+                    <div className="text-[10px] text-white/50 font-mono uppercase">Return {data?.benchLabel?.split(" ")[0]}</div>
                     <div className="text-sm font-mono font-bold" style={{ color: benchColor }}>
                       {(metrics.benchReturn * 100).toFixed(1)}%
                     </div>
@@ -209,10 +209,10 @@ export default function BenchmarkSection() {
                   })()}
                 </svg>
               ) : (
-                <div className="text-[10px] text-white/30 font-mono py-4 text-center">Grafik belum tersedia — periode terlalu pendek.</div>
+                <div className="text-[10px] text-white/50 font-mono py-4 text-center">Grafik belum tersedia — periode terlalu pendek.</div>
               )}
               {chartPoints.length > 1 && (
-                <div className="flex justify-between text-[9px] font-mono text-white/30 mt-1">
+                <div className="flex justify-between text-[10px] font-mono text-white/50 mt-1">
                   <span>{chartPoints[0].date}</span>
                   <span>{chartPoints[chartPoints.length - 1].date}</span>
                 </div>
@@ -229,7 +229,7 @@ export default function BenchmarkSection() {
               <MetricCard label="Sample" value={metrics.sampleDays + " hari"} sub="data sejajar" />
             </div>
 
-            <p className="text-[9px] text-white/25 font-mono mt-3">
+            <p className="text-[10px] text-white/25 font-mono mt-3">
               Alpha = return CC − return benchmark. Beta = sensitivitas CC terhadap pergerakan benchmark. Data benchmark: harga penutupan harian (stooq.com), disinkronkan dengan tanggal snapshot.
             </p>
           </>

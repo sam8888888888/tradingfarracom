@@ -56,8 +56,8 @@ function UserRow({ user, onResetPassword, onChangeRole, onDelete, onToggleSuspen
               {user.role.toUpperCase()}
             </span>
           </div>
-          <div className="text-white/40 text-xs font-mono">{user.email || "—"}</div>
-          <div className="text-white/30 text-[10px] font-mono mt-1">
+          <div className="text-white/50 text-xs font-mono">{user.email || "—"}</div>
+          <div className="text-white/50 text-[10px] font-mono mt-1">
             Created: {user.createdAt ? new Date(user.createdAt).toLocaleDateString("en-US") : "—"}
           </div>
         </div>
@@ -332,7 +332,7 @@ export default function SuperAdminTab({ currentUser }) {
 
       {/* User list */}
       {loading ? (
-        <p className="text-white/40 text-xs font-mono">Memuat...</p>
+        <p className="text-white/50 text-xs font-mono">Memuat...</p>
       ) : (
         <div className="space-y-3">
           {users.map(user => (

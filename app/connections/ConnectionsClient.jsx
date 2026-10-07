@@ -38,7 +38,7 @@ function fmtTime(ts) {
 function statusBadge(status) {
   if (status === "online") return <span className="text-emerald-400 font-bold">🟢 ONLINE</span>;
   if (status === "stale") return <span className="text-amber-400 font-bold">🟡 STALE</span>;
-  return <span className="text-white/40">⚪ NEVER</span>;
+  return <span className="text-white/50">⚪ NEVER</span>;
 }
 
 export default function ConnectionsClient({ role, embedded = false }) {
@@ -117,7 +117,7 @@ export default function ConnectionsClient({ role, embedded = false }) {
           <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg px-4 py-2 text-xs font-mono text-amber-400">
             🟡 Stale: {summary.stale}
           </div>
-          <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg px-4 py-2 text-xs font-mono text-white/40">
+          <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg px-4 py-2 text-xs font-mono text-white/50">
             ⚪ Never: {summary.never}
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -145,7 +145,7 @@ export default function ConnectionsClient({ role, embedded = false }) {
         </div>
 
         {loading ? (
-          <div className="text-white/40 text-xs font-mono py-10 text-center">Loading connection data...</div>
+          <div className="text-white/50 text-xs font-mono py-10 text-center">Loading connection data...</div>
         ) : error ? (
           <div className="text-red-400 text-xs font-mono py-10 text-center">{error}</div>
         ) : (
@@ -168,21 +168,21 @@ export default function ConnectionsClient({ role, embedded = false }) {
               <tbody className="text-xs font-mono">
                 {filtered.map((c) => (
                   <tr key={c.slot} className="border-b border-[#121a28]">
-                    <td className="py-2.5 px-4 text-white/40">{c.slot}</td>
+                    <td className="py-2.5 px-4 text-white/50">{c.slot}</td>
                     <td className="py-2.5 px-3 text-white">
                       {c.label}
-                      {c.isCent && <span className="ml-1.5 text-[9px] px-1 py-0.5 rounded bg-amber-900/40 text-amber-400">CENT</span>}
-                      {c.isPropFirm && <span className="ml-1.5 text-[9px] px-1 py-0.5 rounded bg-purple-900/40 text-purple-400">PROPFIRM</span>}
+                      {c.isCent && <span className="ml-1.5 text-[10px] px-1 py-0.5 rounded bg-amber-900/40 text-amber-400">CENT</span>}
+                      {c.isPropFirm && <span className="ml-1.5 text-[10px] px-1 py-0.5 rounded bg-purple-900/40 text-purple-400">PROPFIRM</span>}
                     </td>
                     <td className="py-2.5 px-3 text-sky-400">{c.zoneValue}</td>
                     <td className="py-2.5 px-3 text-white/60">{c.region}</td>
                     <td className="py-2.5 px-3 text-white/60">{c.isCent ? "CENT" : c.isPropFirm ? "PROPFIRM" : "STANDARD"}</td>
                     <td className="py-2.5 px-3">{statusBadge(c.status)}</td>
                     <td className="py-2.5 px-3 text-white/70">{fmtTime(c.lastUpdate)}</td>
-                    <td className={`py-2.5 px-3 ${c.status === "stale" ? "text-amber-400" : c.status === "online" ? "text-emerald-400" : "text-white/40"}`}>
+                    <td className={`py-2.5 px-3 ${c.status === "stale" ? "text-amber-400" : c.status === "online" ? "text-emerald-400" : "text-white/50"}`}>
                       {fmtAge(c.ageMs)}
                     </td>
-                    <td className={`py-2.5 px-3 text-right ${c.status === "stale" ? "text-white/50 line-through" : c.status === "online" ? "text-white" : "text-white/40"}`}>
+                    <td className={`py-2.5 px-3 text-right ${c.status === "stale" ? "text-white/50 line-through" : c.status === "online" ? "text-white" : "text-white/50"}`}>
                       {c.balance !== null ? `$${Number(c.balance).toLocaleString("en-US", { maximumFractionDigits: 2 })}` : "-"}
                     </td>
                     <td className={`py-2.5 px-3 text-right ${c.tpl !== null && c.tpl >= 0 ? "text-emerald-400" : "text-red-400"}`}>
@@ -195,7 +195,7 @@ export default function ConnectionsClient({ role, embedded = false }) {
           </div>
         )}
 
-        <p className="text-white/30 text-[10px] font-mono mt-3">
+        <p className="text-white/50 text-[10px] font-mono mt-3">
           Online = data sent within the last 5 minutes. Stale = last data is older than 5 minutes — balance is NOT current. Never = no data has ever arrived — check that the EA is installed, enabled, and the WebRequest URL is whitelisted in MT5.
         </p>
       </div>

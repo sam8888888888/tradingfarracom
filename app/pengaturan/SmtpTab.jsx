@@ -106,7 +106,7 @@ export default function SmtpTab() {
         <div className="flex items-start justify-between gap-3 mb-3">
           <div>
             <div className="text-xs font-bold tracking-widest font-mono text-amber-400">📧 SMTP / Email Pengirim</div>
-            <div className="text-[11px] text-white/40 font-mono mt-0.5">
+            <div className="text-[11px] text-white/50 font-mono mt-0.5">
               Dipakai Laporan Terjadwal (PDF bulanan) untuk kirim email. Setup sekali di sini — tanpa SSH / edit file.
             </div>
           </div>
@@ -179,7 +179,7 @@ export default function SmtpTab() {
       {/* ── Test pengiriman ── */}
       <div className="mt-4 bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-5">
         <div className="text-xs font-bold tracking-widest font-mono text-sky-400 mb-1">🧪 Uji Kirim Email</div>
-        <div className="text-[11px] text-white/40 font-mono mb-3">
+        <div className="text-[11px] text-white/50 font-mono mb-3">
           Kirim email test untuk memastikan kredensial + From Email benar dan tidak masuk spam. Gunakan alamat yang Anda pegang.
         </div>
         <div className="flex gap-2">
@@ -190,7 +190,7 @@ export default function SmtpTab() {
             {testBusy ? "⏳ Mengirim..." : "✉ Kirim Test"}
           </button>
         </div>
-        <p className="text-[10px] text-white/30 font-mono mt-2">
+        <p className="text-[10px] text-white/50 font-mono mt-2">
           Tips anti-spam: pastikan From Email terverifikasi di SES · domain pengirim punya SPF/DKIM · cek folder spam kalau tidak muncul di inbox.
         </p>
       </div>

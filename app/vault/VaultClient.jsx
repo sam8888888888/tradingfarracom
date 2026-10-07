@@ -498,17 +498,17 @@ const fetchData = useCallback(async () => {
       <span className="w-8 h-8 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center font-mono text-[10px] font-bold shrink-0">#{e.slot ?? "?"}</span>
       <div className="flex-1 min-w-[160px]">
         <div className="text-xs font-mono text-white/85">{e.label || `Slot ${e.slot}`}</div>
-        <div className="text-[10px] text-white/40 font-mono">
+        <div className="text-[10px] text-white/50 font-mono">
           {e.brokerName ? `${e.brokerName}${e.accountNo ? ` · ${e.accountNo}` : ""} · ` : ""}{e.source === "auto" ? "⚡ Auto" : "✍️ Manual"} · {fmtDate(e.createdAt)}
         </div>
         <div className="text-[10px] font-mono mt-0.5">
-          {e.method ? <span className="text-sky-400">{e.method}</span> : <span className="text-white/30">method not selected</span>}
-          {e.address ? <span className="text-white/40"> → <span className="break-all">{e.address}</span></span> : ""}
+          {e.method ? <span className="text-sky-400">{e.method}</span> : <span className="text-white/50">method not selected</span>}
+          {e.address ? <span className="text-white/50"> → <span className="break-all">{e.address}</span></span> : ""}
         </div>
       </div>
       <div className="text-right">
         <div className="text-sm font-mono font-bold text-amber-400">+{fmtAmount(e)}</div>
-        <div className="text-[9px] text-white/30 font-mono uppercase tracking-wide">{e.currency || "USD"}</div>
+        <div className="text-[10px] text-white/50 font-mono uppercase tracking-wide">{e.currency || "USD"}</div>
       </div>
       {isAdmin ? (
         <>
@@ -530,12 +530,12 @@ const fetchData = useCallback(async () => {
         </div>
         <div className="text-[10px] font-mono mt-0.5">
           <span className="text-sky-400/80">{e.method || "-"}</span>
-          {e.address ? <span className="text-white/40"> → <span className="break-all">{e.address}</span></span> : ""}
+          {e.address ? <span className="text-white/50"> → <span className="break-all">{e.address}</span></span> : ""}
         </div>
       </div>
       <div className="text-right">
         <div className="text-sm font-mono font-bold text-emerald-400">{fmtAmount(e)}</div>
-        <div className="text-[9px] text-white/30 font-mono uppercase tracking-wide">{e.currency || "USD"}</div>
+        <div className="text-[10px] text-white/50 font-mono uppercase tracking-wide">{e.currency || "USD"}</div>
       </div>
       {isAdmin && (
         <button onClick={() => { if (window.confirm("Batalkan status withdrawn (kembali ke pending)?")) doAction({ action: "revert", id: e.id }); }} className="border border-slate-700 text-slate-500 hover:text-amber-400 px-2 py-1.5 rounded-md text-[10px] font-mono transition" title="Koreksi — kembalikan ke pending">↩</button>
@@ -559,7 +559,7 @@ const fetchData = useCallback(async () => {
             <div className="flex gap-1.5">
               {VAULT_GROUPS.map((g) => (
                 <button key={g.id} onClick={() => { setVg(g.id); setTab(g.tabs[0]); }}
-                  className={`px-3 py-1.5 rounded-t-lg text-[11px] font-mono font-bold transition border-b-2 ${vg === g.id ? "bg-[#0E1526] border-emerald-500 text-emerald-300" : "bg-[#080E1C] border-transparent text-white/40 hover:text-white/70"}`}>
+                  className={`px-3 py-1.5 rounded-t-lg text-[11px] font-mono font-bold transition border-b-2 ${vg === g.id ? "bg-[#0E1526] border-emerald-500 text-emerald-300" : "bg-[#080E1C] border-transparent text-white/50 hover:text-white/70"}`}>
                   {g.label}
                 </button>
               ))}
@@ -572,7 +572,7 @@ const fetchData = useCallback(async () => {
                   {t.label}
                   {/* OPTIMASI 1B: badge pending di tab Laporan — sinkron dengan Pembukuan */}
                   {t.id === "report" && pending.length > 0 && (
-                    <span className="ml-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-full px-1.5 py-0.5 text-[9px]">
+                    <span className="ml-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-full px-1.5 py-0.5 text-[10px]">
                       {pending.length}
                     </span>
                   )}
@@ -581,7 +581,7 @@ const fetchData = useCallback(async () => {
             </div>
           </div>
           <div className="flex items-center gap-2 font-mono">
-            <span className="text-[10px] text-white/40 uppercase tracking-wide">View In:</span>
+            <span className="text-[10px] text-white/50 uppercase tracking-wide">View In:</span>
             {["USD", "IDR", "MYR"].map((c) => (
               <button key={c} onClick={() => setViewCurrency(c)}
                 className={`px-3 py-1.5 rounded-md text-xs font-bold transition border ${viewCurrency === c ? "bg-sky-600/20 border-sky-500/60 text-sky-300" : "bg-[#0A0F1A] border-[#1a2332] text-white/50 hover:text-white/80"}`}>
@@ -589,7 +589,7 @@ const fetchData = useCallback(async () => {
               </button>
             ))}
             {fx.source && (
-              <span className="text-[9px] text-white/30 hidden md:inline" title={`Kurs ${fx.source} · ${fx.updatedAt ? new Date(fx.updatedAt).toLocaleString("id-ID") : ""}`}>
+              <span className="text-[10px] text-white/50 hidden md:inline" title={`Kurs ${fx.source} · ${fx.updatedAt ? new Date(fx.updatedAt).toLocaleString("id-ID") : ""}`}>
                 {viewCurrency !== "USD" ? `1 USD = ${viewCurrency === "IDR" ? fmtUsd(1 * (fx.IDR || 0)).replace("$", "Rp") : "RM" + Math.round(fx.MYR || 0)}` : ""}
               </span>
             )}
@@ -618,7 +618,7 @@ const fetchData = useCallback(async () => {
         {tab === "book" && (          <>
             {/* OPTIMASI 1B: link silang ke tab Laporan (satu sumber withdraw_log) */}
             <div className="flex items-center justify-between mb-4">
-              <div className="text-[11px] text-white/40 font-mono">Withdrawal checklist — details & filters are in the 📄 Reports tab</div>
+              <div className="text-[11px] text-white/50 font-mono">Withdrawal checklist — details & filters are in the 📄 Reports tab</div>
               <button onClick={() => selectTab("report")}
                 className="border border-sky-500/50 text-sky-300 hover:bg-sky-600/20 px-3 py-1.5 rounded text-[11px] font-mono font-bold transition">
                 📄 Buka Laporan {pending.length > 0 ? `(${pending.length} pending)` : ""}
@@ -628,23 +628,23 @@ const fetchData = useCallback(async () => {
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-amber-400">{stats.pendingCount ?? 0}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Not yet withdrawn</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Not yet withdrawn</div>
               </div>
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-amber-400">{fmtMoney(stats.pendingUsd)}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Profit pending</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Profit pending</div>
               </div>
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-emerald-400">{stats.withdrawnCount ?? 0}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Already withdrawn</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Already withdrawn</div>
               </div>
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-emerald-400">{fmtMoney(stats.withdrawnUsd)}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Total Secured</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Total Secured</div>
               </div>
               <div className="bg-[#0A0F1A] border border-emerald-500/40 rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-emerald-300">📅 {fmtMoney(today.usd)}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Total WD Today ({today.count ?? 0}x)</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Total WD Today ({today.count ?? 0}x)</div>
               </div>
             </div>
 
@@ -702,7 +702,7 @@ const fetchData = useCallback(async () => {
                       className={`${inputCls} w-full`} disabled={!selectedMethod}
                     />
                     {selectedMethod?.type === "bank" && (
-                      <div className="text-[10px] text-white/40 mt-1 font-mono">Contoh: BCA · 1234567890 · an. Nama Pemilik — isi di kolom atas (nama bank) + kolom alamat (no. rekening)</div>
+                      <div className="text-[10px] text-white/50 mt-1 font-mono">Contoh: BCA · 1234567890 · an. Nama Pemilik — isi di kolom atas (nama bank) + kolom alamat (no. rekening)</div>
                     )}
                   </div>
                   <div>
@@ -720,8 +720,8 @@ const fetchData = useCallback(async () => {
                 <div className="text-xs font-bold tracking-widest font-mono text-amber-400">🕐 NOT YET WITHDRAWN — MUST WITHDRAW ({pending.length})</div>
                 <div className="text-[11px] font-mono text-amber-400/70">{fmtMoney(stats.pendingUsd)}</div>
               </div>
-              {loading ? <div className="px-5 py-6 text-white/40 text-xs font-mono">Memuat...</div>
-                : pending.length === 0 ? <div className="px-5 py-8 text-center text-white/30 text-xs font-mono">✅ No profit to withdraw. All clean!</div>
+              {loading ? <div className="px-5 py-6 text-white/50 text-xs font-mono">Memuat...</div>
+                : pending.length === 0 ? <div className="px-5 py-8 text-center text-white/50 text-xs font-mono">✅ No profit to withdraw. All clean!</div>
                 : <div>{pending.map(renderPendingRow)}</div>}
             </div>
 
@@ -732,7 +732,7 @@ const fetchData = useCallback(async () => {
                 <div className="text-[11px] font-mono text-emerald-400/70">{fmtMoney(stats.withdrawnUsd)}</div>
               </div>
               {withdrawn.length === 0
-                ? <div className="px-5 py-8 text-center text-white/30 text-xs font-mono">No withdrawn entries yet.</div>
+                ? <div className="px-5 py-8 text-center text-white/50 text-xs font-mono">No withdrawn entries yet.</div>
                 : <div>{withdrawn.map(renderWithdrawnRow)}</div>}
             </div>
           </>
@@ -745,21 +745,21 @@ const fetchData = useCallback(async () => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-emerald-400">+{fmtMoney(cashStats.depositUsd)}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Total Deposit ({cashStats.depositCount}x)</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Total Deposit ({cashStats.depositCount}x)</div>
               </div>
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-red-400">-{fmtMoney(cashStats.withdrawUsd)}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Total Withdraw ({cashStats.withdrawCount}x)</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Total Withdraw ({cashStats.withdrawCount}x)</div>
               </div>
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className={`text-lg font-mono font-bold ${cashStats.netUsd >= 0 ? "text-emerald-400" : "text-red-400"}`}>
                   {cashStats.netUsd >= 0 ? "+" : ""}{fmtMoney(cashStats.netUsd)}
                 </div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Net Cash Flow</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Net Cash Flow</div>
               </div>
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-white/80">{ledger.length}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Total Transactions</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Total Transactions</div>
               </div>
             </div>
 
@@ -816,7 +816,7 @@ const fetchData = useCallback(async () => {
             <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden">
               <div className="px-5 py-3 border-b border-[#1a2332]">
                 <div className="text-xs font-bold tracking-widest font-mono text-white/80">🏦 Cash Flow History (Deposit & Withdraw)</div>
-                <div className="text-[11px] text-white/40 font-mono mt-1">All capital deposits in & withdrawals out — the basis for separating Capital vs Profit.</div>
+                <div className="text-[11px] text-white/50 font-mono mt-1">All capital deposits in & withdrawals out — the basis for separating Capital vs Profit.</div>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
@@ -835,7 +835,7 @@ const fetchData = useCallback(async () => {
                   </thead>
                   <tbody className="text-xs font-mono">
                     {ledger.length === 0 ? (
-                      <tr><td colSpan={9} className="py-8 text-center text-white/30">No cash transactions yet. Record the first deposit or mark a withdrawal.</td></tr>
+                      <tr><td colSpan={9} className="py-8 text-center text-white/50">No cash transactions yet. Record the first deposit or mark a withdrawal.</td></tr>
                     ) : ledger.map((e, i) => (
                       <tr key={i} className="border-b border-[#121a28]">
                         <td className="py-2 px-3 text-white/60 whitespace-nowrap">{e.tanggal} {e.waktu}</td>
@@ -843,7 +843,7 @@ const fetchData = useCallback(async () => {
                           <span className={`px-1.5 py-0.5 rounded text-[10px] ${e.kind === "deposit" ? "bg-emerald-900/40 text-emerald-400" : "bg-red-900/40 text-red-400"}`}>
                             {e.kind === "deposit" ? "DEPOSIT" : "WITHDRAW"}
                           </span>
-                          <span className="ml-1 text-[9px] text-white/40">{e.category || ""}</span>
+                          <span className="ml-1 text-[10px] text-white/50">{e.category || ""}</span>
                         </td>
                         <td className="py-2 px-3 text-white/80">{e.label}</td>
                         <td className="py-2 px-3 text-white/50">{e.broker ? `${e.broker}${e.accountNo ? ` (${e.accountNo})` : ""}` : "—"}</td>
@@ -852,8 +852,8 @@ const fetchData = useCallback(async () => {
                         </td>
                         <td className="py-2 px-3 text-white/50">{e.currency}</td>
                         <td className="py-2 px-3 text-sky-400">{e.via || "—"}</td>
-                        <td className="py-2 px-3 text-white/40 break-all max-w-[180px]">{e.alamat || "—"}</td>
-                        <td className="py-2 px-3 text-white/40">{e.note || "—"}</td>
+                        <td className="py-2 px-3 text-white/50 break-all max-w-[180px]">{e.alamat || "—"}</td>
+                        <td className="py-2 px-3 text-white/50">{e.note || "—"}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -869,36 +869,36 @@ const fetchData = useCallback(async () => {
             <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden mb-5">
               <div className="px-5 py-3 border-b border-[#1a2332]">
                 <div className="text-xs font-bold tracking-widest font-mono text-purple-400">🧮 NAV / Unitization Engine</div>
-                <div className="text-[11px] text-white/40 font-mono mt-1">
+                <div className="text-[11px] text-white/50 font-mono mt-1">
                   Nilai per unit ala reksadana — transparan untuk bagi hasil ke investor. 1 unit = $1 modal dasar.
                 </div>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 p-4">
                 <div className="bg-[#080E1C] border border-[#1a2332] rounded-lg p-3">
                   <div className="text-lg font-mono font-bold text-white/85">{nav.totalUnit ? fmtMoney(nav.totalUnit) : "—"}</div>
-                  <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Units Outstanding</div>
+                  <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Units Outstanding</div>
                 </div>
                 <div className="bg-[#080E1C] border border-[#1a2332] rounded-lg p-3">
                   <div className="text-lg font-mono font-bold text-emerald-400">{fmtMoney(nav.totalEquityUsd)}</div>
-                  <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Total Equity (58 accounts)</div>
+                  <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Total Equity (58 accounts)</div>
                 </div>
                 <div className="bg-[#080E1C] border border-[#1a2332] rounded-lg p-3">
                   <div className="text-lg font-mono font-bold text-red-400">{fmtMoney(nav.withdrawUsd)}</div>
-                  <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Already Withdrawn</div>
+                  <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Already Withdrawn</div>
                 </div>
                 <div className="bg-[#080E1C] border border-purple-500/40 rounded-lg p-3">
                   <div className="text-lg font-mono font-bold text-purple-300">{fmtMoney(nav.navPortfolio)}</div>
-                  <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">NAV Portofolio</div>
+                  <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">NAV Portofolio</div>
                 </div>
                 <div className="bg-[#080E1C] border border-purple-500/40 rounded-lg p-3">
                   <div className="text-lg font-mono font-bold text-purple-300">{nav.navPerUnit != null ? `$${nav.navPerUnit.toLocaleString("en-US", { minimumFractionDigits: 4 })}` : "—"}</div>
-                  <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">NAV per Unit</div>
+                  <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">NAV per Unit</div>
                 </div>
                 <div className="bg-[#080E1C] border border-[#1a2332] rounded-lg p-3">
                   <div className={`text-lg font-mono font-bold ${(nav.returnPct ?? 0) >= 0 ? "text-emerald-400" : "text-red-400"}`}>
                     {nav.returnPct != null ? `${nav.returnPct >= 0 ? "+" : ""}${nav.returnPct}%` : "—"}
                   </div>
-                  <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Return / Unit</div>
+                  <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Return / Unit</div>
                 </div>
               </div>
             </div>
@@ -924,7 +924,7 @@ const fetchData = useCallback(async () => {
                         <td className="py-2 px-3 text-right text-purple-300 font-bold">{v.navValue != null ? fmtMoney(v.navValue) : "—"}</td>
                       </tr>
                     )) : (
-                      <tr><td colSpan={4} className="py-6 text-center text-white/30">No deposits yet — record in the 🏦 Cash tab with the investor name.</td></tr>
+                      <tr><td colSpan={4} className="py-6 text-center text-white/50">No deposits yet — record in the 🏦 Cash tab with the investor name.</td></tr>
                     )}
                   </tbody>
                 </table>
@@ -933,11 +933,11 @@ const fetchData = useCallback(async () => {
 
             <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-5">
               <div className="text-xs font-bold text-white/60 font-mono mb-3">📐 How to read (example):</div>
-              <div className="text-[11px] text-white/40 font-mono leading-relaxed space-y-1">
+              <div className="text-[11px] text-white/50 font-mono leading-relaxed space-y-1">
                 <div>• Total deposits <span className="text-white/70">{fmtMoney(nav.totalUnit)}</span> → investor punya <span className="text-white/70">{nav.totalUnit ? fmtMoney(nav.totalUnit) : "—"}</span> unit.</div>
                 <div>• Equity sekarang <span className="text-white/70">{fmtMoney(nav.totalEquityUsd)}</span> + already withdrawn <span className="text-white/70">{fmtMoney(nav.withdrawUsd)}</span> = portfolio value <span className="text-white/70">{fmtMoney(nav.navPortfolio)}</span>.</div>
                 <div>• Value per unit <span className="text-white/70">{nav.navPerUnit != null ? `$${nav.navPerUnit.toLocaleString("en-US")}` : "—"}</span> → return <span className={`${(nav.returnPct ?? 0) >= 0 ? "text-emerald-400" : "text-red-400"}`}>{nav.returnPct != null ? `${nav.returnPct >= 0 ? "+" : ""}${nav.returnPct}%` : "—"}</span>.</div>
-                <div className="pt-2 text-white/30">⚠️ Catat deposit (tab 🏦 Cash) supaya unit beredar akurat. NAV per unit otomatis terhitung dari semua arus kas.</div>
+                <div className="pt-2 text-white/50">⚠️ Catat deposit (tab 🏦 Cash) supaya unit beredar akurat. NAV per unit otomatis terhitung dari semua arus kas.</div>
               </div>
             </div>
           </>
@@ -950,7 +950,7 @@ const fetchData = useCallback(async () => {
               <div className="px-5 py-3 border-b border-[#1a2332] flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="text-xs font-bold tracking-widest font-mono text-orange-400">🪓 Profit Harvesting Calculator</div>
-                  <div className="text-[11px] text-white/40 font-mono mt-1">
+                  <div className="text-[11px] text-white/50 font-mono mt-1">
                     Berapa aman ditarik minggu ini tanpa merusak margin level akun. Rekomendasi konservatif 50% dari ruang tarik.
                   </div>
                 </div>
@@ -967,19 +967,19 @@ const fetchData = useCallback(async () => {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4">
                 <div className="bg-[#080E1C] border border-[#1a2332] rounded-lg p-3">
                   <div className="text-lg font-mono font-bold text-white/85">{fmtMoney(harvest.totalEquity)}</div>
-                  <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Total Equity</div>
+                  <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Total Equity</div>
                 </div>
                 <div className="bg-[#080E1C] border border-[#1a2332] rounded-lg p-3">
                   <div className="text-lg font-mono font-bold text-white/85">{fmtMoney(harvest.totalMargin)}</div>
-                  <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Margin Used</div>
+                  <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Margin Used</div>
                 </div>
                 <div className="bg-[#080E1C] border border-orange-500/40 rounded-lg p-3">
                   <div className="text-lg font-mono font-bold text-orange-300">{fmtMoney(harvest.harvestableUsd)}</div>
-                  <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Withdraw Room (max)</div>
+                  <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Withdraw Room (max)</div>
                 </div>
                 <div className="bg-[#080E1C] border border-emerald-500/40 rounded-lg p-3">
                   <div className="text-lg font-mono font-bold text-emerald-300">💰 {fmtMoney(harvest.recommendedUsd)}</div>
-                  <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Recommended Withdrawal (50%)</div>
+                  <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Recommended Withdrawal (50%)</div>
                 </div>
               </div>
             </div>
@@ -1002,11 +1002,11 @@ const fetchData = useCallback(async () => {
                   </thead>
                   <tbody className="text-xs font-mono">
                     {harvest.topRooms.length === 0 ? (
-                      <tr><td colSpan={6} className="py-6 text-center text-white/30">No online account with withdraw room (or all margin levels are tight).</td></tr>
+                      <tr><td colSpan={6} className="py-6 text-center text-white/50">No online account with withdraw room (or all margin levels are tight).</td></tr>
                     ) : harvest.topRooms.map((d, i) => (
                       <tr key={i} className="border-b border-[#121a28]">
                         <td className="py-2 px-3 text-white/60">#{d.slot ?? "?"}</td>
-                        <td className="py-2 px-3 text-white/80">{d.label || "—"}{d.broker ? <span className="text-white/30"> · {d.broker}</span> : ""}</td>
+                        <td className="py-2 px-3 text-white/80">{d.label || "—"}{d.broker ? <span className="text-white/50"> · {d.broker}</span> : ""}</td>
                         <td className="py-2 px-3 text-right text-white/70">{fmtMoney(d.equity)}</td>
                         <td className="py-2 px-3 text-right text-sky-400">{d.marginLevel}%</td>
                         <td className="py-2 px-3 text-right text-white/50">{fmtMoney(d.marginUsed)}</td>
@@ -1032,7 +1032,7 @@ const fetchData = useCallback(async () => {
                 <button onClick={fetchFinance} className="px-3 py-2 rounded text-xs border border-sky-500/50 text-sky-300 hover:bg-sky-600/20 transition">🔍 Muat</button>
                 <button onClick={() => window.open(`/api/finance?month=${financeMonth}&format=csv`, "_blank")} className="px-3 py-2 rounded text-xs font-bold border border-emerald-500/60 text-emerald-300 hover:bg-emerald-600/20 transition">⬇️ Export CSV</button>
                 <button onClick={() => window.open(`/api/finance/pdf?month=${financeMonth}`, "_blank")} className="px-3 py-2 rounded text-xs font-bold border border-red-500/60 text-red-300 hover:bg-red-600/20 transition">⬇️ Export PDF</button>
-                {financeLoading && <span className="text-[11px] text-white/40">Memuat...</span>}
+                {financeLoading && <span className="text-[11px] text-white/50">Memuat...</span>}
               </div>
             </div>
 
@@ -1055,7 +1055,7 @@ const fetchData = useCallback(async () => {
                   <div className="p-4 space-y-2 text-xs font-mono">
                     <div className="flex justify-between"><span className="text-white/50">Margin Used</span><span className="text-amber-300">{fmtMoney(balanceSheet.liabilitas.marginTerpakai)}</span></div>
                     <div className="flex justify-between"><span className="text-white/50">Average Margin Level</span><span className="text-sky-400">{balanceSheet.liabilitas.avgMarginLevel != null ? `${balanceSheet.liabilitas.avgMarginLevel}%` : "—"}</span></div>
-                    <div className="text-[9px] text-white/30 pt-2">Margin = jaminan yang terpakai untuk posisi terbuka. Semakin tinggi margin level, semakin aman.</div>
+                    <div className="text-[10px] text-white/50 pt-2">Margin = jaminan yang terpakai untuk posisi terbuka. Semakin tinggi margin level, semakin aman.</div>
                   </div>
                 </div>
                 {/* EKUITAS */}
@@ -1064,7 +1064,7 @@ const fetchData = useCallback(async () => {
                   <div className="p-4 space-y-2 text-xs font-mono">
                     <div className="flex justify-between"><span className="text-white/50">NAV Portofolio</span><span className="text-purple-300 font-bold">{fmtMoney(balanceSheet.ekuitas.navPortofolio)}</span></div>
                     <div className="flex justify-between"><span className="text-white/50">Total Units Outstanding</span><span className="text-white/70">{fmtMoney(balanceSheet.ekuitas.totalUnit)}</span></div>
-                    <div className="text-[9px] text-white/30 pt-2">NAV = Total Equity + kas yang sudah diamankan (withdraw). Dasar perhitungan bagi hasil investor.</div>
+                    <div className="text-[10px] text-white/50 pt-2">NAV = Total Equity + kas yang sudah diamankan (withdraw). Dasar perhitungan bagi hasil investor.</div>
                   </div>
                 </div>
               </div>
@@ -1077,7 +1077,7 @@ const fetchData = useCallback(async () => {
                 <div className="text-right">
                   <div className={`text-sm font-mono font-bold ${pnl.totalPnL >= 0 ? "text-emerald-400" : "text-red-400"}`}>
                     {pnl.totalPnL >= 0 ? "+" : ""}{fmtMoney(pnl.totalPnL)}
-                    {pnl.avgWinRate != null && <span className="text-[10px] text-white/40 ml-2">WR {pnl.avgWinRate}%</span>}
+                    {pnl.avgWinRate != null && <span className="text-[10px] text-white/50 ml-2">WR {pnl.avgWinRate}%</span>}
                   </div>
                   {pnl.totalRealizedPnL != null && (
                     <div className="text-[10px] font-mono text-white/50">
@@ -1101,7 +1101,7 @@ const fetchData = useCallback(async () => {
                   </thead>
                   <tbody className="text-xs font-mono">
                     {pnl.days.length === 0 ? (
-                      <tr><td colSpan={6} className="py-6 text-center text-white/30">Belum ada snapshot harian untuk bulan ini — data EA mulai terkumpul setelah deploy.</td></tr>
+                      <tr><td colSpan={6} className="py-6 text-center text-white/50">Belum ada snapshot harian untuk bulan ini — data EA mulai terkumpul setelah deploy.</td></tr>
                     ) : pnl.days.map((d, i) => (
                       <tr key={i} className="border-b border-[#121a28]">
                         <td className="py-2 px-3 text-white/60">{d.date}</td>
@@ -1167,14 +1167,14 @@ const fetchData = useCallback(async () => {
                   <div className="px-4 py-2.5 border-b border-[#1a2332] flex items-center justify-between">
                     <div>
                       <span className="text-xs font-bold tracking-widest font-mono text-emerald-400">📁 {f.name}</span>
-                      {f.description && <span className="text-[10px] text-white/30 ml-2 font-mono">{f.description}</span>}
+                      {f.description && <span className="text-[10px] text-white/50 ml-2 font-mono">{f.description}</span>}
                     </div>
                     {isAdmin && (
                       <button onClick={() => { if (window.confirm(`Hapus folder "${f.name}"? Accounts inside will be detached.`)) pfAction({ action: "delete", id: f.id }); }} className="text-red-400/60 hover:text-red-300 text-xs px-1" title="Hapus folder">✕</button>
                     )}
                   </div>
                   <div className="p-4">
-                    <div className="text-[10px] text-white/40 font-mono mb-2">{f.accountCount} accounts · NAV {fmtMoney(f.navPortfolio)}</div>
+                    <div className="text-[10px] text-white/50 font-mono mb-2">{f.accountCount} accounts · NAV {fmtMoney(f.navPortfolio)}</div>
                     <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                       <div className="flex justify-between"><span className="text-white/50">Equity</span><span className="text-white/85">{fmtMoney(f.equity)}</span></div>
                       <div className="flex justify-between"><span className="text-white/50">Today's P/L</span><span className={f.todayPnl >= 0 ? "text-emerald-400" : "text-red-400"}>{f.todayPnl >= 0 ? "+" : ""}{fmtMoney(f.todayPnl)}</span></div>
@@ -1190,12 +1190,12 @@ const fetchData = useCallback(async () => {
                   <span className="text-xs font-bold tracking-widest font-mono text-white/50">📥 NOT ASSIGNED ({pfSummary.unassigned.accountCount ?? 0} accounts)</span>
                 </div>
                 <div className="p-4">
-                  <div className="text-[10px] text-white/40 font-mono mb-2">Account tanpa folder — NAV {fmtMoney(pfSummary.unassigned.navPortfolio)}</div>
+                  <div className="text-[10px] text-white/50 font-mono mb-2">Account tanpa folder — NAV {fmtMoney(pfSummary.unassigned.navPortfolio)}</div>
                   <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                     <div className="flex justify-between"><span className="text-white/50">Equity</span><span className="text-white/85">{fmtMoney(pfSummary.unassigned.equity)}</span></div>
                     <div className="flex justify-between"><span className="text-white/50">Today's P/L</span><span className={pfSummary.unassigned.todayPnl >= 0 ? "text-emerald-400" : "text-red-400"}>{pfSummary.unassigned.todayPnl >= 0 ? "+" : ""}{fmtMoney(pfSummary.unassigned.todayPnl)}</span></div>
                   </div>
-                  <div className="text-[10px] text-white/30 mt-3 font-mono">Assign accounts in the form above so they land in the correct sub-ledger.</div>
+                  <div className="text-[10px] text-white/50 mt-3 font-mono">Assign accounts in the form above so they land in the correct sub-ledger.</div>
                 </div>
               </div>
             </div>
@@ -1229,15 +1229,15 @@ const fetchData = useCallback(async () => {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
                   <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4">
                     <div className="text-lg font-mono font-bold text-sky-400">{fmtMoney(feeAccrual.totalMgmtDailyUsd)}</div>
-                    <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Management Fee / Hari ({feeAccrual.config.managementFeePct}%/tahun)</div>
+                    <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Management Fee / Hari ({feeAccrual.config.managementFeePct}%/tahun)</div>
                   </div>
                   <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4">
                     <div className="text-lg font-mono font-bold text-purple-400">{fmtMoney(feeAccrual.totalPerfUsd)}</div>
-                    <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Performance Fee (di atas HWM, {feeAccrual.config.performanceFeePct}%)</div>
+                    <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Performance Fee (di atas HWM, {feeAccrual.config.performanceFeePct}%)</div>
                   </div>
                   <div className="bg-[#0A0F1A] border border-amber-500/40 rounded-xl p-4">
                     <div className="text-lg font-mono font-bold text-amber-300">💸 {fmtMoney(feeAccrual.totalDailyUsd)}</div>
-                    <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Today's Unbilled Fee</div>
+                    <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Today's Unbilled Fee</div>
                   </div>
                 </div>
 
@@ -1285,14 +1285,14 @@ const fetchData = useCallback(async () => {
                       </thead>
                       <tbody className="text-xs font-mono">
                         {feeAccrual.rows.length === 0 ? (
-                          <tr><td colSpan={6} className="py-6 text-center text-white/30">No recorded accounts.</td></tr>
+                          <tr><td colSpan={6} className="py-6 text-center text-white/50">No recorded accounts.</td></tr>
                         ) : feeAccrual.rows.slice(0, 15).map((r, i) => (
                           <tr key={i} className="border-b border-[#121a28]">
-                            <td className="py-2 px-3 text-white/80">{r.label}{r.slot != null ? <span className="text-white/30"> · #{r.slot}</span> : ""}</td>
+                            <td className="py-2 px-3 text-white/80">{r.label}{r.slot != null ? <span className="text-white/50"> · #{r.slot}</span> : ""}</td>
                             <td className="py-2 px-3 text-right text-white/70">{fmtMoney(r.equity)}</td>
                             <td className="py-2 px-3 text-right text-white/50">{r.hwm > 0 ? fmtMoney(r.hwm) : "—"}</td>
                             <td className="py-2 px-3 text-right text-sky-400">{fmtMoney(r.mgmtDailyUsd)}</td>
-                            <td className="py-2 px-3 text-right text-purple-400">{r.hwmMissing ? <span className="text-white/30" title="HWM belum tercatat — data EA belum masuk">—</span> : fmtMoney(r.perfUsd)}</td>
+                            <td className="py-2 px-3 text-right text-purple-400">{r.hwmMissing ? <span className="text-white/50" title="HWM belum tercatat — data EA belum masuk">—</span> : fmtMoney(r.perfUsd)}</td>
                             <td className="py-2 px-3 text-right text-amber-300 font-bold">{fmtMoney(r.totalDailyUsd)}</td>
                           </tr>
                         ))}
@@ -1311,7 +1311,7 @@ const fetchData = useCallback(async () => {
             <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-bold tracking-widest font-mono text-cyan-400">🔍 EOD Automated Reconciliation</div>
-                <div className="text-[11px] text-white/40 font-mono mt-1">
+                <div className="text-[11px] text-white/50 font-mono mt-1">
                   Balance hari ini = balance kemarin + P&L + deposit − withdraw. Selisih &gt; $1 → DISCREPANCY (perlu audit). Otomatis jalan setiap hari; hari yang cocok terkunci (read-only).
                 </div>
               </div>
@@ -1339,7 +1339,7 @@ const fetchData = useCallback(async () => {
                   </thead>
                   <tbody className="text-xs font-mono">
                     {reconEntries.length === 0 ? (
-                      <tr><td colSpan={9} className="py-6 text-center text-white/30">No reconciliation yet. Click "▶️ Jalankan" atau tunggu EOD otomatis.</td></tr>
+                      <tr><td colSpan={9} className="py-6 text-center text-white/50">No reconciliation yet. Click "▶️ Jalankan" atau tunggu EOD otomatis.</td></tr>
                     ) : reconEntries.map((e, i) => (
                       <tr key={i} className="border-b border-[#121a28]">
                         <td className="py-2 px-3 text-white/60">{e.date}</td>
@@ -1369,7 +1369,7 @@ const fetchData = useCallback(async () => {
           <>
             <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4 mb-5">
               <div className="text-xs font-bold tracking-widest font-mono text-rose-400">📉 Broker Friction & True Net Profit</div>
-              <div className="text-[11px] text-white/40 font-mono mt-1">
+              <div className="text-[11px] text-white/50 font-mono mt-1">
                 Gross P&L − (Slippage + Swap + Spread) = True Net Profit. Angka <span className="text-amber-400">ESTIMASI</span> dari data EA & konfigurasi — otomatis presisi saat EA v6.11 kirim biaya riil (tplc/sc/cm/sw).
               </div>
             </div>
@@ -1380,31 +1380,31 @@ const fetchData = useCallback(async () => {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
                   <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                     <div className={`text-lg font-mono font-bold ${friction.totals.grossPnl >= 0 ? "text-emerald-400" : "text-red-400"}`}>{friction.totals.grossPnl >= 0 ? "+" : ""}{fmtMoney(friction.totals.grossPnl)}</div>
-                    <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Gross P&L</div>
+                    <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Gross P&L</div>
                   </div>
                   <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                     <div className="text-lg font-mono font-bold text-amber-400">-{fmtMoney(friction.totals.slippageCost)}</div>
-                    <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Slippage (est)</div>
+                    <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Slippage (est)</div>
                   </div>
                   <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                     <div className="text-lg font-mono font-bold text-amber-400">-{fmtMoney(friction.totals.swapCost)}</div>
-                    <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Swap (est)</div>
+                    <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Swap (est)</div>
                   </div>
                   <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                     <div className="text-lg font-mono font-bold text-amber-400">-{fmtMoney(friction.totals.spreadCost)}</div>
-                    <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Spread (est)</div>
+                    <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Spread (est)</div>
                   </div>
                   <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                     <div className="text-lg font-mono font-bold text-amber-400">-{fmtMoney(friction.totals.commissionCost)}</div>
-                    <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Commission (real/est)</div>
+                    <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Commission (real/est)</div>
                   </div>
                   <div className="bg-[#0A0F1A] border border-rose-500/40 rounded-lg p-3">
                     <div className="text-lg font-mono font-bold text-rose-300">-{fmtMoney(friction.totals.frictionTotal)}</div>
-                    <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Total Friction {friction.totals.frictionPct != null ? `(${friction.totals.frictionPct}% dari gross)` : ""}</div>
+                    <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Total Friction {friction.totals.frictionPct != null ? `(${friction.totals.frictionPct}% dari gross)` : ""}</div>
                   </div>
                   <div className="bg-[#0A0F1A] border border-emerald-500/40 rounded-lg p-3">
                     <div className={`text-lg font-mono font-bold ${friction.totals.trueNetProfit >= 0 ? "text-emerald-300" : "text-red-300"}`}>{friction.totals.trueNetProfit >= 0 ? "+" : ""}{fmtMoney(friction.totals.trueNetProfit)}</div>
-                    <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">TRUE NET PROFIT</div>
+                    <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">TRUE NET PROFIT</div>
                   </div>
                 </div>
 
@@ -1428,10 +1428,10 @@ const fetchData = useCallback(async () => {
                       </thead>
                       <tbody className="text-xs font-mono">
                         {friction.rows.length === 0 ? (
-                          <tr><td colSpan={9} className="py-6 text-center text-white/30">No recorded accounts.</td></tr>
+                          <tr><td colSpan={9} className="py-6 text-center text-white/50">No recorded accounts.</td></tr>
                         ) : friction.rows.slice(0, 20).map((r, i) => (
                           <tr key={i} className="border-b border-[#121a28]">
-                            <td className="py-2 px-3 text-white/80">{r.label}{r.symbol && <span className="text-white/30"> · {r.symbol}</span>}</td>
+                            <td className="py-2 px-3 text-white/80">{r.label}{r.symbol && <span className="text-white/50"> · {r.symbol}</span>}</td>
                             <td className="py-2 px-3 text-right text-white/60">{r.totalLot}</td>
                             <td className={`py-2 px-3 text-right ${r.grossPnl >= 0 ? "text-emerald-400" : "text-red-400"}`}>{r.grossPnl >= 0 ? "+" : ""}{fmtMoney(r.grossPnl)}</td>
                             <td className="py-2 px-3 text-right text-amber-400/80">-{fmtMoney(r.slippageCost)}</td>
@@ -1451,7 +1451,7 @@ const fetchData = useCallback(async () => {
                 <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden mt-5">
                   <div className="px-5 py-3 border-b border-[#1a2332] flex items-center justify-between">
                     <div className="text-xs font-bold tracking-widest font-mono text-white/80">📈 True Net Profit per Hari (14 hari terakhir)</div>
-                    <div className="text-[10px] font-mono text-white/30">bar gelap = setelah friction (True Net) · bar terang = Gross</div>
+                    <div className="text-[10px] font-mono text-white/50">bar gelap = setelah friction (True Net) · bar terang = Gross</div>
                   </div>
                   {friction.dailySeries?.length ? (
                     <div className="p-4 overflow-x-auto">
@@ -1464,14 +1464,14 @@ const fetchData = useCallback(async () => {
                                 <div className="w-1/2 rounded-t bg-white/15" style={{ height: `${Math.max(Math.abs(d.gross) / maxVal * 100, 2)}%` }} />
                                 <div className={`w-1/2 rounded-t ${d.net >= 0 ? "bg-emerald-500/70" : "bg-red-500/70"}`} style={{ height: `${Math.max(Math.abs(d.net) / maxVal * 100, 2)}%` }} />
                               </div>
-                              <div className="text-[8px] font-mono text-white/40 mt-1 whitespace-nowrap">{d.date.slice(5)}</div>
+                              <div className="text-[10px] font-mono text-white/50 mt-1 whitespace-nowrap">{d.date.slice(5)}</div>
                             </div>
                           ));
                         })()}
                       </div>
                     </div>
                   ) : (
-                    <div className="py-6 text-center text-white/30 text-xs font-mono">No daily snapshot yet — chart fills after the EA runs & snapshots accumulate.</div>
+                    <div className="py-6 text-center text-white/50 text-xs font-mono">No daily snapshot yet — chart fills after the EA runs & snapshots accumulate.</div>
                   )}
                 </div>
 
@@ -1481,7 +1481,7 @@ const fetchData = useCallback(async () => {
                     <div className="text-xs font-bold tracking-widest font-mono text-white/80">🗓️ Broker Expense per Bulan (historis)</div>
                     <div className="flex items-center gap-2 font-mono">
                       <input type="month" value={beMonth} onChange={(e) => setBeMonth(e.target.value)} className="bg-[#080E1C] border border-[#1E3A5F] text-white rounded px-2 py-1 text-[11px] outline-none" />
-                      <span className="text-[10px] text-white/30">{beMonthly.daysRecorded} days recorded</span>
+                      <span className="text-[10px] text-white/50">{beMonthly.daysRecorded} days recorded</span>
                     </div>
                   </div>
                   <div className="overflow-x-auto">
@@ -1513,7 +1513,7 @@ const fetchData = useCallback(async () => {
                             <td className={`py-2 px-3 text-right font-bold ${b.trueNetProfit >= 0 ? "text-emerald-400" : "text-red-400"}`}>{b.trueNetProfit >= 0 ? "+" : ""}{fmtMoney(b.trueNetProfit)}</td>
                           </tr>
                         )) : (
-                          <tr><td colSpan={9} className="py-6 text-center text-white/30">Belum ada data bulan ini — tercatat otomatis tiap EOD reconciliation setelah EA jalan.</td></tr>
+                          <tr><td colSpan={9} className="py-6 text-center text-white/50">Belum ada data bulan ini — tercatat otomatis tiap EOD reconciliation setelah EA jalan.</td></tr>
                         )}
                       </tbody>
                     </table>
@@ -1552,7 +1552,7 @@ const fetchData = useCallback(async () => {
                             <td className={`py-2 px-3 text-right font-bold ${b.trueNetProfit >= 0 ? "text-emerald-400" : "text-red-400"}`}>{b.trueNetProfit >= 0 ? "+" : ""}{fmtMoney(b.trueNetProfit)}</td>
                           </tr>
                         )) : (
-                          <tr><td colSpan={9} className="py-6 text-center text-white/30">No recorded accounts per broker.</td></tr>
+                          <tr><td colSpan={9} className="py-6 text-center text-white/50">No recorded accounts per broker.</td></tr>
                         )}
                       </tbody>
                     </table>
@@ -1568,7 +1568,7 @@ const fetchData = useCallback(async () => {
           <>
             <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4 mb-5">
               <div className="text-xs font-bold tracking-widest font-mono text-yellow-400">🔄 Swap Bleeding Tracker</div>
-              <div className="text-[11px] text-white/40 font-mono mt-1">
+              <div className="text-[11px] text-white/50 font-mono mt-1">
                 Cost "bunga inap" (swap/rollover) posisi yang dibiarkan overnight — terus menggerus ekuitas. Direkam otomatis setiap EOD reconciliation. Riil dari EA v6.11 (a.sw) / estimasi kalau belum.
               </div>
             </div>
@@ -1577,19 +1577,19 @@ const fetchData = useCallback(async () => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-yellow-300">-{fmtMoney(swapHist.totalSwapUsd)}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Total Swap ({swapHist.daysCount} days)</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Total Swap ({swapHist.daysCount} days)</div>
               </div>
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-white/85">-{fmtMoney(swapHist.avgPerDayUsd)}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Average / Day</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Average / Day</div>
               </div>
               <div className="bg-[#0A0F1A] border border-yellow-500/40 rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-yellow-300">-{fmtMoney(swapHist.projected30dUsd)}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Proyeksi 30 Hari (kalau berlanjut)</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Proyeksi 30 Hari (kalau berlanjut)</div>
               </div>
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-white/85">{swapHist.entries.length}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Days Recorded</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Days Recorded</div>
               </div>
             </div>
 
@@ -1607,7 +1607,7 @@ const fetchData = useCallback(async () => {
                   </thead>
                   <tbody className="text-xs font-mono">
                     {swapHist.entries.length === 0 ? (
-                      <tr><td colSpan={3} className="py-6 text-center text-white/30">Belum ada data swap — tercatat otomatis saat EOD reconciliation (besok pagi) atau setelah EA v6.11 kirim data riil.</td></tr>
+                      <tr><td colSpan={3} className="py-6 text-center text-white/50">Belum ada data swap — tercatat otomatis saat EOD reconciliation (besok pagi) atau setelah EA v6.11 kirim data riil.</td></tr>
                     ) : swapHist.entries.slice().reverse().map((e, i) => (
                       <tr key={i} className="border-b border-[#121a28]">
                         <td className="py-2 px-3 text-white/60">{e.date}</td>
@@ -1629,7 +1629,7 @@ const fetchData = useCallback(async () => {
           <>
             <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4 mb-5">
               <div className="text-xs font-bold tracking-widest font-mono text-indigo-400">📈 Weekly HWM Tracker</div>
-              <div className="text-[11px] text-white/40 font-mono mt-1">
+              <div className="text-[11px] text-white/50 font-mono mt-1">
                 Titik ekuitas tertinggi per minggu — acuan batas aman modal & basis perhitungan profit sharing. Dari snapshot harian (equity = balance + floating).
               </div>
             </div>
@@ -1638,21 +1638,21 @@ const fetchData = useCallback(async () => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
               <div className="bg-[#0A0F1A] border border-indigo-500/40 rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-indigo-300">{fmtMoney(hwmData.current.totalHwm)}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Aggregate HWM ({hwmData.current.accountsWithHwm} accounts with HWM)</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Aggregate HWM ({hwmData.current.accountsWithHwm} accounts with HWM)</div>
               </div>
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-white/85">{fmtMoney(hwmData.current.totalEquity)}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Equity Sekarang</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Equity Sekarang</div>
               </div>
               <div className={`bg-[#0A0F1A] border rounded-lg p-3 ${(hwmData.current.ddFromHwm ?? 0) <= 0 ? "border-emerald-500/40" : "border-red-500/40"}`}>
                 <div className={`text-lg font-mono font-bold ${(hwmData.current.ddFromHwm ?? 0) <= 0 ? "text-emerald-300" : "text-red-300"}`}>
                   {hwmData.current.ddFromHwm != null ? `${hwmData.current.ddFromHwm >= 0 ? "+" : ""}${hwmData.current.ddFromHwm}%` : "—"}
                 </div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Distance from HWM</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Distance from HWM</div>
               </div>
               <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg p-3">
                 <div className="text-lg font-mono font-bold text-white/85">{hwmData.weeks.length}</div>
-                <div className="text-[10px] text-white/40 uppercase tracking-wide mt-1">Weeks Recorded</div>
+                <div className="text-[10px] text-white/50 uppercase tracking-wide mt-1">Weeks Recorded</div>
               </div>
             </div>
 
@@ -1672,14 +1672,14 @@ const fetchData = useCallback(async () => {
                   </thead>
                   <tbody className="text-xs font-mono">
                     {hwmData.weeks.length === 0 ? (
-                      <tr><td colSpan={5} className="py-6 text-center text-white/30">Belum ada snapshot mingguan — terisi setelah EA jalan & snapshot harian terkumpul.</td></tr>
+                      <tr><td colSpan={5} className="py-6 text-center text-white/50">Belum ada snapshot mingguan — terisi setelah EA jalan & snapshot harian terkumpul.</td></tr>
                     ) : hwmData.weeks.map((w, i) => (
                       <tr key={i} className="border-b border-[#121a28]">
                         <td className="py-2 px-3 text-white/60 font-bold">{w.week}</td>
                         <td className="py-2 px-3 text-right text-indigo-300 font-bold">{fmtMoney(w.maxEquity)}</td>
                         <td className="py-2 px-3 text-right text-white/70">{fmtMoney(w.lastEquity)}</td>
                         <td className={`py-2 px-3 text-right font-bold ${w.changePct <= 0 ? "text-emerald-400" : "text-red-400"}`}>{w.changePct <= 0 ? "" : "+"}{w.changePct}%</td>
-                        <td className="py-2 px-3 text-right text-white/40">{w.daysCount}</td>
+                        <td className="py-2 px-3 text-right text-white/50">{w.daysCount}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1695,15 +1695,15 @@ const fetchData = useCallback(async () => {
             <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl overflow-hidden mb-5">
               <div className="px-5 py-3 border-b border-[#1a2332]">
                 <div className="text-xs font-bold tracking-widest font-mono text-emerald-400">🧰 Withdrawal Methods</div>
-                <div className="text-[11px] text-white/40 font-mono mt-1">Click a method in the ledger to fill in the destination address. Add, edit or delete methods freely — each broker has different deposit/withdrawal methods.</div>
+                <div className="text-[11px] text-white/50 font-mono mt-1">Click a method in the ledger to fill in the destination address. Add, edit or delete methods freely — each broker has different deposit/withdrawal methods.</div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 p-4">
                 {methods.map((m) => (
                   <div key={m.id} className="bg-[#080E1C] border border-[#1a2332] rounded-lg p-3 flex items-start justify-between gap-2">
                     <div>
                       <div className="text-xs font-mono font-bold text-white/85">{m.name}</div>
-                      <div className="text-[10px] text-white/40 font-mono mt-0.5">{METHOD_TYPE_LABEL[m.type] || m.type}{m.default ? " · default" : " · custom"}</div>
-                      <div className="text-[9px] text-white/30 font-mono mt-0.5">{m.addressLabel}</div>
+                      <div className="text-[10px] text-white/50 font-mono mt-0.5">{METHOD_TYPE_LABEL[m.type] || m.type}{m.default ? " · default" : " · custom"}</div>
+                      <div className="text-[10px] text-white/50 font-mono mt-0.5">{m.addressLabel}</div>
                     </div>
                     {isAdmin && (
                       <div className="flex flex-col gap-1">
@@ -1806,7 +1806,7 @@ const fetchData = useCallback(async () => {
                   </thead>
                   <tbody className="text-xs font-mono">
                     {report.length === 0 ? (
-                      <tr><td colSpan={8} className="py-8 text-center text-white/30">No withdrawal data yet.</td></tr>
+                      <tr><td colSpan={8} className="py-8 text-center text-white/50">No withdrawal data yet.</td></tr>
                     ) : report.map((r, i) => (
                       <tr key={i} className="border-b border-[#121a28]">
                         <td className="py-2 px-3 text-white/60 whitespace-nowrap">{r.tanggal}</td>
@@ -1815,7 +1815,7 @@ const fetchData = useCallback(async () => {
                         <td className="py-2 px-3 text-right text-emerald-400 font-bold">{r.mataUang === "IDR" ? fmtIdr(r.jumlah) : fmtUsd(r.jumlah)}</td>
                         <td className="py-2 px-3 text-white/60">{r.mataUang}</td>
                         <td className="py-2 px-3 text-sky-400">{r.via}</td>
-                        <td className="py-2 px-3 text-white/40 break-all max-w-[220px]">{r.alamat}</td>
+                        <td className="py-2 px-3 text-white/50 break-all max-w-[220px]">{r.alamat}</td>
                         <td className="py-2 px-3">
                           <span className={`px-1.5 py-0.5 rounded text-[10px] ${r.status === "withdrawn" ? "bg-emerald-900/40 text-emerald-400" : "bg-amber-900/40 text-amber-400"}`}>
                             {r.status === "withdrawn" ? "SUDAH" : "PENDING"}

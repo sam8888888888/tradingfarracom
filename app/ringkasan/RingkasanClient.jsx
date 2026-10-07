@@ -37,7 +37,7 @@ function fmtPct(v, digits = 2) {
   return `${Number(v) >= 0 ? "+" : ""}${Number(v).toFixed(digits)}%`;
 }
 function moneyColor(v) {
-  if (v === null || v === undefined) return "text-white/40";
+  if (v === null || v === undefined) return "text-white/50";
   return v >= 0 ? "text-emerald-400" : "text-red-500";
 }
 function growthColor(g) {
@@ -57,7 +57,7 @@ function MetricCard({ label, value, valueColor = "text-white", sub, icon: Icon, 
         )}
       </div>
       <div className={`text-xl md:text-2xl font-bold font-mono tabular-nums ${valueColor}`}>{value}</div>
-      {sub && <div className="text-[10px] text-white/40 mt-1.5 font-mono">{sub}</div>}
+      {sub && <div className="text-[10px] text-white/50 mt-1.5 font-mono">{sub}</div>}
     </div>
   );
 }
@@ -67,7 +67,7 @@ function SectionTitle({ num, title, accent = "bg-sky-500/80", extra }) {
     <div className="flex items-center justify-between flex-wrap gap-2 mb-3 mt-8 first:mt-0">
       <h3 className="text-white text-xs uppercase tracking-widest font-mono flex items-center gap-2">
         <span className={`w-1 h-4 ${accent} rounded-full`}></span>
-        <span className="text-white/40">{num}.</span> {title}
+        <span className="text-white/50">{num}.</span> {title}
       </h3>
       {extra}
     </div>
@@ -82,7 +82,7 @@ function StatusChip({ icon: Icon, label, value, cls = "text-white", iconCls = "t
         <Icon size={14} strokeWidth={2.2} />
       </span>
       <div className="leading-tight">
-        <div className="text-[9px] uppercase tracking-wider text-white/45 font-mono">{label}</div>
+        <div className="text-[10px] uppercase tracking-wider text-white/45 font-mono">{label}</div>
         <div className={`text-base font-bold font-mono tabular-nums ${cls}`}>{value}</div>
       </div>
     </div>
@@ -136,7 +136,7 @@ function EquityCurveChart({ data }) {
   if (!data || data.length === 0) {
     return (
       <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-8 text-center">
-        <div className="text-white/40 text-sm font-mono">Belum ada snapshot harian — kurva muncul setelah jam 23:55 pertama.</div>
+        <div className="text-white/50 text-sm font-mono">Belum ada snapshot harian — kurva muncul setelah jam 23:55 pertama.</div>
       </div>
     );
   }
@@ -186,7 +186,7 @@ function LiveTrendChart({ accounts, isMasked }) {
   if (isMasked) {
     return (
       <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-8 text-center">
-        <div className="text-white/40 text-sm font-mono">🔒 Live chart is hidden for Guest role.</div>
+        <div className="text-white/50 text-sm font-mono">🔒 Live chart is hidden for Guest role.</div>
       </div>
     );
   }
@@ -197,7 +197,7 @@ function LiveTrendChart({ accounts, isMasked }) {
   return (
     <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4" style={{ height: 260 }}>
       {history.length < 2 ? (
-        <div className="h-full flex items-center justify-center text-white/40 text-xs font-mono text-center px-4">
+        <div className="h-full flex items-center justify-center text-white/50 text-xs font-mono text-center px-4">
           Collecting live data... chart will start moving in a few seconds.
         </div>
       ) : (
@@ -326,7 +326,7 @@ function GroupedSummary({ accounts, isMasked }) {
               <div className="flex items-center gap-2">
                 <span className="text-sm">{meta.icon}</span>
                 <span className={`text-sm font-bold tracking-widest font-mono ${meta.color}`}>{meta.label}</span>
-                <span className="text-white/40 text-[11px] font-mono">({list.length} accounts · {activeN} active)</span>
+                <span className="text-white/50 text-[11px] font-mono">({list.length} accounts · {activeN} active)</span>
                 {staleN > 0 && (
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-900/40 text-amber-400 font-mono" title="Accounts whose EA is not sending data — balance below excludes them">
                     ⚠ {staleN} STALE
@@ -366,7 +366,7 @@ function LeaderboardTable({ title, icon: Icon, iconClass = "text-amber-400", row
           </tbody>
         </table>
       ) : (
-        <div className="px-4 py-6 text-center text-white/30 text-xs font-mono">{empty || "Belum ada data."}</div>
+        <div className="px-4 py-6 text-center text-white/50 text-xs font-mono">{empty || "Belum ada data."}</div>
       )}
     </div>
   );
@@ -534,7 +534,7 @@ export default function RingkasanClient({ role, embedded = false }) {
             {connState === "connected" ? "LIVE" : "CONNECTING..."}
           </div>
         </div>
-        <p className="text-white/40 text-[11px] font-mono mb-4">
+        <p className="text-white/50 text-[11px] font-mono mb-4">
           Ringkasan eksekutif satu layar: status akun, KPI, equity curve historis, live chart, growth, detail, grup, leaderboard & risiko.
         </p>
 
@@ -562,7 +562,7 @@ export default function RingkasanClient({ role, embedded = false }) {
         <EquityCurveChart data={execData?.equityCurve} />
 
         {/* ── 3. LIVE CHART ── */}
-        <SectionTitle num={3} title="Live Chart — Total Balance & Today's P/L" accent="bg-cyan-500/80" extra={<span className="text-[10px] font-mono text-white/40">Update tiap 5 detik · rolling 5 menit</span>} />
+        <SectionTitle num={3} title="Live Chart — Total Balance & Today's P/L" accent="bg-cyan-500/80" extra={<span className="text-[10px] font-mono text-white/50">Update tiap 5 detik · rolling 5 menit</span>} />
         <LiveTrendChart accounts={accounts} isMasked={isMasked} />
 
         {/* ── 4. GROWTH ── */}
@@ -600,9 +600,9 @@ export default function RingkasanClient({ role, embedded = false }) {
         </div>
 
         {/* ── 8. METRIK INSTITUSIONAL (dari Analytics — 24 Agu 2026) ── */}
-        <SectionTitle num={8} title="Metrik Institusional (Risk-Adjusted)" accent="bg-violet-500/80" extra={<a href="/analytics" className="text-[10px] font-mono text-white/40 hover:text-white/70">📓 Journal & lainnya →</a>} />
+        <SectionTitle num={8} title="Metrik Institusional (Risk-Adjusted)" accent="bg-violet-500/80" extra={<a href="/analytics" className="text-[10px] font-mono text-white/50 hover:text-white/70">📓 Journal & lainnya →</a>} />
         {!institutional ? (
-          <p className="text-sm text-white/40">Memuat…</p>
+          <p className="text-sm text-white/50">Memuat…</p>
         ) : !institutional.enoughData ? (
           <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4 text-sm text-amber-300 font-mono">
             ⏳ Data belum cukup — {institutional.message || "butuh ≥5 hari return."} Snapshot harian terus terkumpul otomatis.
@@ -619,7 +619,7 @@ export default function RingkasanClient({ role, embedded = false }) {
             <MetricCard label="Best / Worst Day" value={`${institutional.bestDayPct}% / ${institutional.worstDayPct}%`} sub={`${institutional.daysObserved} hari observasi`} />
           </div>
         )}
-        <p className="text-white/30 text-[10px] font-mono mt-2">Metode: return harian dari balance snapshot; VaR/ES historis; annualisasi √252.</p>
+        <p className="text-white/50 text-[10px] font-mono mt-2">Metode: return harian dari balance snapshot; VaR/ES historis; annualisasi √252.</p>
 
         {/* ── 9. BENCHMARK & ALPHA (25 Agu 2026, #3 audit whale) ── */}
         <SectionTitle num={9} title="Benchmark & Alpha — EA vs Pasar" accent="bg-amber-500/80" />
