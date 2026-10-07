@@ -3,8 +3,10 @@
 sehingga menu terasa "kosong").
 
 Pakai:
-    python3 scripts/cek-tautan-sidebar.py https://trading.farraha.com [th_session=<cookie>]
+    python3 scripts/cek-tautan-sidebar.py http://127.0.0.1:3001 [th_session=<cookie>]
 Kode keluar 1 kalau ada tautan yang mati (404).
+CATATAN: lewat domain publik (Cloudflare) skrip ini kena 403 karena UA bukan
+browser — untuk pemeriksaan pakai origin 127.0.0.1, atau tambahkan UA browser.
 """
 import re
 import sys
