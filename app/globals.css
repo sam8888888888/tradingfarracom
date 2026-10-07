@@ -119,8 +119,10 @@ body {
 /* ═══ MAIN CONTENT OFFSET (untuk sidebar 240px) ── */
 .main-offset { margin-left: 240px; min-height: 100vh; display: flex; flex-direction: column; }
 /* Halaman lama yang sekarang memakai <Sidebar>: geser dengan PADDING (bukan
-   margin) supaya `mx-auto` di dalam isi tetap terpusat di sisa ruang. */
-.isi-sidebar { padding-left: 240px; }
+   margin) supaya `mx-auto` di dalam isi tetap terpusat di sisa ruang.
+   Selektor `div.` WAJIB: tanpa itu utilitas Tailwind (p-4/p-6) menang dan
+   isi halaman masuk ke bawah sidebar (kejadian /audit-trading, 7 Okt 2026). */
+div.isi-sidebar { padding-left: 240px; }
 
 /* ═══ HEADER 3 BARIS ── */
 .header-top { background: var(--bg-app); border-bottom: 1px solid var(--border); padding: 8px 16px; }
@@ -151,7 +153,7 @@ body {
   .sidebar-container { transform: translateX(-100%); transition: transform 0.25s ease; }
   .sidebar-container.open { transform: translateX(0); }
   .main-offset { margin-left: 0; }
-  .isi-sidebar { padding-left: 0; }
+  div.isi-sidebar { padding-left: 0; }
   .mobile-menu-btn { display: flex; }
 }
 
