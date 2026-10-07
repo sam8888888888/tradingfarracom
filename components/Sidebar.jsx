@@ -17,7 +17,7 @@ export default function Sidebar({ role = "guest" }) {
       label: "WORKSPACE",
       items: [
         { href: "/home", label: "Dashboard", icon: LayoutDashboard, exact: true, show: true },
-        { href: "/kontrol", label: "Control EA", icon: Zap, show: isStaff },
+        { href: "/control", label: "Control EA", icon: Zap, show: isStaff },
         { href: "/monitoring", label: "Monitoring", icon: Server, show: isStaff },
       ],
     },
