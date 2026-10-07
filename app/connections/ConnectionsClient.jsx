@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
+import Sidebar from "@/components/Sidebar";
 import GlobalFooter from "@/components/GlobalFooter";
 
 /**
@@ -80,8 +80,8 @@ export default function ConnectionsClient({ role, embedded = false }) {
   });
 
   return (
-    <div className="min-h-screen bg-[#05080F] flex flex-col">
-      {!embedded && <GlobalHeader role={role} />}
+    <div className="isi-sidebar min-h-screen bg-[#05080F] flex flex-col">
+      {!embedded && <Sidebar role={role} />}
       <div className={`flex-1 p-4 md:p-6 max-w-7xl mx-auto w-full ${embedded ? "p-0 md:p-0" : ""}`}>
 
         {!embedded && (

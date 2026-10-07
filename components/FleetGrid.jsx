@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
+import Sidebar from "@/components/Sidebar";
 import GlobalFooter from "@/components/GlobalFooter";
 
 // ============================================================
@@ -359,8 +359,8 @@ export default function FleetGrid({ zoneValue, role }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#05080F]">
-      <GlobalHeader role={role} />
+    <div className="isi-sidebar min-h-screen bg-[#05080F]">
+      <Sidebar role={role} />
       <div className="px-6 py-3 flex items-center justify-between">
         <h2 className="text-white font-semibold text-sm uppercase tracking-wide font-mono">
           Fleet Monitor — {zoneLabel}

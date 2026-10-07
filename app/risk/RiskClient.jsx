@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
+import Sidebar from "@/components/Sidebar";
 import GlobalFooter from "@/components/GlobalFooter";
 // FIX (24 Agu 2026, permintaan Boss — Exposure digabung ke Risk):
 // section Open Exposure (posisi terbuka per akun) dari data SSE.
@@ -623,8 +623,8 @@ export default function RiskClient({ role }) {
   .sort((a, b) => b.score - a.score);
 
   return (
-    <div className="min-h-screen bg-[#05080F]">
-      <GlobalHeader role={role} />
+    <div className="isi-sidebar min-h-screen bg-[#05080F]">
+      <Sidebar role={role} />
       <div className="px-6 py-3 flex items-center justify-between">
         <h2 className="text-white font-semibold text-sm uppercase tracking-wide font-mono">🛡 Risk Center</h2>
         <div className="flex items-center gap-2">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
+import Sidebar from "@/components/Sidebar";
 import GlobalFooter from "@/components/GlobalFooter";
 import RiskTab from "@/components/RiskTab";
 
@@ -844,8 +844,8 @@ export default function InvestorClient({ role }) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#05080F]">
-      <GlobalHeader role={role} />
+    <div className="isi-sidebar min-h-screen bg-[#05080F]">
+      <Sidebar role={role} />
       <div className="px-6 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>

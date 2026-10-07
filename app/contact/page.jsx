@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
+import Sidebar from "@/components/Sidebar";
 import GlobalFooter from "@/components/GlobalFooter";
 
 // FIX (3 Agu 2026, atas permintaan Boss): satu halaman Contact Us,
@@ -39,8 +39,8 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#05080F] flex flex-col">
-      <GlobalHeader role="admin" />
+    <div className="isi-sidebar min-h-screen bg-[#05080F] flex flex-col">
+      <Sidebar role="admin" />
       <div className="flex-1 p-6 max-w-2xl mx-auto w-full">
 
         <h1 className="text-white font-bold font-mono text-lg mb-1">📬 Contact Us</h1>

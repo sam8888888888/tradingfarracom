@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import GlobalHeader from '@/components/GlobalHeader';
+import Sidebar from '@/components/Sidebar';
 import GlobalFooter from '@/components/GlobalFooter';
 import {
   ComposedChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
@@ -328,8 +328,8 @@ export default function LaporanClient({ role, embedded = false }) {
   }
 
   return (
-    <div className={embedded ? "w-full" : "min-h-screen bg-[#05080F] flex flex-col"}>
-      {!embedded && <GlobalHeader role={role} />}
+    <div className={embedded ? "w-full" : "isi-sidebar min-h-screen bg-[#05080F] flex flex-col"}>
+      {!embedded && <Sidebar role={role} />}
 
       <div className="px-4 md:px-6 py-6 flex-1">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-1">

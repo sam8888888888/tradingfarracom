@@ -13,7 +13,7 @@
 "use client";
 
 import { useState } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
+import Sidebar from "@/components/Sidebar";
 import GlobalFooter from "@/components/GlobalFooter";
 import RingkasanClient from "@/app/ringkasan/RingkasanClient";
 import LaporanClient from "@/app/laporan/LaporanClient";
@@ -31,8 +31,8 @@ export default function ReportingClient({ role }) {
   ].filter((t) => t.show);
 
   return (
-    <div className="min-h-screen bg-[#05080F] flex flex-col">
-      <GlobalHeader role={role} />
+    <div className="isi-sidebar min-h-screen bg-[#05080F] flex flex-col">
+      <Sidebar role={role} />
       <main className="flex-1 w-full">
         {/* ── TAB BAR (pola Settings) ── */}
         <div className="border-b border-[#1a2332] bg-[#080C14]">

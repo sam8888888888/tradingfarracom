@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
+import Sidebar from "@/components/Sidebar";
 import GlobalFooter from "@/components/GlobalFooter";
 import AlertChannelsSection from "@/components/AlertChannelsSection";
 
@@ -116,8 +116,8 @@ export default function MonitoringClient({ role, embedded = false }) {
 
   if (!config) {
     return (
-      <div className="min-h-screen bg-[#05080F] text-white">
-        {!embedded && <GlobalHeader role={role} />}
+      <div className={`${embedded ? "" : "isi-sidebar "}min-h-screen bg-[#05080F] text-white`}>
+        {!embedded && <Sidebar role={role} />}
         <main className={`max-w-4xl px-4 py-8 ${embedded ? "" : "mx-auto"}`}>
           <p className="text-white/50 font-mono text-sm">Memuat pengaturan...</p>
         </main>
@@ -129,8 +129,8 @@ export default function MonitoringClient({ role, embedded = false }) {
   const staleAccounts = (status?.accounts || []).filter((a) => a.netStatus === "stale");
 
   return (
-    <div className="min-h-screen bg-[#05080F] text-white">
-      {!embedded && <GlobalHeader role={role} />}
+    <div className={`${embedded ? "" : "isi-sidebar "}min-h-screen bg-[#05080F] text-white`}>
+      {!embedded && <Sidebar role={role} />}
       <main className={`max-w-4xl px-4 ${embedded ? "py-2" : "py-8"}`}>
         {!embedded && (
         <>

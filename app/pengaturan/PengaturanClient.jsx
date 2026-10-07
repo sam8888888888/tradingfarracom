@@ -12,7 +12,7 @@ import SlaTab from './SlaTab';
 import AktivasiClient from './AktivasiClient';
 
 import { useEffect, useState, useCallback } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
+import Sidebar from "@/components/Sidebar";
 import GlobalFooter from "@/components/GlobalFooter";
 
 /**
@@ -1617,8 +1617,8 @@ export default function PengaturanClient() {
   const [activeTab, setActiveTab] = useState("infrastruktur");
 
   return (
-    <div className="min-h-screen bg-[#05080F] flex flex-col">
-      <GlobalHeader role="admin" />
+    <div className="isi-sidebar min-h-screen bg-[#05080F] flex flex-col">
+      <Sidebar role="admin" />
       <div className="p-4 md:p-6 max-w-6xl mx-auto w-full flex-1">
         <h1 className="text-white text-lg font-mono font-bold mb-1">Settings</h1>
         <p className="text-white/50 text-xs font-mono mb-6">

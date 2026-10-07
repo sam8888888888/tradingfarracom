@@ -11,7 +11,7 @@
  * Laporan Terjadwal (scheduled reports) PINDAH ke halaman Reports.
  */
 import { useEffect, useState, useCallback } from 'react';
-import GlobalHeader from '@/components/GlobalHeader';
+import Sidebar from '@/components/Sidebar';
 import GlobalFooter from '@/components/GlobalFooter';
 
 const CARD = 'bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4';
@@ -119,8 +119,8 @@ export default function AnalyticsClient({ role }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#05080F]">
-      <GlobalHeader role={role} />
+    <div className="isi-sidebar min-h-screen bg-[#05080F]">
+      <Sidebar role={role} />
       <div className="px-4 md:px-6 py-4 max-w-6xl mx-auto w-full">
         <h1 className="text-white text-lg font-bold font-mono mb-1">📊 Analytics &amp; Risk Intelligence</h1>
         <p className="text-xs text-white/40 mb-4">Metrik institusional dari snapshot harian + posisi live. Estimasi, bukan janji presisi broker.</p>

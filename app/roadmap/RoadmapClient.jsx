@@ -14,7 +14,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
+import Sidebar from "@/components/Sidebar";
 import GlobalFooter from "@/components/GlobalFooter";
 
 const fmtUSD = (n) =>
@@ -436,8 +436,8 @@ export default function RoadmapClient({ role }) {
   const labelCls = "block text-[10px] font-mono uppercase tracking-wider text-white/40 mb-1";
 
   return (
-    <div className="min-h-screen bg-[#05080F] flex flex-col">
-      <GlobalHeader role={role} />
+    <div className="isi-sidebar min-h-screen bg-[#05080F] flex flex-col">
+      <Sidebar role={role} />
       <main className="flex-1 p-4 md:p-6 max-w-7xl mx-auto w-full">
         {/* ── Judul ── */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">

@@ -17,6 +17,11 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # Perlu semua dependency (termasuk dev) untuk proses build
 RUN npm install
+# NEXT_PUBLIC_* di-INLINE webpack saat build (bukan dibaca runtime) —
+# domain instance harus masuk di sini, kalau tidak canonical/OG ter-bake
+# ke fallback lib/siteBaseUrl.js (tradingcenter.site).
+ARG NEXT_PUBLIC_BASE_URL
+ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
 RUN npm run build
 
 # ── STAGE 3: Image produksi — RINGAN, cuma file yang perlu ──

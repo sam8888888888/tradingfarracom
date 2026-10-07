@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
+import Sidebar from "@/components/Sidebar";
 import GlobalFooter from "@/components/GlobalFooter";
 // FIX (24 Agu 2026, permintaan Boss): tab Crypto Wallet Tracker.
 import CryptoWalletsTab from "./CryptoWalletsTab";
@@ -544,8 +544,8 @@ const fetchData = useCallback(async () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#05080F] flex flex-col">
-      <GlobalHeader role={role} />
+    <div className="isi-sidebar min-h-screen bg-[#05080F] flex flex-col">
+      <Sidebar role={role} />
       <div className="flex-1 p-4 md:p-6 max-w-6xl mx-auto w-full">
         <h1 className="text-white text-lg md:text-xl font-bold font-mono mb-1">💰 Withdrawal Ledger — Profit Vault</h1>
         <p className="text-white/50 text-xs font-mono mb-4">

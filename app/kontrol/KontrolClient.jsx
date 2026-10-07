@@ -7,7 +7,7 @@
  */
 
 import { useState, useEffect, useCallback } from "react";
-import GlobalHeader from "@/components/GlobalHeader";
+import Sidebar from "@/components/Sidebar";
 import GlobalFooter from "@/components/GlobalFooter";
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -146,8 +146,8 @@ export default function KontrolClient({ role }) {
 
   // ── Render ─────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen flex flex-col bg-[#05080F] text-slate-200">
-      <GlobalHeader role={role} />
+    <div className="isi-sidebar min-h-screen flex flex-col bg-[#05080F] text-slate-200">
+      <Sidebar role={role} />
       {!isAdmin && (
         <div className="px-6 py-2 bg-amber-500/10 border-b border-amber-500/20 text-amber-300 text-[11px] font-mono">
           🔒 MODE READ-ONLY — role {role} hanya bisa melihat. Eksekusi (Kill Switch, Pause/Resume, Close All, Mode, TP/HC) khusus admin.
