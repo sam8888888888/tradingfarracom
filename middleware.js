@@ -2,12 +2,13 @@ import { NextResponse } from 'next/server';
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth';
 
 // ============================================================
-// MIDDLEWARE COMMAND CENTER — route aktif per 2 Sep 2026 malam
+// MIDDLEWARE COMMAND CENTER — route aktif per 12 Okt 2026
 // (pembersihan halaman lama: /admin*, /cockpit, /exposure,
-//  /calendar, /kinerja, /summary, /reports, /ringkasan, /laporan,
-//  /kontrol, /pengaturan, /kontak DIHAPUS — versi terbaiknya sudah
-//  ada: Reporting tab, Vault tab, /performance, /control, /settings,
-//  /contact, widget Home. Lihat references/menu-roadmap-2026-09-02.md)
+//  /calendar, /kinerja, /summary, /ringkasan, /laporan, /kontrol,
+//  /pengaturan, /kontak DIHAPUS. CATATAN: /reports DIAKTIFKAN ULANG
+//  12 Okt 2026 sebagai halaman mandiri — dulu tab di /reporting,
+//  sekarang menu sendiri sejajar dengan Summary. Lihat
+//  references/menu-roadmap-2026-09-02.md)
 // ============================================================
 const PROTECTED_PATHS = [
   '/home',
@@ -24,6 +25,7 @@ const PROTECTED_PATHS = [
   '/investor',
   '/roadmap',
   '/reporting',
+  '/reports',
   '/wealth',
   '/presentasi',
 ];
@@ -48,7 +50,8 @@ function buildAbsoluteUrl(req, pathname) {
 // "siapa saja yang login boleh masuk" (tidak ada pembatasan role lebih lanjut).
 function getAllowedRoles(pathname) {
   if (pathname.startsWith('/monitoring')) return ['admin'];
-  if (pathname.startsWith('/reporting')) return null; // semua role login (Summary), Reports di-tab utk staff
+  if (pathname.startsWith('/reporting')) return null; // semua role login (Summary)
+  if (pathname.startsWith('/reports')) return ['admin', 'sekretaris']; // Reports: staff saja
   if (pathname.startsWith('/roadmap')) return ['admin', 'sekretaris', 'investor'];
   if (pathname.startsWith('/investor')) return ['admin', 'sekretaris', 'investor'];
   if (pathname.startsWith('/settings')) return ['admin'];
@@ -99,5 +102,6 @@ export const config = {
     '/presentasi/:path*',
     '/roadmap/:path*',
     '/reporting/:path*',
+    '/reports/:path*',
   ],
 };

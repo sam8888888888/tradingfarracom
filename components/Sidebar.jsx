@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Settings, ShieldCheck, LockKeyhole, BarChart3, ChartSpline, FileCheck, Globe, TrendingUp, ChevronRight, Building2, Server, Zap } from "lucide-react";
+import { LayoutDashboard, Settings, ShieldCheck, LockKeyhole, BarChart3, ChartSpline, FileCheck, FileText, Globe, TrendingUp, ChevronRight, Building2, Server, Zap } from "lucide-react";
 
 /* ════════════════════════════════════════════════════════════════
    SIDEBAR — Menu kiri lengkap (tidak ada fitur yang hilang)
@@ -54,7 +54,8 @@ export default function Sidebar({ role = "guest" }) {
     {
       label: "MANAGEMENT",
       items: [
-        { href: "/reporting", label: "Reporting", icon: ChartSpline, show: true },
+        { href: "/reporting", label: "Summary", icon: ChartSpline, show: true },
+        { href: "/reports", label: "Reports", icon: FileText, show: isStaff },
         { href: "/analytics", label: "Analytics", icon: BarChart3, show: isStaff },
         { href: "/audit-trading", label: "Audit Trade", icon: FileCheck, show: isStaff },
         { href: "/risk", label: "Risk Engine", icon: ShieldCheck, show: isStaff },

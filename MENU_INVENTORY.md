@@ -10,7 +10,8 @@
 | /kontrol | app/kontrol/KontrolClient.jsx | Broker Control Panel |
 | /ringkasan | app/ringkasan/RingkasanClient.jsx | Executive Summary (gabungan Summary+Cockpit) |
 | /laporan | app/laporan/LaporanClient.jsx | Laporan |
-| /reporting | app/reporting/ReportingClient.jsx | Reporting (tab Summary+Reports) |
+| /reporting | app/reporting/ReportingClient.jsx | Summary (Executive Summary — mandiri, bukan tab) |
+| /reports | app/reports/page.js → app/laporan/LaporanClient.jsx | Reports (laporan rinci — mandiri, akses admin/sekretaris) |
 | /risk | app/risk/RiskClient.jsx | Risk Engine |
 | /vault | app/vault/VaultClient.jsx | Crypto Wallets |
 | /wealth | app/wealth/WealthClient.jsx | Wealth |
@@ -36,8 +37,15 @@
 ## Role akses
 - admin: semua menu
 - sekretaris: semua kecuali /settings
-- investor: /investor, /roadmap, /reporting
-- guest: /home, /reporting (summary)
+- investor: /investor, /roadmap, /reporting (Summary)
+- guest: /home, /reporting (Summary)
+- /reports: admin & sekretaris saja (gate di middleware.js + menu sidebar)
+
+## Perubahan 12 Okt 2026 (permintaan Boss)
+/reporting dulu satu menu bertab [📊 Summary][📄 Reports]. Sekarang dipisah
+jadi dua menu sidebar SEJAJAR: "Summary" (/reporting) dan "Reports" (/reports).
+Konten kedua halaman tidak diubah sama sekali — hanya dibuka jadi menu sendiri.
+Role akses tetap sama seperti pola tab sebelumnya (Reports = staff).
 
 ## API (80 route) — tidak diubah
 /lihat semua route di app/api/ — lihat inventory sebelumnya
