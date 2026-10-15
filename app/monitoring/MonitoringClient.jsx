@@ -118,7 +118,7 @@ export default function MonitoringClient({ role, embedded = false }) {
     return (
       <div className={`${embedded ? "" : "isi-sidebar "}min-h-screen bg-[#05080F] text-white`}>
         {!embedded && <Sidebar role={role} />}
-        <main className={`max-w-4xl px-4 py-8 ${embedded ? "" : "mx-auto"}`}>
+        <main className={embedded ? "w-full px-4 py-2" : "w-full max-w-7xl mx-auto px-4 md:px-6 py-8"}>
           <p className="text-white/50 font-mono text-sm">Memuat pengaturan...</p>
         </main>
         {!embedded && <GlobalFooter />}
@@ -131,7 +131,7 @@ export default function MonitoringClient({ role, embedded = false }) {
   return (
     <div className={`${embedded ? "" : "isi-sidebar "}min-h-screen bg-[#05080F] text-white`}>
       {!embedded && <Sidebar role={role} />}
-      <main className={`max-w-4xl px-4 ${embedded ? "py-2" : "py-8"}`}>
+      <main className={embedded ? "w-full px-4 py-2" : "w-full max-w-7xl mx-auto px-4 md:px-6 py-8"}>
         {!embedded && (
         <>
         <h1 className="text-xl font-bold font-mono mb-1">🔔 Monitoring &amp; Notifikasi</h1>
@@ -198,7 +198,7 @@ export default function MonitoringClient({ role, embedded = false }) {
               />
             </Field>
 
-            <div className="grid grid-cols-2 gap-3 mb-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
               <button
                 type="button"
                 onClick={() => set("alertOnStale", !config.alertOnStale)}

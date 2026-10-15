@@ -257,7 +257,7 @@ function VpsSection({ vpsList, brokers, onChanged, setError }) {
         </table>
       </div>
 
-      <form onSubmit={handleAdd} className="flex gap-2">
+      <form onSubmit={handleAdd} className="flex flex-wrap gap-2">
         <input
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
@@ -376,7 +376,7 @@ function ZoneSection({ zones, regions, onChanged, setError }) {
         Zones group several Regions into 1 Performance page.
       </p>
 
-      <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg overflow-hidden mb-4">
+      <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg overflow-x-auto mb-4">
         <table className="w-full text-sm font-mono">
           <thead>
             <tr className="text-white/60 text-[11px] uppercase border-b border-[#1a2332]">
@@ -405,7 +405,7 @@ function ZoneSection({ zones, regions, onChanged, setError }) {
         </table>
       </div>
 
-      <form onSubmit={handleAdd} className="flex gap-2">
+      <form onSubmit={handleAdd} className="flex flex-wrap gap-2">
         <input
           value={newLabel}
           onChange={(e) => setNewLabel(e.target.value)}
@@ -531,7 +531,7 @@ function RegionSection({ regions, zones, brokers, onChanged, setError }) {
         Region is the detail (per city/data center). Every region MUST belong to 1 Zone.
       </p>
 
-      <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg overflow-hidden mb-4">
+      <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-lg overflow-x-auto mb-4">
         <table className="w-full text-sm font-mono">
           <thead>
             <tr className="text-white/60 text-[11px] uppercase border-b border-[#1a2332]">
@@ -564,7 +564,7 @@ function RegionSection({ regions, zones, brokers, onChanged, setError }) {
         </table>
       </div>
 
-      <form onSubmit={handleAdd} className="flex gap-2">
+      <form onSubmit={handleAdd} className="flex flex-wrap gap-2">
         <input
           value={newLabel}
           onChange={(e) => setNewLabel(e.target.value)}
@@ -1619,7 +1619,7 @@ export default function PengaturanClient() {
   return (
     <div className="isi-sidebar min-h-screen bg-[#05080F] flex flex-col">
       <Sidebar role="admin" />
-      <div className="p-4 md:p-6 max-w-6xl mx-auto w-full flex-1">
+      <div className="p-4 md:p-6 max-w-7xl mx-auto w-full flex-1">
         <h1 className="text-white text-lg font-mono font-bold mb-1">Settings</h1>
         <p className="text-white/50 text-xs font-mono mb-6">
           Semua konfigurasi sistem — Broker/VPS/Zona, User, dan Branding — khusus Super User.

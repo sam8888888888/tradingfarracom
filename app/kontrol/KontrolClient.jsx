@@ -157,8 +157,8 @@ export default function KontrolClient({ role }) {
       <main className="flex-1 px-4 md:px-6 py-6 max-w-[1400px] mx-auto w-full">
 
         {/* ── PAGE TITLE ──────────────────────────────────────── */}
-        <div className="flex items-center justify-between mb-5">
-          <div>
+        <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
+          <div className="min-w-0 flex-1">
             <h1 className="text-base font-mono font-bold text-yellow-400 tracking-widest uppercase">
               🎛 Broker Control Panel
             </h1>
@@ -166,7 +166,7 @@ export default function KontrolClient({ role }) {
               Individual control per broker — no need to log into each terminal one by one
             </p>
           </div>
-          <div className="flex items-center gap-3 text-xs text-slate-400 font-mono">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 font-mono">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse inline-block" />
             Updates every 5s · {lastRefresh.toLocaleTimeString("id-ID")}
             <button

@@ -545,8 +545,8 @@ const fetchData = useCallback(async () => {
 
   return (
     <div className="isi-sidebar min-h-screen bg-[#05080F] flex flex-col">
-      <Sidebar role={role} />
-      <div className="flex-1 p-4 md:p-6 max-w-6xl mx-auto w-full">
+      <Sidebar role={role} activeItem={tab === "wealth" ? "wealth" : tab === "presentasi" ? "presentasi" : "vault"} />
+      <div className="flex-1 p-4 md:p-6 max-w-7xl mx-auto w-full">
         <h1 className="text-white text-lg md:text-xl font-bold font-mono mb-1">💰 Withdrawal Ledger — Profit Vault</h1>
         <p className="text-white/50 text-xs font-mono mb-4">
           Profit withdrawal checklist: items NOT yet withdrawn on top, ALREADY withdrawn below. Choose a withdrawal method (crypto/QRIS/bank/e-wallet) & record the destination address.
@@ -556,7 +556,7 @@ const fetchData = useCallback(async () => {
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div className="flex flex-col gap-2 w-full lg:w-auto">
             {/* Baris 1: grup */}
-            <div className="flex gap-1.5">
+            <div className="flex flex-wrap gap-1.5">
               {VAULT_GROUPS.map((g) => (
                 <button key={g.id} onClick={() => { setVg(g.id); setTab(g.tabs[0]); }}
                   className={`px-3 py-1.5 rounded-t-lg text-[11px] font-mono font-bold transition border-b-2 ${vg === g.id ? "bg-[#0E1526] border-emerald-500 text-emerald-300" : "bg-[#080E1C] border-transparent text-white/50 hover:text-white/70"}`}>
@@ -580,7 +580,7 @@ const fetchData = useCallback(async () => {
               ))}
             </div>
           </div>
-          <div className="flex items-center gap-2 font-mono">
+          <div className="flex flex-wrap items-center gap-2 font-mono">
             <span className="text-[10px] text-white/50 uppercase tracking-wide">View In:</span>
             {["USD", "IDR", "MYR"].map((c) => (
               <button key={c} onClick={() => setViewCurrency(c)}

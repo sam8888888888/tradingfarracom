@@ -1,5 +1,9 @@
 import { NextResponse } from 'next/server';
-import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth';
+// EDGE-SAFE (13 Okt 2026): import dari lib/session.js, BUKAN '@/lib/auth'.
+// '@/lib/auth' → './userStore' → `fs`/`path` (Node-only) bikin bundel Edge
+// middleware gagal dimuat: TypeError "Cannot redefine property:
+// __import_unsupported" → ERR_HTTP_HEADERS_SENT → semua rute dalam 500.
+import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/session';
 
 // ============================================================
 // MIDDLEWARE COMMAND CENTER — route aktif per 12 Okt 2026
@@ -16,7 +20,6 @@ const PROTECTED_PATHS = [
   '/control',
   '/risk',
   '/settings',
-  '/contact',
   '/connections',
   '/vault',
   '/audit-trading',
@@ -91,7 +94,6 @@ export const config = {
     '/control/:path*',
     '/risk/:path*',
     '/settings/:path*',
-    '/contact/:path*',
     '/vault/:path*',
     '/investor/:path*',
     '/analytics/:path*',

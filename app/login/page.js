@@ -88,7 +88,7 @@ export default function LoginPage() {
           return;
         }
       } catch {}
-      window.location.assign("/reporting");
+      window.location.assign("/home");
     } catch {
       setError("Network error. Please try again.");
       setLoading(false);
@@ -120,7 +120,7 @@ export default function LoginPage() {
           return;
         }
       } catch {}
-      window.location.assign("/reporting");
+      window.location.assign("/home");
     } catch {
       setError("Network error. Please try again.");
       setLoading(false);

@@ -91,8 +91,20 @@ export default function SecurityTab() {
   if (loading) return <p className="text-white/50 text-sm font-mono py-8">Memuat data keamanan...</p>;
 
   return (
-    <div className="space-y-5 max-w-3xl">
+    <div className="space-y-5 max-w-7xl mx-auto w-full px-2 md:px-0">
       {msg && <div className="bg-emerald-900/30 border border-emerald-700/40 rounded-lg px-3 py-2 text-xs font-mono text-emerald-300">{msg}</div>}
+
+      {/* ── BANNER KEAMANAN ── */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0A0F1A] via-[#0d1522] to-[#0A0F1A] border border-amber-500/20 shadow-lg shadow-amber-900/10 p-5 mb-5">
+        <div className="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-amber-500/5 blur-2xl pointer-events-none" />
+        <div className="flex items-center gap-3 mb-2">
+          <span className="text-2xl">🛡️</span>
+          <h2 className="text-white font-bold font-mono text-lg tracking-tight">Keamanan & Akses</h2>
+        </div>
+        <p className="text-white/50 text-xs font-mono leading-relaxed max-w-2xl">
+          Log login terakhir, statistik akses, dan whitelist IP. Aktifkan whitelist hanya setelah Anda mendaftarkan IP sendiri.
+        </p>
+      </div>
 
       {/* ── STATISTIK ── */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-2">

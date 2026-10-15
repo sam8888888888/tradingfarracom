@@ -1,25 +1,28 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Settings, ShieldCheck, LockKeyhole, BarChart3, ChartSpline, FileCheck, FileText, Globe, TrendingUp, ChevronRight, Building2, Server, Zap } from "lucide-react";
+import { LayoutDashboard, Settings, ShieldCheck, LockKeyhole, BarChart3, ChartSpline, FileCheck, FileText, Globe, TrendingUp, ChevronRight, Building2, Server, Zap, ArrowLeft, LogOut } from "lucide-react";
 
 /* ════════════════════════════════════════════════════════════════
    SIDEBAR — Menu kiri lengkap (tidak ada fitur yang hilang)
    Brand: TheDonLabs | Theme: Institutional Dark Navy / Teal
    ════════════════════════════════════════════════════════════════ */
 
-export default function Sidebar({ role = "guest" }) {
+export default function Sidebar({ role = "guest", activeItem = null }) {
   const pathname = usePathname();
   const isAdmin = role === "admin";
-  const isStaff = isAdmin || role === "sekretaris" || role === "investor";
+  const isStaff = isAdmin || role === "sekretaris";
+  const isInvestor = role === "investor";
 
-  // ZONA diambil dari API (sama seperti header lama) — JANGAN di-hardcode.
-  // Sebelumnya uk/euro ditulis mati, jadi US & ASIA hilang dari menu.
   const [zones, setZones] = useState([]);
-
-  // MENU MOBILE: CSS .mobile-menu-btn sudah ada sejak awal tapi tidak ada
-  // tombol yang memakainya — di HP sidebar tersembunyi tanpa cara membuka.
   const [open, setOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [backPath, setBackPath] = useState("/home");
+  const [logoutError, setLogoutError] = useState("");
+  const asideRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const menuButtonRef = useRef(null);
+
   useEffect(() => {
     fetch("/api/zones")
       .then((r) => r.json())
@@ -27,13 +30,103 @@ export default function Sidebar({ role = "guest" }) {
       .catch(() => {});
   }, []);
 
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 1024px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const excluded = new Set(["/login", "/setup", "/wealth", "/presentasi"]);
+    if (!pathname || excluded.has(pathname)) return;
+    try {
+      const history = JSON.parse(sessionStorage.getItem("cc-sidebar-history") || "[]");
+      const stack = Array.isArray(history) ? history.filter((path) => typeof path === "string" && path.startsWith("/") && !path.startsWith("//")) : [];
+      const current = stack[stack.length - 1];
+      const before = stack[stack.length - 2];
+      if (current !== pathname) {
+        if (before === pathname) stack.pop();
+        else stack.push(pathname);
+      }
+      if (stack.length > 40) stack.splice(0, stack.length - 40);
+      sessionStorage.setItem("cc-sidebar-history", JSON.stringify(stack));
+      const previous = stack[stack.length - 2];
+      const target = previous ? new URL(previous, window.location.origin) : null;
+      setBackPath(target?.origin === window.location.origin ? `${target.pathname}${target.search}` : "/home");
+    } catch {
+      setBackPath("/home");
+    }
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open || !isMobile) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.classList.add("drawer-open");
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const nodes = asideRef.current?.querySelectorAll('a[href], button:not([disabled])');
+      const focusable = [...(nodes || [])].filter((node) => node.offsetWidth || node.offsetHeight);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.classList.remove("drawer-open");
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      requestAnimationFrame(() => menuButtonRef.current?.focus());
+    };
+  }, [open, isMobile]);
+
+  function goBack() {
+    try {
+      const history = JSON.parse(sessionStorage.getItem("cc-sidebar-history") || "[]");
+      if (Array.isArray(history) && history.length > 1) {
+        history.pop();
+        sessionStorage.setItem("cc-sidebar-history", JSON.stringify(history));
+      }
+    } catch {}
+    window.location.assign(backPath || "/home");
+  }
+
+  async function logout() {
+    setLogoutError("");
+    try {
+      const response = await fetch("/api/auth/logout", { method: "POST", cache: "no-store" });
+      if (!response.ok) throw new Error("Logout gagal");
+      try { sessionStorage.removeItem("cc-sidebar-history"); } catch {}
+      window.location.assign("/login");
+    } catch {
+      setLogoutError("Tidak bisa keluar. Coba lagi.");
+    }
+  }
+
   const navSections = [
     {
       label: "WORKSPACE",
       items: [
         { href: "/home", label: "Dashboard", icon: LayoutDashboard, exact: true, show: true },
         { href: "/control", label: "Control EA", icon: Zap, show: isStaff },
-        { href: "/monitoring", label: "Monitoring", icon: Server, show: isStaff },
+        { href: "/monitoring", label: "Monitoring", icon: Server, show: isAdmin },
       ],
     },
     {
@@ -60,11 +153,11 @@ export default function Sidebar({ role = "guest" }) {
         { href: "/audit-trading", label: "Audit Trade", icon: FileCheck, show: isStaff },
         { href: "/risk", label: "Risk Engine", icon: ShieldCheck, show: isStaff },
         { href: "/roadmap", label: "Roadmap", icon: TrendingUp, show: isAdmin || role === "sekretaris" || role === "investor" },
-        { href: "/vault", label: "Vault", icon: LockKeyhole, show: isStaff },
-        { href: "/investor", label: "Investor", icon: Building2, show: isAdmin || role === "sekretaris" || role === "investor" },
+        { href: "/wealth", label: "Wealth", icon: TrendingUp, show: isStaff, activeKey: "wealth" },
+        { href: "/vault", label: "Vault", icon: LockKeyhole, show: isStaff, activeKey: "vault" },
+        { href: "/investor", label: "Investor", icon: Building2, show: isAdmin || role === "sekretaris" || isInvestor },
         { href: "/connections", label: "Connect", icon: ChevronRight, show: isStaff },
-        { href: "/presentasi", label: "Presentasi", icon: TrendingUp, show: true },
-        { href: "/contact", label: "Contact", icon: Globe, show: true },
+        { href: "/presentasi", label: "Presentasi", icon: TrendingUp, show: isStaff, activeKey: "presentasi" },
       ],
     },
     {
@@ -76,22 +169,45 @@ export default function Sidebar({ role = "guest" }) {
     },
   ];
 
+  const menuItems = navSections.flatMap((section) => section.items);
+  const currentItem = activeItem
+    ? menuItems.find((item) => item.activeKey === activeItem)
+    : menuItems.find((item) => item.show && (item.exact ? pathname === item.href : pathname?.startsWith(item.href)));
+  const headerTitle = currentItem?.label || "Command Center";
+
   return (
     <>
-      {!open && (
-        <button
-          type="button"
-          className="mobile-menu-btn"
-          aria-label="Buka menu"
-          aria-expanded={open}
-          onClick={() => setOpen(true)}
-        >
-          ☰
-        </button>
+      <header className="mobile-app-header" aria-label="Header aplikasi">
+        <span className="text-gradient-gold text-xs font-extrabold tracking-wide">THEDONLABS</span>
+        <span className="mx-2 text-white/30" aria-hidden="true">·</span>
+        <span className="mobile-app-title" title={headerTitle}>{headerTitle}</span>
+      </header>
+      <button
+        ref={menuButtonRef}
+        type="button"
+        className={`mobile-menu-btn${open ? " is-hidden" : ""}`}
+        aria-label="Buka menu"
+        aria-expanded={open}
+        aria-controls="primary-sidebar"
+        tabIndex={open ? -1 : 0}
+        onClick={() => setOpen(true)}
+      >
+        ☰
+      </button>
+      {isMobile && open && (
+        <button type="button" className="sidebar-scrim show" aria-label="Tutup menu" onClick={() => setOpen(false)} />
       )}
-    <aside className={`sidebar-container${open ? " open" : ""}`}>
-      {open && (
-        <button type="button" className="sidebar-close" aria-label="Tutup menu" onClick={() => setOpen(false)}>
+      <aside
+        ref={asideRef}
+        id="primary-sidebar"
+        className={`sidebar-container${open ? " open" : ""}`}
+        role={isMobile && open ? "dialog" : undefined}
+        aria-label="Menu utama"
+        aria-modal={isMobile && open ? "true" : undefined}
+        aria-hidden={isMobile && !open ? "true" : undefined}
+      >
+      {open && isMobile && (
+        <button ref={closeButtonRef} type="button" className="sidebar-close" aria-label="Tutup menu" onClick={() => setOpen(false)}>
           ✕
         </button>
       )}
@@ -118,7 +234,9 @@ export default function Sidebar({ role = "guest" }) {
             <div className="flex flex-col gap-0.5 px-1">
               {section.items.map((item) => {
                 if (!item.show) return null;
-                const active = item.exact ? pathname === item.href : pathname?.startsWith(item.href);
+                const active = activeItem
+                  ? item.activeKey === activeItem
+                  : item.exact ? pathname === item.href : pathname?.startsWith(item.href);
                 const Icon = item.icon;
                 return (
                   <a
@@ -126,6 +244,8 @@ export default function Sidebar({ role = "guest" }) {
                     href={item.href}
                     className={`nav-link ${active ? "active" : ""}`}
                     title={item.label}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => { if (isMobile) setOpen(false); }}
                   >
                     <Icon size={16} className="nav-icon" strokeWidth={2} />
                     <span className="truncate">{item.label}</span>
@@ -148,6 +268,15 @@ export default function Sidebar({ role = "guest" }) {
             </span>
           </div>
           <div className="text-[10px] text-[#475569] font-mono mt-1">TheDonLabs Command OS v2</div>
+        </div>
+        <div className="sidebar-actions">
+          <button type="button" className="sidebar-action" onClick={goBack}>
+            <ArrowLeft size={16} aria-hidden="true" /> Kembali
+          </button>
+          <button type="button" className="sidebar-action sidebar-action-logout" onClick={logout}>
+            <LogOut size={16} aria-hidden="true" /> Keluar
+          </button>
+          {logoutError && <p className="sidebar-action-error" role="alert">{logoutError}</p>}
         </div>
       </div>
     </aside>

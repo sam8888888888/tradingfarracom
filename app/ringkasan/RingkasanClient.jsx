@@ -600,7 +600,7 @@ export default function RingkasanClient({ role, embedded = false }) {
         </div>
 
         {/* ── 8. METRIK INSTITUSIONAL (dari Analytics — 24 Agu 2026) ── */}
-        <SectionTitle num={8} title="Metrik Institusional (Risk-Adjusted)" accent="bg-violet-500/80" extra={<a href="/analytics" className="text-[10px] font-mono text-white/50 hover:text-white/70">📓 Journal & lainnya →</a>} />
+        <SectionTitle num={8} title="Metrik Institusional (Risk-Adjusted)" accent="bg-violet-500/80" extra={<a href="/analytics" className="inline-flex items-center text-[10px] font-mono text-white/50 hover:text-white/70">📓 Journal & lainnya →</a>} />
         {!institutional ? (
           <p className="text-sm text-white/50">Memuat…</p>
         ) : !institutional.enoughData ? (

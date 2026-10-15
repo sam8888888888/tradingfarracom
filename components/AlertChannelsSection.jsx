@@ -53,8 +53,8 @@ export default function AlertChannelsSection() {
 
   if (!cfg) return <p className="text-white/50 text-sm font-mono py-4">Memuat channel alert...</p>;
 
-  const row = "flex items-center justify-between gap-3 py-2.5 border-b border-[#121a28]";
-  const inputCls = "flex-1 bg-[#05080F] border border-[#1a2332] rounded px-2.5 py-1.5 text-xs font-mono text-white placeholder-slate-600 focus:outline-none focus:border-amber-600/50";
+  const row = "flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-[#121a28]";
+  const inputCls = "w-full min-w-0 flex-1 bg-[#05080F] border border-[#1a2332] rounded px-2.5 py-1.5 text-xs font-mono text-white placeholder-slate-600 focus:outline-none focus:border-amber-600/50";
 
   return (
     <div className="bg-[#0A0F1A] border border-[#1a2332] rounded-xl p-4">

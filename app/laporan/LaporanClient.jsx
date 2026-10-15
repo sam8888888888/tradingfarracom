@@ -340,7 +340,7 @@ export default function LaporanClient({ role, embedded = false }) {
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> LIVE
             </span>
             {/* OPTIMASI 1B (5 Agu 2026): link silang ke Vault Finance — P&L agregat & Balance Sheet */}
-            <a href="/vault" className="border border-sky-500/50 text-sky-300 hover:bg-sky-600/20 px-3 py-1.5 rounded text-[11px] font-mono font-bold transition inline-block">
+            <a href="/vault" className="border border-sky-500/50 text-sky-300 hover:bg-sky-600/20 px-3 py-1.5 rounded text-[11px] font-mono font-bold transition inline-flex items-center">
               📊 Full Financial Reports (Vault) →
             </a>
           </div>
