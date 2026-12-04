@@ -368,7 +368,7 @@ md:px-6 py-4 border-b border-[#0d1420]">
               flex-wrap: kalau menu terlalu banyak untuk satu baris, menu
               pindah ke baris berikutnya — SEMUA menu tampak, tidak
               tersembunyi di overflow/scroll. */}
-          <nav className="hidden md:flex flex-wrap gap-1 text-[11px] items-center" style={{ WebkitOverflowScrolling: "touch" }}>
+          <nav className="hidden md:flex flex-wrap gap-x-0.5 gap-y-1 text-[11px] items-center" style={{ WebkitOverflowScrolling: "touch" }}>
             {navLinks.map((link) => {
               const active = isActive(link);
               return (
