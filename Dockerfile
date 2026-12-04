@@ -47,6 +47,8 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/instrumentation.js ./instrumentation.js
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# FIX SES (4 Des 2026): nodemailer di-import dinamis, tidak ikut file-tracing standalone.
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/nodemailer ./node_modules/nodemailer
 
 # Folder untuk backup state (accountStore.js nulis ke sini) — pastikan
 # writable oleh user nextjs
