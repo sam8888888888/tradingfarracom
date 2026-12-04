@@ -136,7 +136,8 @@ body {
    margin) supaya `mx-auto` di dalam isi tetap terpusat di sisa ruang.
    Selektor `div.` WAJIB: tanpa itu utilitas Tailwind (p-4/p-6) menang dan
    isi halaman masuk ke bawah sidebar (kejadian /audit-trading, 7 Okt 2026). */
-div.isi-sidebar { padding-left: 240px; }
+/* 4 Des 2026: sidebar -> header atas, offset kiri dihapus */
+div.isi-sidebar { padding-left: 0; }
 
 /* ═══ HEADER 3 BARIS ── */
 .header-top { background: var(--bg-app); border-bottom: 1px solid var(--border); padding: 8px 16px; }
@@ -192,7 +193,7 @@ body.drawer-open { overflow: hidden; }
     transition: transform 0.25s ease, visibility 0s;
   }
   .main-offset { margin-left: 0; padding-top: var(--mobile-header-height); }
-  div.isi-sidebar { padding-left: 0; padding-top: var(--mobile-header-height); }
+  div.isi-sidebar { padding-left: 0; padding-top: 0; }
   .mobile-app-header {
     display: flex;
     align-items: center;

@@ -37,7 +37,7 @@ export default function SetupClient() {
       .then((d) => {
         if (d.ok) {
           setStatus(d.setup);
-          if (d.setup.done) router.replace("/login");
+          if (d.setup.done) router.replace("/settings"); // 4 Des 2026: setup selesai -> Settings, bukan login
         }
       })
       .catch(() => {});
