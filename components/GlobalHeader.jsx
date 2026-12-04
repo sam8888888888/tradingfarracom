@@ -117,6 +117,11 @@ function getSessionStatus(tz, session) {
 function WorldClockBar({ clocks }) {
   // Tick tiap detik supaya jam berjalan live tanpa perlu refresh halaman.
   const [, setTick] = useState(0);
+  // FIX HYDRATION (4 Des 2026): jam & status sesi dihitung dari new Date() saat
+  // render → HTML server ≠ HTML browser → React error #425/#418/#423 dan isi
+  // header "muncul lalu hilang". Render placeholder dulu, isi setelah mount.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
     const id = setInterval(() => setTick((t) => t + 1), 1000);
     return () => clearInterval(id);
@@ -130,8 +135,8 @@ function WorldClockBar({ clocks }) {
     // warna oranye gelap; jam sesi aktif tetap hijau terang.
     <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 px-3 md:px-5 py-1.5 border-b border-[#0d1420] bg-[#060910]">
       {(clocks || []).map((c) => {
-        const timeStr = getZonedTimeStr(c.tz);
-        const sess = getSessionStatus(c.tz, c.session);
+        const timeStr = mounted ? getZonedTimeStr(c.tz) : "--:--:--";
+        const sess = mounted ? getSessionStatus(c.tz, c.session) : null;
         const home = c.isHomeBase;
         return (
           <div
