@@ -221,16 +221,14 @@ export default function GlobalHeader({ role }) {
     router.push("/login");
     router.refresh();
   }
+  // === MENU LENGKAP (4 Des 2026, perintah Boss: SEMUA menu sidebar wajib ada di header) ===
+  // Urutan mengikuti grup sidebar: Workspace → Performance → Management → Admin.
+  // Tanpa dropdown (preferensi Boss). Route /wealth & /presentasi memang
+  // redirect ke tab di /vault, tapi tetap ditampilkan agar tidak ada menu hilang.
+  const isAdmin = role === "admin";
+  const isStaff = isAdmin || role === "sekretaris";
   const navLinks = [
     { href: "/home", label: "🏠 Home", show: true, exact: true },
-    // FIX (3 Agu 2026, atas permintaan Boss — menu lebih pendek):
-    // kata "Performance:" DIHAPUS — cukup nama zona saja. User sudah
-    // paham maksudnya. CENT & PROPFIRM huruf kapital penuh.
-    // FIX (11 Agu 2026, permintaan Boss — icon bendera zona):
-    // UK → 🇬🇧, EU → 🇪🇺, US → 🇺🇸, ASIA → 🇯🇵 (diwakili Jepang).
-    // Pakai GAMBAR PNG (/flags/*.png) karena emoji bendera tidak
-    // muncul di Android/Windows (cuma huruf GB/EU/US/JP).
-    // flag = path gambar; label tetap teks; dirender <img> di bawah.
     ...zones.map((z) => ({
       href: `/performance/${z.value}`,
       flag: ZONE_FLAGS[z.value] || null,
@@ -239,58 +237,21 @@ export default function GlobalHeader({ role }) {
     })),
     { href: "/performance/cent", label: "💵 Cent", show: true },
     { href: "/performance/propfirm", label: "🏦 Propfirm", show: true },
-    // FIX (2 Sep 2026, permintaan Boss): menu REPORTING — SATU menu utama,
-    // isinya TAB Summary & Reports DI DALAM halaman /reporting (pola Settings,
-    // BUKAN dropdown — Boss: dropdown tidak muncul di Google Chrome).
     { href: "/reporting", label: "📊 Reporting", show: true },
-    // FIX (2 Sep 2026, permintaan Boss — Roadmap Trading):
-    // Menu ROADMAP — peta perjalanan & proyeksi skenario global (Fase 1 GOLD
-    // pertama). Boleh dilihat admin/sekretaris/INVESTOR (user biasa) — guest
-    // TIDAK. Hanya admin & sekretaris yang bisa ubah parameter.
-    { href: "/roadmap", label: "🗺 Roadmap", show: role === "admin" || role === "sekretaris" || role === "investor" },
-    // FIX (24 Agu 2026, permintaan Boss — Summary & Cockpit digabung):
-    // konten Cockpit (KPI eksekutif, equity curve, leaderboard) sudah
-    // dipindah ke Summary. Menu Cockpit dihapus; /cockpit redirect ke
-    // /summary.
-    // FIX (11 Agu 2026, atas permintaan Boss): halaman Audit Trading baru
-    // — riwayat per-transaksi EA (alasan close, slippage per order).
-    // Sejajar menu utama, setelah Summary.
-    { href: "/audit-trading", label: "📜 Audit Trade", show: role === "admin" || role === "sekretaris" },
-    // FIX (24 Agu 2026, permintaan Boss): menu Calendar DIHAPUS dari
-    // header — isinya (event ekonomi) sudah tampil di Home (TradingView
-    // CalendarWidget + EA feeder). Halaman /calendar tetap ada di
-    // belakang layar (URL langsung), hanya tidak lagi di navigasi.
-    { href: "/control", label: "🎛 Control EA", show: role === "admin" || role === "sekretaris" },
-    { href: "/risk", label: "🛡 Risk", show: role === "admin" || role === "sekretaris" },
-    // FIX (2 Sep 2026, KOREKSI Boss — Vault BUKAN dropdown): menu Vault
-    // cukup SATU link ke /vault — di DALAM halaman vault ada tab
-    // Crypto & Wealth (pola Settings, BUKAN dropdown). Route /wealth
-    // di-redirect ke /vault. Wealth bukan lagi menu terpisah.
-    { href: "/vault", label: "💰 Vault", show: role === "admin" || role === "sekretaris" },
-    // FIX (2 Sep 2026, KOREKSI Boss — TIDAK MAU DROPDOWN SAMA SEKALI):
-    // menu INVESTOR cukup SATU link ke /investor — Presentasi (dulu item
-    // dropdown) pindah jadi TAB di dalam Vault (satu grup Crypto/Wealth).
-    { href: "/investor", label: "🏦 INVESTOR", show: role === "admin" || role === "sekretaris" || role === "investor" },
-    // FIX (24 Agu 2026, permintaan Boss): menu Analytics DIHAPUS dari
-    // header — isinya sudah terwakili (Summary: KPI/leaderboard; Reports:
-    // laporan terjadwal; Risk: broker health). Halaman /analytics tetap
-    // ada via URL langsung.
-    // FIX (24 Agu 2026, permintaan Boss — Exposure digabung ke Risk):
-    // Exposure kini menjadi section "Open Exposure" di dalam halaman
-    // Risk (lebih cocok secara konsep — eksposur = inti risiko).
-    // /exposure redirect ke /risk. Menu Exposure dihapus dari header.
-    // FIX (24 Agu 2026, optimasi menu — permintaan Boss): menu Connect
-    // DIHAPUS dari header — status koneksi broker kini ada di Settings
-    // → tab "Connect" (supaya menu utama tidak kembar dengan
-    // Performance & Infrastruktur).
-    // FIX (24 Agu 2026, KOREKSI Boss — Connect BEDA TUJUAN): Connect
-    // DIPULANGKAN jadi menu utama. Fungsinya mengawasi broker nakal
-    // (rogue broker), ping server, dan status koneksi tiap broker —
-    // bukan konfigurasi, jadi tidak cocok di dalam Settings.
-    { href: "/connections", label: "🔌 Connect", show: role === "admin" || role === "sekretaris" },
-    // FIX (11 Agu 2026, atas permintaan Boss): Contact Us dipindah ke
-    // dalam Settings (tab) — menu utama tidak penuh.
-    { href: "/settings", label: "⚙ Settings", show: role === "admin" },
+    { href: "/reports", label: "📄 Reports", show: isStaff },
+    { href: "/analytics", label: "📈 Analytics", show: isStaff },
+    { href: "/audit-trading", label: "📜 Audit Trade", show: isStaff },
+    { href: "/risk", label: "🛡 Risk", show: isStaff },
+    { href: "/roadmap", label: "🗺 Roadmap", show: isAdmin || role === "sekretaris" || role === "investor" },
+    { href: "/wealth", label: "💎 Wealth", show: isStaff },
+    { href: "/vault", label: "💰 Vault", show: isStaff },
+    { href: "/investor", label: "🏦 Investor", show: isAdmin || role === "sekretaris" || role === "investor" },
+    { href: "/connections", label: "🔌 Connect", show: isStaff },
+    { href: "/presentasi", label: "📽 Presentasi", show: isStaff },
+    { href: "/control", label: "🎛 Control EA", show: isStaff },
+    { href: "/monitoring", label: "🖥 Monitoring", show: isAdmin },
+    { href: "/settings", label: "⚙ Settings", show: isAdmin },
+    { href: "/setup", label: "🚀 Setup", show: isAdmin },
   ].filter((l) => l.show);
   function isActive(link) {
     if (link.exact) return pathname === link.href;
