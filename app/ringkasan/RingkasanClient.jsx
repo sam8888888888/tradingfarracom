@@ -5,7 +5,6 @@ import {
   BarChart3, Users, WifiOff, Zap, Pause, Lock, Wallet, Activity,
   TrendingUp, TrendingDown, Percent, Target, ShieldCheck, Trophy, AlertTriangle,
 } from "lucide-react";
-import GlobalHeader from "@/components/GlobalHeader";
 import GlobalFooter from "@/components/GlobalFooter";
 import AppShell from "@/components/AppShell";
 import BenchmarkSection from "@/components/BenchmarkSection";
@@ -520,7 +519,6 @@ export default function RingkasanClient({ role, embedded = false }) {
 
   return (
     <ShellTag {...(embedded ? { className: "w-full" } : { role })}>
-      {!embedded && <GlobalHeader role={role} />}
       <div className="px-4 md:px-6 py-4 max-w-7xl mx-auto w-full">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-1">
           <h2 className="text-white font-semibold text-sm uppercase tracking-wide font-mono flex items-center gap-2">
