@@ -238,6 +238,7 @@ export default function GlobalHeader({ role }) {
     { href: "/performance/cent", label: "💵 Cent", show: true },
     { href: "/performance/propfirm", label: "🏦 Propfirm", show: true },
     { href: "/reporting", label: "📊 Reporting", show: true },
+    { href: "/insight", label: "🧠 Insight", show: isStaff },
     { href: "/reports", label: "📄 Reports", show: isStaff },
     { href: "/analytics", label: "📈 Analytics", show: isStaff },
     { href: "/audit-trading", label: "📜 Audit Trade", show: isStaff },
