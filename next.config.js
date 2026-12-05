@@ -25,7 +25,7 @@ const nextConfig = {
           { key: 'X-XSS-Protection', value: '1; mode=block' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
           { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
-          { key: 'Content-Security-Policy', value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://s.tradingview.com https://www.tradingview.com https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src https://s.tradingview.com https://www.tradingview.com https://s3.tradingview.com; connect-src 'self' https://open.er-api.com https://s.tradingview.com https://www.tradingview.com https://s3.tradingview.com; font-src 'self' data:;" },
+          { key: 'Content-Security-Policy', value: "default-src 'self'; script-src 'self' 'unsafe-inline' https://s.tradingview.com https://www.tradingview.com https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src https://s.tradingview.com https://www.tradingview.com https://s3.tradingview.com; connect-src 'self' https://open.er-api.com https://s.tradingview.com https://www.tradingview.com https://s3.tradingview.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" },
         ],
       },
     ];

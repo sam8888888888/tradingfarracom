@@ -6,6 +6,7 @@
  * action "name" : simpan nama pemilik (companyName + directorName + headerTitle)
  */
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { getSetupStatus } from "@/lib/setupCheck";
 import { createUser } from "@/lib/userStore";
 import { updateSettings } from "@/lib/settingsStore";
@@ -46,6 +47,16 @@ export async function POST(req) {
   }
 
   if (action === "name") {
+    // FIX (audit login 5 Des 2026): SETELAH admin ada, wizard publik TIDAK
+    // boleh mengganti nama perusahaan (defacement). Wajib sesi staff;
+    // sebelum admin dibuat (first-run) tetap terbuka seperti biasa.
+    if (status.hasAdmin) {
+      const { verifyStaffSession } = await import("@/lib/auth");
+      const auth = await verifyStaffSession({ cookies: cookies() });
+      if (!auth.ok) {
+        return NextResponse.json({ ok: false, message: "Unauthorized" }, { status: 401 });
+      }
+    }
     const name = String(body.name || "").trim();
     if (!name) {
       return NextResponse.json({ ok: false, message: "Nama wajib diisi (nama pribadi atau perusahaan)" }, { status: 400 });

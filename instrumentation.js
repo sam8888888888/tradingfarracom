@@ -23,6 +23,17 @@ export async function register() {
   if (process.env.NEXT_RUNTIME === 'nodejs') {
     console.error('[instrumentation] register() dipanggil, siap pantau proses. Waktu:', new Date().toISOString());
 
+    // PENCABUTAN SESI (audit login 5 Des 2026): pasang pemeriksa token yang
+    // sudah di-logout ke globalThis — berlaku untuk SEMUA route API & halaman
+    // server di proses ini (jaring pengaman kedua selain lib/auth.js).
+    try {
+      const { installRevocation } = await import('./lib/revokedStore');
+      installRevocation();
+      console.error('[instrumentation] revocation checker terpasang.');
+    } catch (e) {
+      console.error('[instrumentation] revocation GAGAL dipasang:', e && e.message);
+    }
+
     // MONKEY-PATCH process.exit -- taruh di baris paling awal register(),
     // supaya mencegat SEMUA pemanggilan exit, dari mana pun asalnya,
     // termasuk kalau Next.js internal sendiri yang memanggilnya duluan.

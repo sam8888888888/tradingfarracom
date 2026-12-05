@@ -31,6 +31,9 @@ const PROTECTED_PATHS = [
   '/reports',
   '/wealth',
   '/presentasi',
+  // FIX (audit login 5 Des 2026): /insight tadinya tidak ada di sini & tidak
+  // ada di matcher → halaman bisa dibuka tanpa login (data API-nya tetap 401).
+  '/insight',
 ];
 
 function firstValue(v) {
@@ -59,6 +62,7 @@ function getAllowedRoles(pathname) {
   if (pathname.startsWith('/investor')) return ['admin', 'sekretaris', 'investor'];
   if (pathname.startsWith('/settings')) return ['admin'];
   if (pathname.startsWith('/control')) return ['admin', 'sekretaris'];
+  if (pathname.startsWith('/insight')) return ['admin', 'sekretaris']; // Insight: staff saja
   if (pathname.startsWith('/risk') || pathname.startsWith('/analytics') || pathname.startsWith('/connections') || pathname.startsWith('/vault') || pathname.startsWith('/audit-trading') || pathname.startsWith('/wealth') || pathname.startsWith('/presentasi')) return ['admin', 'sekretaris'];
   return null;
 }
@@ -79,6 +83,36 @@ export async function middleware(req) {
   const allowedRoles = getAllowedRoles(pathname);
   if (allowedRoles && !allowedRoles.includes(session.role)) {
     return NextResponse.redirect(buildAbsoluteUrl(req, '/home'));
+  }
+
+  // PENCABUTAN SESI (audit login 5 Des 2026): Edge tidak punya akses fs,
+  // jadi tanya Node lewat API internal. Coba loopback dulu (server mendengar
+  // di 127.0.0.1:PORT — tidak muter lewat Cloudflare), kalau gagal pakai
+  // APP_ORIGIN.
+  let checkOk = false;
+  let revoked = false;
+  const port = process.env.PORT || 3001;
+  const checkUrls = [
+    `http://127.0.0.1:${port}/api/auth/session-revoked`,
+    buildAbsoluteUrl(req, '/api/auth/session-revoked').href,
+  ];
+  for (const url of checkUrls) {
+    try {
+      const chk = await fetch(url, {
+        headers: { 'x-session-token': token || '' },
+        cache: 'no-store',
+      });
+      const data = await chk.json();
+      revoked = !!(data && data.revoked);
+      checkOk = true;
+      break;
+    } catch (e) {
+      // coba URL berikutnya
+    }
+  }
+  // Fail-closed: pengecekan gagal total ATAU token dicabut → tolak (login ulang)
+  if (!checkOk || revoked) {
+    return NextResponse.redirect(buildAbsoluteUrl(req, '/login'));
   }
 
   const res = NextResponse.next();
@@ -105,5 +139,6 @@ export const config = {
     '/roadmap/:path*',
     '/reporting/:path*',
     '/reports/:path*',
+    '/insight/:path*',
   ],
 };
