@@ -17,7 +17,13 @@ export async function PATCH(request, { params }) {
   if (!session) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
 
   try {
-    const updates = await request.json();
+    // FIX (audit Aaron 5 Des 2026, #9): whitelist field — body PATCH tidak
+    // boleh menyentuh duaFactorSecret/twoFactorEnabled (bisa melepas 2FA
+    // Super User lewat sesi admin yang dicuri) maupun field internal lain.
+    const raw = await request.json();
+    const ALLOWED = ['email', 'fullName', 'role', 'password', 'suspended'];
+    const updates = {};
+    for (const k of ALLOWED) if (raw[k] !== undefined) updates[k] = raw[k];
     const user = await updateUser(params.username, updates);
     return NextResponse.json({ success: true, user });
   } catch (err) {

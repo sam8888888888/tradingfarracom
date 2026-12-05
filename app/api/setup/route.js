@@ -26,11 +26,23 @@ export async function POST(req) {
     if (status.hasAdmin) {
       return NextResponse.json({ ok: false, message: "Admin sudah ada — wizard tidak bisa dipakai lagi" }, { status: 400 });
     }
+    // FIX (audit Aaron 5 Des 2026, #3): klaim admin pertama WAJIB punya
+    // SETUP_TOKEN — tanpa ini, volume data/ yang kosong/hilang membuat
+    // pengunjung pertama jadi Super Admin. First-run yang sah tetap bisa
+    // lewat bootstrap ADMIN_USERNAME/ADMIN_PASSWORD (ensureBootstrapSuperUser).
+    const expectedSetup = process.env.SETUP_TOKEN || "";
+    const givenSetup = req.headers.get("x-setup-token") || String(body.setupToken || "");
+    if (!expectedSetup || !givenSetup || givenSetup !== expectedSetup) {
+      return NextResponse.json(
+        { ok: false, message: "SETUP_TOKEN wajib untuk klaim admin pertama (setel env SETUP_TOKEN)" },
+        { status: 403 }
+      );
+    }
     const username = String(body.username || "").trim();
     const password = String(body.password || "");
     const fullName = String(body.fullName || "").trim();
-    if (!username || !password || password.length < 6) {
-      return NextResponse.json({ ok: false, message: "Username wajib & password minimal 6 karakter" }, { status: 400 });
+    if (!username || !password || password.length < 8) {
+      return NextResponse.json({ ok: false, message: "Username wajib & password minimal 8 karakter" }, { status: 400 });
     }
     try {
       const user = await createUser({

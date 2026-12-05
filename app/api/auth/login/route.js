@@ -86,7 +86,7 @@ export async function POST(req) {
     return Response.json({ status: 'two_factor_required', twoFactorRequired: true, tempToken, username: result.username });
   }
 
-  const token = await createSessionToken(result.role, result.username);
+  const token = await createSessionToken(result.role, result.username, result.sessionVersion || 0);
   cookies().set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',

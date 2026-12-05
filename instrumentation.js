@@ -34,57 +34,16 @@ export async function register() {
       console.error('[instrumentation] revocation GAGAL dipasang:', e && e.message);
     }
 
-    // MONKEY-PATCH process.exit -- taruh di baris paling awal register(),
-    // supaya mencegat SEMUA pemanggilan exit, dari mana pun asalnya,
-    // termasuk kalau Next.js internal sendiri yang memanggilnya duluan.
-    const originalExit = process.exit.bind(process);
-    process.exit = function patchedExit(code) {
-      console.error('[MONKEY-PATCH process.exit DIPANGGIL] code:', code, '| waktu:', new Date().toISOString());
-      console.error(new Error('Stack trace pemanggil process.exit').stack);
-      try {
-        const handles = process._getActiveHandles ? process._getActiveHandles() : [];
-        console.error('[MONKEY-PATCH] Jumlah active handles saat exit dipanggil:', handles.length,
-          '| jenis:', handles.map((h) => h && h.constructor ? h.constructor.name : typeof h));
-      } catch (e) {
-        console.error('[MONKEY-PATCH] Gagal baca active handles:', e.message);
-      }
-      return originalExit(code);
-    };
-
+    // FIX (audit Aaron 5 Des 2026, #12): monkey-patch process.exit +
+    // handler debug beforeExit/exit/SIGTERM + monitor active-handles tiap
+    // 60 detik DIHAPUS — artefak investigasi crash yang membuat log bengkak
+    // dan memakai API internal Node. Log fatal dipertahankan:
     process.on('uncaughtException', (err) => {
       console.error('[FATAL uncaughtException]', err && err.stack ? err.stack : err);
     });
     process.on('unhandledRejection', (reason) => {
       console.error('[FATAL unhandledRejection]', reason);
     });
-    process.on('beforeExit', (code) => {
-      let handleInfo = 'n/a';
-      try {
-        const handles = process._getActiveHandles ? process._getActiveHandles() : [];
-        handleInfo = `count=${handles.length}, types=${handles.map((h) => h && h.constructor ? h.constructor.name : typeof h).join(',')}`;
-      } catch (e) {}
-      console.error('[DEBUG beforeExit] Event loop kosong, proses akan keluar ALAMI. code:', code, '| handles:', handleInfo, '| waktu:', new Date().toISOString());
-    });
-    process.on('exit', (code) => {
-      console.error('[DEBUG exit] Proses benar-benar keluar, code:', code, '| waktu:', new Date().toISOString());
-    });
-    process.on('SIGTERM', () => {
-      console.error('[DEBUG SIGTERM] Proses menerima sinyal SIGTERM | waktu:', new Date().toISOString());
-      // SENGAJA TIDAK exit() di sini lagi -- biar kita lihat urutan asli:
-      // kalau ada handler lain (misal punya Next.js sendiri) yang lebih
-      // dulu terdaftar dan langsung exit, baris exit di sini bisa jadi
-      // tidak akan pernah tercapai -- itu sendiri adalah bukti penting.
-    });
-
-    // Log berkala jumlah active handles, supaya kelihatan pola PENURUNAN
-    // menjelang proses keluar sendiri (misal: 46 koneksi -> 10 -> 0).
-    setInterval(() => {
-      try {
-        const handles = process._getActiveHandles ? process._getActiveHandles() : [];
-        console.error('[MONITOR active handles]', handles.length, '| waktu:', new Date().toISOString());
-      } catch (e) {}
-    }, 60_000);
-
     // FIX (11 Agu 2026, audit Reports — K1 KRITIS): Scheduler Daily Snapshot
     // SEBELUMNYA ada di module scope accountStore.js, yang HANYA di-load saat
     // route /api/ingest dipanggil (EA kirim data). Akibatnya: EA mati/MT5
@@ -240,7 +199,7 @@ export async function register() {
 
     // FIX (25 Agu 2026, #10 — permintaan Boss): heartbeat uptime/SLA.
     // Catat tiap 5 menit ke uptime.log — bukti dashboard tidak down.
-    const { appendUptimeHeartbeat } = await import("@/lib/uptimeStore");
+    const { appendUptimeHeartbeat } = await import("./lib/uptimeStore");
     appendUptimeHeartbeat();
     const uptimeTimer = setInterval(() => {
       try {

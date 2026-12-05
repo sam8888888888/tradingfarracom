@@ -10,7 +10,9 @@
 import { cookies } from "next/headers";
 import { verifySessionToken, SESSION_COOKIE_NAME, createSessionToken, createTwoFactorTempToken, verifyTwoFactorTempToken, SESSION_MAX_AGE_SEC } from "@/lib/auth";
 import { getAllUsers, readUsers, updateUser, verifyUserCredentials } from "@/lib/userStore";
-import { generateSecret, verifyTotp, otpauthUri } from "@/lib/totp";
+import { generateSecret, verifyTotp, verifyTotpCount, otpauthUri } from "@/lib/totp";
+import fs from "fs";
+import path from "path";
 
 export const dynamic = "force-dynamic";
 
@@ -19,27 +21,55 @@ export const runtime = "nodejs";
 // ── FIX (8 Sep 2026, audit real-money Aaron): rate limit percobaan kode
 //    TOTP. Sebelumnya kode 6 digit bisa ditebak tanpa batas dalam jendela
 //    tempToken 5 menit (verify) / bebas (enable/disable). 5 gagal → lock 15 mnt.
-const tfaAttempts = new Map(); // username -> { count, lockedUntil }
+// FIX (audit Aaron 5 Des 2026, #7): percobaan kode 2FA disimpan di FILE —
+// sebelumnya Map in-memory hilang saat restart/deploy (lockout jadi reset
+// sendiri). Pola sama dengan data/login_attempts.json.
+const TFA_PATH = process.env.TFA_ATTEMPTS_PATH || path.join(process.cwd(), 'data', 'tfa_attempts.json');
 const TFA_MAX_ATTEMPTS = 5;
 const TFA_LOCK_MS = 15 * 60 * 1000;
+
+function tfaLoad() {
+  try {
+    if (!fs.existsSync(TFA_PATH)) return {};
+    const data = JSON.parse(fs.readFileSync(TFA_PATH, 'utf-8'));
+    const now = Date.now();
+    for (const [u, rec] of Object.entries(data)) {
+      if (!rec || typeof rec.updatedAt !== 'number' || now - rec.updatedAt > 24 * 60 * 60 * 1000) delete data[u];
+    }
+    return data;
+  } catch { return {}; }
+}
+function tfaSave(data) {
+  try {
+    fs.mkdirSync(path.dirname(TFA_PATH), { recursive: true });
+    fs.writeFileSync(TFA_PATH, JSON.stringify(data), 'utf-8');
+  } catch { /* gagal simpan = lockout gagal-terbuka, jangan blokir login */ }
+}
 function tfaLockCheck(username) {
-  const rec = tfaAttempts.get(username);
+  const rec = tfaLoad()[username];
   if (rec?.lockedUntil && Date.now() < rec.lockedUntil) {
     return { locked: true, remainingSec: Math.ceil((rec.lockedUntil - Date.now()) / 1000) };
   }
   return { locked: false };
 }
 function tfaRecordFail(username) {
-  const rec = tfaAttempts.get(username) || { count: 0 };
+  const data = tfaLoad();
+  const rec = data[username] || { count: 0 };
   rec.count += 1;
   if (rec.count >= TFA_MAX_ATTEMPTS) {
     rec.lockedUntil = Date.now() + TFA_LOCK_MS;
     rec.count = 0;
   }
-  tfaAttempts.set(username, rec);
+  rec.updatedAt = Date.now();
+  data[username] = rec;
+  tfaSave(data);
 }
 function tfaClear(username) {
-  tfaAttempts.delete(username);
+  const data = tfaLoad();
+  if (data[username]) {
+    delete data[username];
+    tfaSave(data);
+  }
 }
 
 function getUserByUsername(username) {
@@ -80,13 +110,18 @@ export async function POST(req) {
     if (!user || !user.twoFactorEnabled || !user.twoFactorSecret) {
       return Response.json({ error: "2FA tidak aktif untuk akun ini" }, { status: 400 });
     }
-    const okCode = await verifyTotp(user.twoFactorSecret, code);
+    // FIX (audit Aaron 5 Des 2026, #8): anti-replay — counter yang cocok
+    // harus LEBIH BESAR dari terakhir tersimpan; satu kode TOTP hanya
+    // berlaku satu kali selama jendela 30 detiknya.
+    const matchedCounter = await verifyTotpCount(user.twoFactorSecret, code);
+    const okCode = matchedCounter !== null && matchedCounter > (user.lastTotpCounter || 0);
     if (!okCode) {
       tfaRecordFail(temp.username);
       return Response.json({ error: "Kode verifikasi salah" }, { status: 401 });
     }
     tfaClear(temp.username);
-    const fullToken = await createSessionToken(user.role || "guest", temp.username);
+    await updateUser(temp.username, { lastTotpCounter: matchedCounter });
+    const fullToken = await createSessionToken(user.role || "guest", temp.username, user.sessionVersion || 0);
     cookies().set(SESSION_COOKIE_NAME, fullToken, {
       httpOnly: true,
       sameSite: "strict",
@@ -140,6 +175,11 @@ export async function POST(req) {
   if (action === "admin-reset") {
     if (session.role !== "admin") return Response.json({ error: "Khusus admin" }, { status: 403 });
     if (!targetUsername) return Response.json({ error: "username wajib" }, { status: 400 });
+    const target = getUserByUsername(targetUsername);
+    if (!target) return Response.json({ error: "User tidak ditemukan" }, { status: 404 });
+    // FIX (audit Aaron 5 Des 2026, #9): 2FA Super User TIDAK bisa dicabut
+    // oleh admin lain — sesi admin yang dicuri tidak bisa melepas 2FA utama.
+    if (target.isProtected) return Response.json({ error: "2FA Super User tidak bisa di-reset oleh admin" }, { status: 403 });
     await updateUser(targetUsername, { twoFactorEnabled: false, twoFactorSecret: "" });
     return Response.json({ ok: true, enabled: false });
   }

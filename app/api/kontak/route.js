@@ -53,12 +53,16 @@ export async function POST(req) {
   // jalur andal supaya Boss tahu pesan masuk (bukan cuma tersimpan diam).
   try {
     const { sendTelegramAlert } = await import('@/lib/telegramAlert');
+    // FIX (audit Aaron 5 Des 2026, #6): escape data user SEBELUM masuk
+    // template HTML Telegram — cegah link/mention phishing diselipkan
+    // lewat subject/message/email/wa.
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     await sendTelegramAlert(
       `📬 <b>Pesan Kontak Baru</b>\n\n` +
-      `Kategori: ${category || 'other'}\n` +
-      `Subjek: <b>${subject.slice(0, 100)}</b>\n` +
-      `Dari: ${session.username}${email ? ` (${email})` : ''}${wa ? ` | WA: ${wa}` : ''}\n` +
-      `Pesan: ${message.slice(0, 500)}`
+      `Kategori: ${esc(category || 'other')}\n` +
+      `Subjek: <b>${esc(subject.slice(0, 100))}</b>\n` +
+      `Dari: ${session.username}${email ? ` (${esc(email)})` : ''}${wa ? ` | WA: ${esc(wa)}` : ''}\n` +
+      `Pesan: ${esc(message.slice(0, 500))}`
     );
   } catch (e) {
     console.error('[kontak] Gagal kirim Telegram alert:', e.message);
