@@ -350,14 +350,8 @@ export default function GlobalHeader({ role }) {
             })}
           </nav>
         </div>
-        <div className="flex items-center justify-end gap-3 md:absolute md:right-6 md:top-1/2 md:-translate-y-1/2">
-          <span className={`inline-flex text-[10px] uppercase tracking-wider px-2 py-1 rounded font-mono ${badge.className}`}>
-            {badge.label}
-          </span>
-          <button onClick={handleLogout} className="text-xs text-white/70 hover:text-red-400 transition-colors font-mono uppercase tracking-wide border border-white/10 rounded-md px-2.5 py-1.5 hover:border-red-500/40 hover:bg-red-500/5">
-            Log Out
-          </button>
-        </div>
+        {/* Badge role + tombol Log Out DIPINDAH ke GlobalFooter (5 Des 2026,
+            permintaan Boss): blok kanan ini menggeser posisi menu utama. */}
       </div>
 
       </header>
