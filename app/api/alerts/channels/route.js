@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 async function requireStaff(adminOnly = false) {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session) return null;
   if (adminOnly && session.role !== "admin") return null;

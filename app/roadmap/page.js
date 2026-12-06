@@ -5,7 +5,7 @@ export const metadata = {
   title: "Roadmap — How to Be Billionaire",
 };
 
-export default function RoadmapPage() {
-  const role = headers().get("x-user-role") || "guest";
+export default async function RoadmapPage() {
+  const role = (await headers()).get("x-user-role") || "guest";
   return <RoadmapClient role={role} />;
 }

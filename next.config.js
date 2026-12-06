@@ -5,10 +5,10 @@ const nextConfig = {
   // "x-powered-by: Next.js" — info disclosure versi framework yang
   // memudahkan attacker mencari CVE versi tertentu.
   poweredByHeader: false,
-  experimental: {
-    serverComponentsExternalPackages: ['pdfkit'],
-    instrumentationHook: true,
-  },
+  // FIX (upgrade Next 16, 6 Des 2026): experimental.serverComponentsExternalPackages
+  // dipindah ke serverExternalPackages (top-level) — Next 16 menolak kunci lama.
+  // instrumentationHook dihapus: instrumentation.js terdeteksi otomatis.
+  serverExternalPackages: ['pdfkit'],
   // FIX (5 Agu 2026, security audit — temuan #1): security headers.
   // Sebelumnya TIDAK ADA CSP/X-Frame/HSTS — risiko clickjacking + dampak
   // XSS lebih besar. CSP di-set longgar (default-src 'self' + inline styles

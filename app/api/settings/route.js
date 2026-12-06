@@ -3,7 +3,7 @@ import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth';
 import { getSettings, updateSettings } from '@/lib/settingsStore';
 
 async function getSession() {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   return await verifySessionToken(token);
 }
 

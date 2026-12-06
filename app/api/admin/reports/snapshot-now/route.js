@@ -5,7 +5,7 @@ import { computeDailyAggregate, saveDailySnapshot } from '@/lib/dailySnapshot';
 import { getAllAccountsPublicView } from '@/lib/accountStore';
 
 async function requireAdmin() {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session || session.role !== 'admin') return null;
   return session;

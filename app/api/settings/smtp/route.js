@@ -16,7 +16,7 @@ import { getSmtpPublicStatus, updateSmtpConfig, resetSmtpConfig } from "@/lib/sm
 import { sendTestEmail } from "@/lib/emailSender";
 
 async function requireAccess(adminOnly = false) {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session) return null;
   if (adminOnly && session.role !== "admin") return null;

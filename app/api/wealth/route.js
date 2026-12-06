@@ -17,7 +17,7 @@ import { getSnapshotsInRange } from "@/lib/dailySnapshot";
 export const dynamic = "force-dynamic";
 
 async function roleFromRequest() {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value || "";
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value || "";
   if (!token) return null;
   const s = await verifySessionToken(token);
   return s?.role || null;

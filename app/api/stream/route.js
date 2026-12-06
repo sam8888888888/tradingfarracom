@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'; // WAJIB — cegah Next.js cache respons
 const HEARTBEAT_INTERVAL_MS = 15_000; // kirim heartbeat tiap 15 detik
 
 export async function GET(req) {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session) {
     return new Response('Unauthorized', { status: 401 });

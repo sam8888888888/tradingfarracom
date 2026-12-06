@@ -13,7 +13,7 @@ import { generateInvestorReportPDF, readBranding } from "@/lib/investorReport";
 import { sendReportEmail } from "@/lib/emailSender";
 
 async function requireManager() {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session || (session.role !== "admin" && session.role !== "sekretaris")) return null;
   return session;
@@ -67,7 +67,7 @@ export async function POST(req) {
   // FIX (8 Sep 2026, audit real-money Aaron): aksi kirim massal laporan
   // (send-now) & ubah jadwal HANYA admin — sekretaris read-only. Laporan
   // berisi data finansial pribadi investor yang dikirim ke email eksternal.
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session || session.role !== "admin") {
     return NextResponse.json({ ok: false, error: "Khusus admin" }, { status: 403 });

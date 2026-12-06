@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   // FIX (25 Agu 2026): middleware tidak menjangkau /api/* — verifikasi
   // session langsung dari cookie (pola yang sama dengan route admin).
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session || session.role !== "investor") {
     return NextResponse.json({ ok: false, error: "Akses khusus investor" }, { status: 403 });

@@ -10,7 +10,7 @@ import { getLedger, addDeposit, addWithdrawal, markWithdrawalDone, revertWithdra
 
 // FIX (25 Agu 2026, privasi): akuntansi dana investor hanya admin/sekretaris.
 async function requireManager() {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session || (session.role !== "admin" && session.role !== "sekretaris")) return null;
   return session;
@@ -31,7 +31,7 @@ export async function POST(req) {
   // FIX (8 Sep 2026, audit real-money Aaron): mutasi ledger dana investor
   // (deposit/withdraw/mark_done/revert) HANYA admin — sekretaris read-only
   // (kebijakan lib/auth.js: mutasi wajib verifyAdminSession).
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session || session.role !== "admin") {
     return NextResponse.json({ ok: false, error: "Khusus admin" }, { status: 403 });

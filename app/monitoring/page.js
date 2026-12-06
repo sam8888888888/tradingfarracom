@@ -7,7 +7,7 @@ import MonitoringClient from "./MonitoringClient";
  * dari dashboard (aktif/mati, chat ID Telegram, ambang, notifikasi uji).
  * Admin only (diproteksi middleware + cek role di bawah).
  */
-export default function MonitoringPage() {
-  const role = headers().get("x-user-role") || "guest";
+export default async function MonitoringPage() {
+  const role = (await headers()).get("x-user-role") || "guest";
   return <MonitoringClient role={role} />;
 }

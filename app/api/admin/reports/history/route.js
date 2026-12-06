@@ -4,7 +4,7 @@ import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth';
 import { getSnapshotsInRange, getAvailableSymbols, getGrowthSeriesInRange, pickSource, getBreakdownAvailableSince } from '@/lib/dailySnapshot';
 
 async function requireAuth() {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   return session;
 }

@@ -8,7 +8,7 @@ import FleetGrid from "@/components/FleetGrid";
  * khusus "cent" / "propfirm" (FIX 3 Agu 2026 — 3 kelompok akun).
  */
 export default async function PerformanceZonePage({ params }) {
-  const role = headers().get("x-user-role") || "guest";
-  const zoneValue = params.zone;
+  const role = (await headers()).get("x-user-role") || "guest";
+  const zoneValue = (await params).zone; // FIX Next 16: params = Promise
   return <FleetGrid zoneValue={zoneValue} role={role} />;
 }

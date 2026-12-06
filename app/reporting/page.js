@@ -5,7 +5,7 @@ export const metadata = {
   title: "Reporting — Command Center",
 };
 
-export default function ReportingPage() {
-  const role = headers().get("x-user-role") || "guest";
+export default async function ReportingPage() {
+  const role = (await headers()).get("x-user-role") || "guest";
   return <ReportingClient role={role} />;
 }

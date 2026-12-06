@@ -62,7 +62,7 @@ async function buildData(investor) {
 }
 
 export async function GET(req) {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 

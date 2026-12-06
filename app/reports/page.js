@@ -12,7 +12,7 @@ export const metadata = {
   title: "Reports — Command Center",
 };
 
-export default function ReportsPage() {
-  const role = headers().get("x-user-role") || "guest";
+export default async function ReportsPage() {
+  const role = (await headers()).get("x-user-role") || "guest";
   return <LaporanClient role={role} />;
 }

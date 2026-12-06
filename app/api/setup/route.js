@@ -64,7 +64,7 @@ export async function POST(req) {
     // sebelum admin dibuat (first-run) tetap terbuka seperti biasa.
     if (status.hasAdmin) {
       const { verifyStaffSession } = await import("@/lib/auth");
-      const auth = await verifyStaffSession({ cookies: cookies() });
+      const auth = await verifyStaffSession({ cookies: (await cookies()) });
       if (!auth.ok) {
         return NextResponse.json({ ok: false, message: "Unauthorized" }, { status: 401 });
       }

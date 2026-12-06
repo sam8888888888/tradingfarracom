@@ -22,7 +22,7 @@ const CONTENT_TYPES = {
 export const dynamic = "force-dynamic";
 
 export async function GET(request, { params }) {
-  const filename = params.filename;
+  const filename = (await params).filename;
 
   // Cegah path traversal — cuma boleh nama file polos, tanpa slash/titik-titik
   // FIX (11 Agu 2026, M9): ekstensi svg dihapus dari whitelist.

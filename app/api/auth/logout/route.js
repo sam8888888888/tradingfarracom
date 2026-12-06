@@ -8,7 +8,7 @@ import { revokeToken } from '@/lib/revokedStore';
 export const dynamic = "force-dynamic";
 
 export async function POST() {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   if (token) {
     let exp;
     try {
@@ -17,6 +17,6 @@ export async function POST() {
     } catch { /* payload tidak terbaca → pakai TTL default di revokeToken */ }
     revokeToken(token, exp);
   }
-  cookies().delete(SESSION_COOKIE_NAME);
+  (await cookies()).delete(SESSION_COOKIE_NAME);
   return Response.json({ status: 'ok' });
 }

@@ -87,7 +87,7 @@ export async function POST(req) {
   }
 
   const token = await createSessionToken(result.role, result.username, result.sessionVersion || 0);
-  cookies().set(SESSION_COOKIE_NAME, token, {
+  (await cookies()).set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'strict',

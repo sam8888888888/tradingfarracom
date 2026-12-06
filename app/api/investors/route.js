@@ -15,7 +15,7 @@ import { createUser } from "@/lib/userStore";
 // FIX (25 Agu 2026, privasi — permintaan Boss): daftar semua investor
 // HANYA untuk admin/sekretaris. Investor login memakai /api/investors/me.
 async function requireManager() {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session || (session.role !== "admin" && session.role !== "sekretaris")) return null;
   return session;

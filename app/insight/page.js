@@ -11,7 +11,7 @@ export const metadata = {
  * Menyusul: Simulasi (#2), VaR (#3), Stress Test (#4) — semua tab di
  * halaman ini. Halaman lain TIDAK disentuh.
  */
-export default function InsightPage() {
-  const role = headers().get("x-user-role") || "guest";
+export default async function InsightPage() {
+  const role = (await headers()).get("x-user-role") || "guest";
   return <InsightClient role={role} />;
 }

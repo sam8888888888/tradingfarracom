@@ -25,7 +25,7 @@ export async function POST(req) {
   // hardcode 'cc-session' — padahal cookie session asli bernama
   // SESSION_COOKIE_NAME ('th_session'). Akibatnya SEMUA submit form
   // kontak selalu 401 Unauthorized — pesan tidak pernah tersimpan.
-  const token   = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token   = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
@@ -74,7 +74,7 @@ export async function POST(req) {
 // GET — list pesan kontak (admin only)
 export async function GET() {
   // FIX (3 Agu 2026): cookie salah ('cc-session' → SESSION_COOKIE_NAME)
-  const token   = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token   = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session || session.role !== 'admin') return Response.json({ error: 'Unauthorized' }, { status: 401 });
 

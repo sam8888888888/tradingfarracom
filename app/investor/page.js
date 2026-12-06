@@ -5,7 +5,7 @@ export const metadata = {
   title: "Investor Center — Command Center",
 };
 
-export default function InvestorPage() {
-  const role = headers().get("x-user-role") || "guest";
+export default async function InvestorPage() {
+  const role = (await headers()).get("x-user-role") || "guest";
   return <InvestorClient role={role} />;
 }

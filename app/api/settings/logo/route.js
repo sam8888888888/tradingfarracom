@@ -12,7 +12,7 @@ const ALLOWED_TYPES = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': '
 const MAX_SIZE_BYTES = 2 * 1024 * 1024; // 2MB — cukup untuk logo, cegah upload file raksasa
 
 async function requireAdmin() {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session || session.role !== 'admin') return null;
   return session;

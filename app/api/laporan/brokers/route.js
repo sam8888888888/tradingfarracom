@@ -18,7 +18,7 @@ import { getAllZones } from '@/lib/zoneStore';
  * join sendiri -- tinggal filter brokers by zoneValue.
  */
 async function requireLaporanAccess() {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session || (session.role !== 'admin' && session.role !== 'sekretaris')) return null;
   return session;

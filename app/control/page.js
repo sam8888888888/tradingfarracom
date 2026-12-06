@@ -5,7 +5,7 @@ import KontrolClient from "@/app/kontrol/KontrolClient";
  * CONTROL CENTER — English route (white label).
  * Me-render KontrolClient yang sama dengan /kontrol lama.
  */
-export default function ControlPage() {
-  const role = headers().get("x-user-role") || "guest";
+export default async function ControlPage() {
+  const role = (await headers()).get("x-user-role") || "guest";
   return <KontrolClient role={role} />;
 }

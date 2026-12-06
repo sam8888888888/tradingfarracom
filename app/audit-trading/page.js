@@ -13,7 +13,7 @@ export const metadata = {
  * Staff (admin + sekretaris) saja. Bedakan dengan "Audit Trail" di Risk
  * Center: Risk = log aksi ADMIN; Audit Trading = riwayat TRANSAKSI EA.
  */
-export default function AuditTradingPage() {
-  const role = headers().get("x-user-role") || "guest";
+export default async function AuditTradingPage() {
+  const role = (await headers()).get("x-user-role") || "guest";
   return <AuditTradingClient role={role} />;
 }

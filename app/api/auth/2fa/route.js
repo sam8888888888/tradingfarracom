@@ -80,7 +80,7 @@ function getUserByUsername(username) {
 }
 
 export async function GET() {
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
   if (!session) return Response.json({ error: "Unauthorized" }, { status: 401 });
   const user = getUserByUsername(session.username);
@@ -95,7 +95,7 @@ export async function POST(req) {
     return Response.json({ error: "Invalid JSON" }, { status: 400 });
   }
   const { action, code, tempToken, username: targetUsername } = body || {};
-  const token = cookies().get(SESSION_COOKIE_NAME)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
 
   // ── VERIFY (login step 2) — pakai tempToken, belum ada session ──
@@ -122,7 +122,7 @@ export async function POST(req) {
     tfaClear(temp.username);
     await updateUser(temp.username, { lastTotpCounter: matchedCounter });
     const fullToken = await createSessionToken(user.role || "guest", temp.username, user.sessionVersion || 0);
-    cookies().set(SESSION_COOKIE_NAME, fullToken, {
+    (await cookies()).set(SESSION_COOKIE_NAME, fullToken, {
       httpOnly: true,
       sameSite: "strict",
       secure: process.env.NODE_ENV === "production",

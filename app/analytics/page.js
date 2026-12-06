@@ -6,7 +6,7 @@ import AnalyticsClient from './AnalyticsClient';
  * Risk metrics institusional, stress test, slippage trend,
  * broker health score, trade journal, laporan terjadwal.
  */
-export default function AnalyticsPage() {
-  const role = headers().get('x-user-role') || 'guest';
+export default async function AnalyticsPage() {
+  const role = (await headers()).get('x-user-role') || 'guest';
   return <AnalyticsClient role={role} />;
 }
